@@ -1,0 +1,15 @@
+id: traffic_mirroring_started
+name: Network traffic copied
+goal: Expose or take data
+notices: "Traffic mirroring is set up: a server's network traffic copied to a target, or a target made to receive it."
+severity: 'medium or high: see severity() in the rule'
+event_names: [CreateTrafficMirrorSession, ModifyTrafficMirrorSession, CreateTrafficMirrorTarget]
+needs: Management events, which every trail records.
+check: Find where the copy goes and ask whether the security or network team set it up. If not, delete the session and the target.
+known_limits:
+  - A mirror filter's rules changed to copy more traffic (CreateTrafficMirrorFilterRule, ModifyTrafficMirrorFilterRule).
+techniques: [T1040, T1020.001]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

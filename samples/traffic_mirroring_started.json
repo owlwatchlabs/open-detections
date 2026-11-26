@@ -1,0 +1,66 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateTrafficMirrorFilter",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {}
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Network traffic of eni-1 mirrored to tmt-1"
+  },
+  "record": {
+   "eventName": "CreateTrafficMirrorSession",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "CreateTrafficMirrorSessionRequest": {
+     "NetworkInterfaceId": "eni-1",
+     "SessionNumber": 1,
+     "TrafficMirrorFilterId": "tmf-1",
+     "TrafficMirrorTargetId": "tmt-1"
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Traffic mirror session changed: tms-1"
+  },
+  "record": {
+   "eventName": "ModifyTrafficMirrorSession",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ModifyTrafficMirrorSessionRequest": {
+     "TrafficMirrorSessionId": "tms-1",
+     "TrafficMirrorTargetId": "tmt-2"
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Traffic mirror target made: arn:nlb"
+  },
+  "record": {
+   "eventName": "CreateTrafficMirrorTarget",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "networkLoadBalancerArn": "arn:nlb"
+   }
+  }
+ }
+]

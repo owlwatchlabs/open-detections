@@ -1,0 +1,54 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteVirtualMFADevice",
+   "requestParameters": {
+    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "EnableMFADevice"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "MFA device turned off for the root user"
+  },
+  "record": {
+   "eventName": "DeactivateMFADevice",
+   "requestParameters": {
+    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-2"
+   },
+   "userIdentity": {
+    "type": "Root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "MFA device turned off for example-user-1"
+  },
+  "record": {
+   "eventName": "DeactivateMFADevice",
+   "requestParameters": {
+    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-1",
+    "userName": "example-user-1"
+   },
+   "userIdentity": {
+    "type": "IAMUser"
+   }
+  }
+ }
+]

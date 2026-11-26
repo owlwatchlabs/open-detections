@@ -1,0 +1,130 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AssumeRole",
+   "eventType": "AwsServiceEvent",
+   "userIdentity": {
+    "invokedBy": "ec2.amazonaws.com",
+    "type": "Root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateServiceLinkedRole",
+   "eventSource": "iam.amazonaws.com",
+   "eventType": "AwsApiCall",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "aWSServiceName": "organizations.amazonaws.com"
+   },
+   "sourceIPAddress": "AWS Internal",
+   "userAgent": "example-client/1.0",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:iam::111122223333:root",
+    "type": "Root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketPolicy",
+   "userIdentity": {
+    "type": "IAMUser"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Root account used in 111122223333: CreateRole"
+  },
+  "record": {
+   "eventName": "CreateRole",
+   "eventSource": "iam.amazonaws.com",
+   "eventType": "AwsApiCall",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "roleName": "example-role-1"
+   },
+   "sourceIPAddress": "AWS Internal",
+   "userAgent": "example-client/1.0",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:iam::111122223333:root",
+    "type": "Root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Root account used in 111122223333: CreateServiceLinkedRole"
+  },
+  "record": {
+   "eventName": "CreateServiceLinkedRole",
+   "eventSource": "iam.amazonaws.com",
+   "eventType": "AwsApiCall",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "aWSServiceName": "ecs.amazonaws.com"
+   },
+   "sourceIPAddress": "AWS Internal",
+   "userAgent": "example-client/1.0",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:iam::111122223333:root",
+    "type": "Root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Root account used in 111122223333: CreateServiceLinkedRole"
+  },
+  "record": {
+   "eventName": "CreateServiceLinkedRole",
+   "eventSource": "iam.amazonaws.com",
+   "eventType": "AwsApiCall",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "aWSServiceName": "organizations.amazonaws.com"
+   },
+   "sourceIPAddress": "203.0.113.10",
+   "userAgent": "example-client/1.0",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:iam::111122223333:root",
+    "type": "Root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Root account used in 111: PutBucketPolicy"
+  },
+  "record": {
+   "eventName": "PutBucketPolicy",
+   "userIdentity": {
+    "accountId": "111",
+    "type": "Root"
+   }
+  }
+ }
+]

@@ -1,0 +1,151 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeletePolicy",
+   "eventSource": "organizations.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DisableAWSServiceAccess",
+   "eventSource": "ram.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DisableAWSServiceAccess",
+   "eventSource": null,
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "EnableAWSServiceAccess",
+   "eventSource": "organizations.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RegisterDelegatedAdministrator",
+   "eventSource": "organizations.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Organization service cut off from the organization: member.org.stacksets.cloudformation.amazonaws.com"
+  },
+  "record": {
+   "eventName": "DisableAWSServiceAccess",
+   "eventSource": "organizations.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "servicePrincipal": "member.org.stacksets.cloudformation.amazonaws.com"
+   },
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Organization service's delegated administrator removed: guardduty.amazonaws.com (account 444455556666)"
+  },
+  "record": {
+   "eventName": "DeregisterDelegatedAdministrator",
+   "eventSource": "organizations.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "accountId": "444455556666",
+    "servicePrincipal": "guardduty.amazonaws.com"
+   },
+   "responseElements": {},
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   }
+  }
+ }
+]

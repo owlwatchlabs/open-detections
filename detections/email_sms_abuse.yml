@@ -1,0 +1,15 @@
+id: email_sms_abuse
+name: Account set up to send email or texts
+goal: Destroy or lock out
+notices: SES is asked for production access, given a sending address or domain, or has sending turned back on; or SNS's text message settings are changed, or a phone number is added to its text sandbox.
+severity: 'medium or high: see severity() in the rule'
+event_names: [CreateEmailIdentity, CreateSMSSandboxPhoneNumber, PutAccountDetails, PutAccountSendingAttributes, SetSMSAttributes, UpdateAccountSendingEnabled, VerifyDomainIdentity, VerifyEmailAddress, VerifyEmailIdentity]
+needs: Management events, which every trail records.
+check: 'Ask who is setting up email or texts and what for. If nobody is, a leaked key is being used to send spam or paid texts on your bill: block it and remove the identities.'
+known_limits:
+  - SMTP credentials made for SES, Amazon Pinpoint, and AWS End User Messaging (buying phone numbers).
+techniques: [T1496, T1496.004]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

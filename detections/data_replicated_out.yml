@@ -1,0 +1,15 @@
+id: data_replicated_out
+name: Data set to copy to another account
+goal: Expose or take data
+notices: An S3 bucket is given a replication rule, a Redshift snapshot is shared with another account, or a DynamoDB table is exported to another account's bucket.
+severity: 'high: see severity() in the rule'
+event_names: [PutBucketReplication, AuthorizeSnapshotAccess, ExportTableToPointInTime]
+needs: Management events, which every trail records.
+check: Check which account the data goes to and ask the data's owner whether they know it. If not, remove the rule or the share.
+known_limits:
+  - AWS Backup copying to another account, Redshift datashares, and RDS exports to S3.
+techniques: [T1537]
+controls:
+  soc2: [CC6.7, CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

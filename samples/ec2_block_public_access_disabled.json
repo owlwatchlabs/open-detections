@@ -1,0 +1,118 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "EnableSnapshotBlockPublicAccessRequest": {
+     "State": "block-all-sharing"
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "EnableImageBlockPublicAccess"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "requestParameters": {
+    "State": "block-all-sharing"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Block on public disk snapshots turned off in 111122223333 (us-east-1)"
+  },
+  "record": {
+   "awsRegion": "us-east-1",
+   "eventName": "DisableSnapshotBlockPublicAccess",
+   "recipientAccountId": "111122223333"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Block on public machine images turned off in 111122223333 (us-east-1)"
+  },
+  "record": {
+   "awsRegion": "us-east-1",
+   "eventName": "DisableImageBlockPublicAccess",
+   "recipientAccountId": "111122223333"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Block on public machine images turned off in ? (?)"
+  },
+  "record": {
+   "eventName": "DisableImageBlockPublicAccess",
+   "requestParameters": {
+    "DisableImageBlockPublicAccessRequest": ""
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Block on public disk snapshots weakened in 111122223333 (us-east-2): those already public are public again"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "EnableSnapshotBlockPublicAccessRequest": {
+     "State": "block-new-sharing"
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Block on public disk snapshots weakened in 111122223333 (us-east-2): those already public are public again"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "State": "block-new-sharing"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Block on public disk snapshots weakened in ? (?): those already public are public again"
+  },
+  "record": {
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "requestParameters": {
+    "State": "block-new-sharing"
+   }
+  }
+ }
+]

@@ -1,0 +1,83 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "GetAlternateContact",
+   "eventSource": "account.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {}
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutContactInformation",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {}
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Account 999999999999 closed"
+  },
+  "record": {
+   "eventName": "CloseAccount",
+   "eventSource": "organizations.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "accountId": "999999999999"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Root user's email change started for account 999999999999"
+  },
+  "record": {
+   "eventName": "StartPrimaryEmailUpdate",
+   "eventSource": "account.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "accountId": "999999999999",
+    "primaryEmail": "HIDDEN"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Account 111111111111's security contact set"
+  },
+  "record": {
+   "eventName": "PutAlternateContact",
+   "eventSource": "account.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "alternateContactType": "SECURITY"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Account 111111111111's contact information changed"
+  },
+  "record": {
+   "eventName": "PutContactInformation",
+   "eventSource": "account.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {}
+  }
+ }
+]

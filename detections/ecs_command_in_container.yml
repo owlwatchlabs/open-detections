@@ -1,0 +1,16 @@
+id: ecs_command_in_container
+name: Command run inside a container
+goal: Run commands
+notices: Someone opens a shell or runs a command inside a running ECS container (ECS Exec).
+severity: medium
+event_names: [ExecuteCommand]
+needs: Management events, which every trail records.
+check: Ask whoever ran it whether they were debugging that container. If not, block them, and treat the task's role credentials and secrets as read.
+known_limits:
+  - "What is typed after the session opens: only Session Manager's own logs, if the cluster sends them, have it."
+  - docker exec on an EC2 container instance, which makes no AWS call.
+techniques: [T1609]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

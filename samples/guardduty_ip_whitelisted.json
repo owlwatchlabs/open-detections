@@ -1,0 +1,97 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ListIPSets"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "GuardDuty trusted-IP/threat set changed (CreateIPSet)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "g2",
+   "eventName": "CreateIPSet",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "detectorId": "d1",
+    "name": "office"
+   },
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "GuardDuty trusted-IP/threat set changed (CreateIPSet)"
+  },
+  "record": {
+   "eventName": "CreateIPSet",
+   "requestParameters": {
+    "name": "trusted"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "GuardDuty trusted-IP/threat set changed (CreateThreatIntelSet)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "g1",
+   "eventName": "CreateThreatIntelSet",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "detectorId": "d1",
+    "name": "bad-ips"
+   },
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "GuardDuty trusted-IP/threat set changed (UpdateIPSet)"
+  },
+  "record": {
+   "eventName": "UpdateIPSet"
+  }
+ }
+]

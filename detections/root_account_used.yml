@@ -1,0 +1,16 @@
+id: root_account_used
+name: Root user used
+goal: Gain power
+notices: The root user of an account signs in or makes a change.
+severity: high
+event_names: 'any: it looks at who made the call, not which call'
+needs: Management events, which every trail records.
+check: Find out who used the root user and why. If nobody says it was them, change its password and its MFA.
+known_limits:
+  - 'AWS Organizations making its own role in an account it has just created: the new account is "Organization changed".'
+techniques: [T1078.004, T1078.001]
+controls:
+  soc2: [CC7.2]
+  pci: [8.2.2, 10.4.1]
+  cis_aws: ['1.3', '1.6', '4.3']
+from: {library: v0.79.0, commit: 3b21ee9}

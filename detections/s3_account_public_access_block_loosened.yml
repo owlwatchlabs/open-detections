@@ -1,0 +1,16 @@
+id: s3_account_public_access_block_loosened
+name: S3 Block Public Access loosened for the account
+goal: Expose or take data
+notices: The account-wide S3 Block Public Access, which keeps every bucket private, has a setting turned off or is removed.
+severity: 'high or critical: see severity() in the rule'
+event_names: [PutAccountPublicAccessBlock, DeleteAccountPublicAccessBlock]
+needs: Management events, which every trail records.
+check: Ask who changed it and why, and turn all four settings back on. Then look for buckets made public since.
+known_limits:
+  - 'An account with no block before: setting one with a setting off is still told, though it tightens.'
+techniques: [T1685, T1530]
+controls:
+  soc2: [CC7.1, CC7.2]
+  pci: [10.4.1]
+  cis_aws: [2.1.4, '4.8']
+from: {library: v0.79.0, commit: 3b21ee9}

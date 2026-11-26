@@ -1,0 +1,117 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-38",
+   "eventName": "CreateInstances",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-39",
+   "eventName": "GetInstances",
+   "eventSource": "lightsail.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "2 Lightsail instances a, b created (bundle xlarge_3_0) in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-36",
+   "eventName": "CreateInstances",
+   "eventSource": "lightsail.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "blueprintId": "ubuntu_22_04",
+    "bundleId": "xlarge_3_0",
+    "instanceNames": [
+     "a",
+     "b"
+    ]
+   },
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Lightsail container service relay created (xlarge x20) in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-37",
+   "eventName": "CreateContainerService",
+   "eventSource": "lightsail.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "power": "xlarge",
+    "scale": 20,
+    "serviceName": "relay"
+   },
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ }
+]

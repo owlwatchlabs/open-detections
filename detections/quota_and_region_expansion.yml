@@ -1,0 +1,15 @@
+id: quota_and_region_expansion
+name: Region turned on or quota raised
+goal: Destroy or lock out
+notices: 'A region is turned on for an account, or a quota is raised: GPU and other accelerator instances weigh most, then other instances, then any other quota.'
+severity: 'low, medium or high: see severity() in the rule'
+event_names: [EnableRegion, RequestServiceQuotaIncrease]
+needs: Management events, which every trail records.
+check: Ask who needs the region or the capacity. If nobody does, close the region again, ask AWS to lower the quota, and look for instances started in that region.
+known_limits:
+  - Quotas raised through a support case.
+techniques: [T1535, T1496, T1578.005]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

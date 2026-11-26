@@ -1,0 +1,42 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateFunctionUrlConfig20211031",
+   "requestParameters": {
+    "authType": "AWS_IAM",
+    "functionName": "hook"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Lambda function reachable from the internet without sign-in: hook"
+  },
+  "record": {
+   "eventName": "CreateFunctionUrlConfig20211031",
+   "requestParameters": {
+    "authType": "NONE",
+    "functionName": "hook"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Lambda function reachable from the internet without sign-in: hook"
+  },
+  "record": {
+   "eventName": "UpdateFunctionUrlConfig",
+   "requestParameters": {
+    "authType": "NONE",
+    "functionName": "hook"
+   }
+  }
+ }
+]

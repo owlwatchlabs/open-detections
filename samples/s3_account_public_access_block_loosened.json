@@ -1,0 +1,233 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteAccountPublicAccessBlock",
+   "eventSource": "s3-outposts.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteBucketPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": "true",
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true,
+     "xmlns": "x"
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": false,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "S3 Block Public Access removed for the whole account 111122223333"
+  },
+  "record": {
+   "eventName": "DeleteAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: BlockPublicAcls, BlockPublicPolicy off"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": "false",
+     "BlockPublicPolicy": false,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets off"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": false,
+     "BlockPublicPolicy": false,
+     "IgnorePublicAcls": false,
+     "RestrictPublicBuckets": false
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets off"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {},
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: RestrictPublicBuckets off"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": false
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: RestrictPublicBuckets off"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: RestrictPublicBuckets off"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "blockpublicacls": true,
+     "blockpublicpolicy": true,
+     "ignorepublicacls": true,
+     "restrictpublicbuckets": false,
+     "xmlns": "http://s3.amazonaws.com/doc/2006-03-01/"
+    },
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 Block Public Access loosened for the whole account 111122223333: settings not in the record"
+  },
+  "record": {
+   "eventName": "PutAccountPublicAccessBlock",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "x-amz-account-id": "111122223333"
+   }
+  }
+ }
+]

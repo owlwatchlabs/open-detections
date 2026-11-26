@@ -1,0 +1,16 @@
+id: lambda_public_invoke_granted
+name: Function opened to outside callers
+goal: Stay in
+notices: Permission to run a Lambda function is given to anyone, to another account or to an AWS service.
+severity: 'medium or high: see severity() in the rule'
+event_names: [AddPermission20150331v2, AddPermission20150331, AddPermission]
+needs: Management events, which every trail records.
+check: Read who was given permission to run the function. Anyone (*), or an account you don't know, is removed.
+known_limits:
+  - 'A function reachable through a public URL: "Lambda function reachable from the internet" tells that.'
+  - A permission given to a role or user of the function's own account, which is normal and never alerts, even when that role is the intruder's.
+techniques: [T1546]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

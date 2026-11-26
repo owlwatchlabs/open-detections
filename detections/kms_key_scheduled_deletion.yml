@@ -1,0 +1,17 @@
+id: kms_key_scheduled_deletion
+name: Encryption key disabled or scheduled for deletion
+goal: Destroy or lock out
+notices: A KMS key is disabled or set to be deleted, which can make data unreadable.
+severity: 'high or critical: see severity() in the rule'
+event_names: [ScheduleKeyDeletion, DisableKey]
+needs: Management events, which every trail records.
+check: Find what the key encrypts. A disabled key can be enabled again, and a deletion can be cancelled while its waiting period lasts.
+known_limits:
+  - "A key's policy rewritten so its own account can no longer use it (PutKeyPolicy): only a policy opened to everyone is read, by \"Resource opened to anyone\"."
+  - 'Imported key material deleted: "Data encrypted with a key held elsewhere" tells that.'
+techniques: [T1485]
+controls:
+  soc2: [CC7.2]
+  pci: [3.5.1, 3.6.1, 10.4.1]
+  cis_aws: ['4.7']
+from: {library: v0.79.0, commit: 3b21ee9}

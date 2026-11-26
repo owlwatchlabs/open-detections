@@ -1,0 +1,94 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e1",
+   "eventName": "CreateKeyPair",
+   "eventSource": "iam.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {},
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "SSH key pushed to the serial console of i-0abc (EC2 Instance Connect)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e1",
+   "eventName": "SendSerialConsoleSSHPublicKey",
+   "eventSource": "iam.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "instanceId": "i-0abc",
+    "serialPort": 0
+   },
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SSH key pushed to i-0abc for operating-system user root (EC2 Instance Connect)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e1",
+   "eventName": "SendSSHPublicKey",
+   "eventSource": "ec2-instance-connect.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "instanceId": "i-0abc",
+    "instanceOSUser": "root",
+    "sSHPublicKey": "ssh-ed25519 A"
+   },
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ }
+]

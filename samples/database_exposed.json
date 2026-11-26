@@ -1,0 +1,170 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteDBCluster",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBClusterIdentifier": "a",
+    "finalDBSnapshotIdentifier": "a-final",
+    "skipFinalSnapshot": false
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBInstanceClass": "db.r6g.large",
+    "dBInstanceIdentifier": "p"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBInstanceIdentifier": "p",
+    "deletionProtection": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBInstanceIdentifier": "p",
+    "manageMasterUserPassword": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBInstanceIdentifier": "p",
+    "publiclyAccessible": false
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "publiclyAccessible": true
+   },
+   "userIdentity": {
+    "invokedBy": "cloudformation.amazonaws.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Database aurora master password replaced"
+  },
+  "record": {
+   "eventName": "ModifyDBCluster",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBClusterIdentifier": "aurora",
+    "masterUserPassword": "HIDDEN_DUE_TO_SECURITY_REASONS"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Database prod deleted with no final snapshot"
+  },
+  "record": {
+   "eventName": "DeleteDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBInstanceIdentifier": "prod",
+    "skipFinalSnapshot": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Database prod made publicly accessible"
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "applyImmediately": true,
+    "dBInstanceIdentifier": "prod",
+    "publiclyAccessible": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Redshift cluster dw made publicly accessible"
+  },
+  "record": {
+   "eventName": "ModifyCluster",
+   "eventSource": "redshift.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "clusterIdentifier": "dw",
+    "publiclyAccessible": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Database prod deletion protection turned off"
+  },
+  "record": {
+   "eventName": "ModifyDBInstance",
+   "eventSource": "rds.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "dBInstanceIdentifier": "prod",
+    "deletionProtection": false
+   }
+  }
+ }
+]

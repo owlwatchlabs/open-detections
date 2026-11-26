@@ -1,0 +1,18 @@
+id: security_service_disabled
+name: Security service turned off
+goal: Hide
+notices: Security Hub, Macie, Inspector, IAM Access Analyzer or Detective is turned off, paused or emptied.
+severity: 'high or critical: see severity() in the rule'
+event_names: [DisableSecurityHub, DisableSecurityHubV2, BatchDisableStandards, DisableImportFindingsForProduct, DisableMacie, UpdateMacieSession, Disable, DisableDelegatedAdminAccount, DeleteAnalyzer, DeleteGraph]
+needs: Management events, which every trail records.
+check: Ask whoever owns your security tools whether they did it. If not, turn it back on and look at what the session did next.
+known_limits:
+  - Controls or rules switched off one by one.
+  - 'Findings archived or suppressed by a rule or a filter: "Security findings hidden" tells that.'
+  - An account leaving its security administrator.
+techniques: [T1685]
+controls:
+  soc2: [CC7.1, CC7.2]
+  pci: [10.4.1, 10.7.1, 10.7.2]
+  cis_aws: ['1.19', 2.1.3, '4.16']
+from: {library: v0.79.0, commit: 3b21ee9}

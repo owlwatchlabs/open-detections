@@ -1,0 +1,17 @@
+id: iam_entity_deleted
+name: User or role deleted
+goal: Destroy or lock out
+notices: A user or role is deleted, which can lock out the people responding.
+severity: high
+event_names: [DeleteUser, DeleteRole]
+needs: Management events, which every trail records.
+check: Check who was deleted and whether the people who respond can still sign in. An emergency user that was deleted is created again first.
+known_limits:
+  - 'Users locked out but kept: passwords or keys removed ("Several users locked out" tells three in 10 minutes) or MFA removed ("MFA device removed").'
+  - People taken out of the groups that give them their access (RemoveUserFromGroup), or a group deleted.
+  - People disabled or deleted at an outside identity provider such as Okta or Entra ID.
+techniques: [T1531]
+controls:
+  soc2: [CC6.2, CC7.2]
+  pci: [8.2.4, 10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

@@ -1,0 +1,241 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "GetObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "PutObject",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_KMS"
+   },
+   "eventCategory": "Data",
+   "eventName": "PutObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_S3"
+   },
+   "eventCategory": "Data",
+   "eventName": "PutObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventCategory": "Data",
+   "eventName": "PutObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "CopyObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "CreateMultipartUpload",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "PutObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "UploadPart",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
+  },
+  "record": {
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "eventCategory": "Data",
+   "eventName": "UploadPartCopy",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
+  },
+  "record": {
+   "errorCode": "AccessDenied",
+   "eventCategory": "Data",
+   "eventName": "PutObject",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv",
+    "x-amz-server-side-encryption-customer-algorithm": "AES256"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
+   }
+  }
+ }
+]

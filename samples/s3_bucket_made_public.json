@@ -1,0 +1,222 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "AccessControlPolicy": {
+     "AccessControlList": {
+      "Grant": [
+       {
+        "Grantee": {
+         "ID": "canonical-user-id"
+        }
+       }
+      ]
+     }
+    },
+    "bucketName": "b"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": "bucket-owner-full-control"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "private"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": null
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketPolicy",
+   "requestParameters": {
+    "bucketName": "b",
+    "bucketPolicy": {
+     "Statement": [
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111:root"
+       },
+       "Resource": "arn:aws:s3:::b/*"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: DeleteBucketPublicAccessBlock"
+  },
+  "record": {
+   "eventName": "DeleteBucketPublicAccessBlock",
+   "requestParameters": {
+    "bucketName": "b"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketAcl"
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "AccessControlPolicy": {
+     "AccessControlList": {
+      "Grant": [
+       {
+        "Grantee": {
+         "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+        }
+       }
+      ]
+     }
+    },
+    "bucketName": "b"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketAcl"
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": "public-read-write"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketAcl"
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "Public-Read"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketAcl"
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "authenticated-read"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketAcl"
+  },
+  "record": {
+   "eventName": "PutBucketAcl",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "public-read"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketPolicy"
+  },
+  "record": {
+   "eventName": "PutBucketPolicy",
+   "requestParameters": {
+    "bucketName": "b",
+    "bucketPolicy": "{\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\"}]}"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 exposure risk on b: PutBucketPolicy"
+  },
+  "record": {
+   "eventName": "PutBucketPolicy",
+   "requestParameters": {
+    "bucketName": "b",
+    "bucketPolicy": {
+     "Statement": [
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": "*",
+       "Resource": "arn:aws:s3:::b/*"
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   }
+  }
+ }
+]

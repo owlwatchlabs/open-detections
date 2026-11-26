@@ -1,0 +1,16 @@
+id: account_contact_changed
+name: Account's contacts changed or account closed
+goal: Stay in
+notices: The root user's email is changed, the security, billing or operations contact is set or removed, the account's contact details are changed, or an account is closed.
+severity: 'medium, high or critical: see severity() in the rule'
+event_names: [StartPrimaryEmailUpdate, AcceptPrimaryEmailUpdate, PutAlternateContact, DeleteAlternateContact, PutContactInformation, CloseAccount]
+needs: Management events, which every trail records.
+check: "Ask the account's owner whether they made the change. A root email changed by somebody else is a takeover: call AWS support and take the account back."
+known_limits:
+  - The root email changed by the root user in the console's account settings page.
+techniques: [T1098, T1531]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+  cis_aws: ['1.1', '1.2']
+from: {library: v0.79.0, commit: 3b21ee9}

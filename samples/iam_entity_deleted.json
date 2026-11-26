@@ -1,0 +1,86 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteUser",
+   "eventSource": "elasticache.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteUser",
+   "eventSource": "identitystore.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteUser",
+   "eventSource": "mq.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteUser",
+   "eventSource": "transfer.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "GetUser"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "IAM role deleted: example-role-1"
+  },
+  "record": {
+   "eventName": "DeleteRole",
+   "requestParameters": {
+    "roleName": "example-role-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "IAM user deleted: example-user-1"
+  },
+  "record": {
+   "eventName": "DeleteUser",
+   "eventSource": "iam.amazonaws.com",
+   "requestParameters": {
+    "userName": "example-user-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "IAM user deleted: example-user-2"
+  },
+  "record": {
+   "eventName": "DeleteUser",
+   "requestParameters": {
+    "userName": "example-user-2"
+   }
+  }
+ }
+]

@@ -1,0 +1,165 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteMembers",
+   "eventSource": "detective.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteMembers",
+   "eventSource": "macie2.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteMembers",
+   "eventSource": "securityhub.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ListDetectors"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "UpdateDetector",
+   "eventSource": "guardduty.amazonaws.com",
+   "requestParameters": {
+    "enable": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "UpdateDetector",
+   "requestParameters": {
+    "enable": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DeleteConfigurationRecorder"
+  },
+  "record": {
+   "eventName": "DeleteConfigurationRecorder"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DeleteDeliveryChannel"
+  },
+  "record": {
+   "eventName": "DeleteDeliveryChannel",
+   "eventSource": "config.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DeleteDeliveryChannel"
+  },
+  "record": {
+   "eventName": "DeleteDeliveryChannel"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DeleteDetector"
+  },
+  "record": {
+   "eventName": "DeleteDetector"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DeleteMembers"
+  },
+  "record": {
+   "eventName": "DeleteMembers",
+   "eventSource": "guardduty.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DeleteMembers"
+  },
+  "record": {
+   "eventName": "DeleteMembers"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: DisableOrganizationAdminAccount"
+  },
+  "record": {
+   "eventName": "DisableOrganizationAdminAccount"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: StopConfigurationRecorder"
+  },
+  "record": {
+   "eventName": "StopConfigurationRecorder"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: StopMonitoringMembers"
+  },
+  "record": {
+   "eventName": "StopMonitoringMembers"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Detective control disabled: UpdateDetector"
+  },
+  "record": {
+   "eventName": "UpdateDetector",
+   "requestParameters": {
+    "enable": false
+   }
+  }
+ }
+]

@@ -1,0 +1,17 @@
+id: access_key_created
+name: New access key
+goal: Stay in
+notices: A long-lived access key is created for a user.
+severity: high
+event_names: [CreateAccessKey]
+needs: Management events, which every trail records.
+check: Ask whoever created the key what it is for. A key nobody asked for is deactivated first and discussed after.
+known_limits:
+  - 'An old key turned back on (UpdateAccessKey): "New access key used from another network" tells it once the key is used from elsewhere.'
+  - An SSH key or a service credential for a user (UploadSSHPublicKey, CreateServiceSpecificCredential); a Bedrock one is "AI model access requested".
+techniques: [T1098.001]
+controls:
+  soc2: [CC6.2, CC7.2]
+  pci: [8.2.4, 8.6.1, 8.6.2, 8.6.3, 10.4.1]
+  cis_aws: ['1.3', '1.10']
+from: {library: v0.79.0, commit: 3b21ee9}

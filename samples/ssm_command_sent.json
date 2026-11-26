@@ -1,0 +1,26 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ListCommands"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "SSM command sent to EC2 (document: AWS-RunShellScript)"
+  },
+  "record": {
+   "eventName": "SendCommand",
+   "requestParameters": {
+    "documentName": "AWS-RunShellScript",
+    "instanceIds": [
+     "i-123"
+    ]
+   }
+  }
+ }
+]

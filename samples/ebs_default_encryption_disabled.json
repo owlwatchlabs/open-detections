@@ -1,0 +1,35 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "EnableEbsEncryptionByDefault"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Default disk encryption key changed in ? (us-east-1): check the key is yours"
+  },
+  "record": {
+   "awsRegion": "us-east-1",
+   "eventName": "ModifyEbsDefaultKmsKeyId",
+   "requestParameters": {
+    "KmsKeyId": "arn:aws:kms:us-east-1:999999999999:key/x"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Disk encryption by default turned off in ? (eu-west-1)"
+  },
+  "record": {
+   "awsRegion": "eu-west-1",
+   "eventName": "DisableEbsEncryptionByDefault"
+  }
+ }
+]

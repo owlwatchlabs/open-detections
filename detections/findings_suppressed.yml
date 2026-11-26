@@ -1,0 +1,15 @@
+id: findings_suppressed
+name: Security findings hidden
+goal: Hide
+notices: A GuardDuty filter is set to archive findings, a Security Hub rule is set to suppress them, or findings are archived or suppressed by hand.
+severity: 'high: see severity() in the rule'
+event_names: [CreateFilter, UpdateFilter, ArchiveFindings, CreateAutomationRule, BatchUpdateAutomationRules, BatchUpdateFindings]
+needs: Management events, which every trail records.
+check: Read what the filter or rule matches and ask who made it. If nobody knows, delete it and look at the findings it hid.
+known_limits:
+  - A filter or rule that lowers severity instead of hiding findings.
+techniques: [T1685]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1, 10.7.1, 10.7.2]
+from: {library: v0.79.0, commit: 3b21ee9}

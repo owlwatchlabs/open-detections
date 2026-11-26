@@ -1,0 +1,218 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AuthorizeSnapshotAccess",
+   "eventSource": "redshift.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "accountWithRestoreAccess": "111111111111",
+    "snapshotIdentifier": "n"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ExportTableToPointInTime",
+   "eventSource": "dynamodb.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "s3Bucket": "mine",
+    "tableArn": "t"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketReplication",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Role": "arn:aws:iam::111111111111:role/example-role-1",
+     "Rule": [
+      {
+       "Destination": {
+        "Account": "111111111111",
+        "Bucket": "arn:aws:s3:::dr"
+       },
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "bucketName": "data"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketReplication",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Role": "arn:aws:iam::111111111111:role/example-role-1",
+     "Rule": [
+      {
+       "Destination": {
+        "Account": "999999999999",
+        "Bucket": "arn:aws:s3:::t"
+       },
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "bucketName": "data"
+   },
+   "userIdentity": {
+    "invokedBy": "cloudformation.amazonaws.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutBucketReplication",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Role": "arn:aws:iam::111111111111:role/example-role-1",
+     "Rule": [
+      {
+       "Destination": {
+        "Account": "999999999999",
+        "Bucket": "arn:aws:s3:::theirs"
+       },
+       "Status": "Disabled"
+      }
+     ]
+    },
+    "bucketName": "data"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "DynamoDB table exported to bucket drop in account 999999999999: arn:aws:dynamodb:us-east-1:111111111111:table/orders"
+  },
+  "record": {
+   "eventName": "ExportTableToPointInTime",
+   "eventSource": "dynamodb.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "s3Bucket": "drop",
+    "s3BucketOwner": "999999999999",
+    "tableArn": "arn:aws:dynamodb:us-east-1:111111111111:table/orders"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Redshift snapshot shared with account 999999999999: nightly"
+  },
+  "record": {
+   "eventName": "AuthorizeSnapshotAccess",
+   "eventSource": "redshift.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "accountWithRestoreAccess": "999999999999",
+    "snapshotIdentifier": "nightly"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 bucket data replicated to bucket theirs in account 999999999999"
+  },
+  "record": {
+   "eventName": "PutBucketReplication",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Role": "arn:aws:iam::111111111111:role/example-role-1",
+     "Rule": [
+      {
+       "Destination": {
+        "Account": "999999999999",
+        "Bucket": "arn:aws:s3:::theirs"
+       },
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "bucketName": "data"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "S3 bucket data replicated to bucket theirs in account 999999999999"
+  },
+  "record": {
+   "eventName": "PutBucketReplication",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Rule": {
+      "Destination": {
+       "Account": "999999999999",
+       "Bucket": "arn:aws:s3:::theirs"
+      },
+      "Status": "Enabled"
+     }
+    },
+    "bucketName": "data"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "S3 bucket data replicated to bucket somewhere (its account not said)"
+  },
+  "record": {
+   "eventName": "PutBucketReplication",
+   "eventSource": "s3.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Role": "arn:aws:iam::111111111111:role/example-role-1",
+     "Rule": [
+      {
+       "Destination": {
+        "Bucket": "arn:aws:s3:::somewhere"
+       },
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "bucketName": "data"
+   }
+  }
+ }
+]

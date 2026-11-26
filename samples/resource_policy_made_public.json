@@ -1,0 +1,214 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "PutResourcePolicy",
+   "eventSource": "logs.amazonaws.com",
+   "requestParameters": {
+    "policyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "SetQueueAttributes",
+   "eventSource": "sqs.amazonaws.com",
+   "requestParameters": {
+    "attributes": {
+     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"StringEquals\": {\"aws:PrincipalOrgID\": \"o-example\"}}}]}"
+    },
+    "queueName": "q",
+    "queueUrl": "q"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "SetQueueAttributes",
+   "eventSource": "sqs.amazonaws.com",
+   "requestParameters": {
+    "attributes": {
+     "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"*\",\"Condition\":{\"ArnEquals\":{\"aws:SourceArn\":\"arn:aws:sns:us-east-1:111122223333:t\"}}}]}"
+    },
+    "queueUrl": "https://sqs.us-east-1.amazonaws.com/111122223333/q"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "SetRepositoryPolicy",
+   "eventSource": "ecr.amazonaws.com",
+   "requestParameters": {
+    "policyText": "not json",
+    "repositoryName": "app"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "SetTopicAttributes",
+   "eventSource": "sns.amazonaws.com",
+   "requestParameters": {
+    "attributeName": "DisplayName",
+    "attributeValue": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
+    "topicArn": "t"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Kms key opened to anyone: k-1"
+  },
+  "record": {
+   "eventName": "PutKeyPolicy",
+   "eventSource": "kms.amazonaws.com",
+   "requestParameters": {
+    "keyId": "k-1",
+    "policy": {
+     "Statement": [
+      {
+       "Action": "kms:Decrypt",
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": [
+         "*"
+        ]
+       }
+      }
+     ]
+    },
+    "policyName": "default"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Secret opened to anyone: prod/db"
+  },
+  "record": {
+   "eventName": "PutResourcePolicy",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "requestParameters": {
+    "resourcePolicy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"secretsmanager:GetSecretValue\",\"Resource\":\"*\"}]}",
+    "secretId": "prod/db"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Public container repository opened to anyone: app"
+  },
+  "record": {
+   "eventName": "SetRepositoryPolicy",
+   "eventSource": "ecr-public.amazonaws.com",
+   "requestParameters": {
+    "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
+    "repositoryName": "app"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Sns topic opened to anyone: arn:aws:sns:us-east-1:111122223333:t"
+  },
+  "record": {
+   "eventName": "SetTopicAttributes",
+   "eventSource": "sns.amazonaws.com",
+   "requestParameters": {
+    "attributeName": "Policy",
+    "attributeValue": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
+    "topicArn": "arn:aws:sns:us-east-1:111122223333:t"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Sqs queue opened to anyone: q"
+  },
+  "record": {
+   "eventName": "CreateQueue",
+   "eventSource": "sqs.amazonaws.com",
+   "requestParameters": {
+    "attributes": {
+     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {}}]}"
+    },
+    "queueName": "q",
+    "queueUrl": "q"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Sqs queue opened to anyone: q"
+  },
+  "record": {
+   "eventName": "SetQueueAttributes",
+   "eventSource": "sqs.amazonaws.com",
+   "requestParameters": {
+    "attributes": {
+     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+    },
+    "queueName": "q",
+    "queueUrl": "q"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Sqs queue opened to anyone: q"
+  },
+  "record": {
+   "eventName": "SetQueueAttributes",
+   "eventSource": "sqs.amazonaws.com",
+   "requestParameters": {
+    "attributes": {
+     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"StringLike\": {\"aws:PrincipalOrgID\": \"*\"}}}]}"
+    },
+    "queueName": "q",
+    "queueUrl": "q"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Secret's policy changed, policy not shown: prod/db"
+  },
+  "record": {
+   "eventName": "PutResourcePolicy",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "requestParameters": {
+    "secretId": "prod/db"
+   }
+  }
+ }
+]

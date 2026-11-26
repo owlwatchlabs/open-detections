@@ -1,0 +1,16 @@
+id: ssm_command_sent
+name: Command sent to a server
+goal: Run commands
+notices: A command is run on a server through Systems Manager, with no SSH.
+severity: high
+event_names: [SendCommand]
+needs: Management events, which every trail records.
+check: Read the command that was run and on which servers, and ask the person who sent it.
+known_limits:
+  - Commands scheduled through State Manager associations, or run by an Automation document.
+  - An instance's user data changed so a command runs at its next start.
+techniques: [T1651]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

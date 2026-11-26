@@ -1,0 +1,17 @@
+id: domain_transfer_unlocked
+name: Domain transfer unlocked
+goal: Destroy or lock out
+notices: A domain registered with Route 53 has its transfer lock turned off, its transfer code read, or is offered to another AWS account.
+severity: 'high or critical: see severity() in the rule'
+event_names: [DisableDomainTransferLock, disableDomainTransferLock, TransferDomainToAnotherAwsAccount, transferDomainToAnotherAwsAccount, RetrieveDomainAuthCode, retrieveDomainAuthCode]
+needs: Management events, which every trail records.
+check: "Ask who did it right away. Turn the lock back on, and cancel any transfer you don't recognize: whoever gets the domain gets its website and mail."
+known_limits:
+  - "The domain's name servers or contacts changed (UpdateDomainNameservers, UpdateDomainContact): its website and mail move without a transfer."
+  - Records changed in the domain's hosted zone (ChangeResourceRecordSets), which point its website or mail elsewhere.
+  - 'Domains registered elsewhere: only Route 53 Domains is read.'
+techniques: [T1584.001]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

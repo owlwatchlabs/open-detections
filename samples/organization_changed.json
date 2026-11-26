@@ -1,0 +1,69 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeletePolicy",
+   "eventSource": "iam.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DetachPolicy",
+   "eventSource": "iot.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ListAccounts"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "AWS Organization change: CreateAccount"
+  },
+  "record": {
+   "eventName": "CreateAccount"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "AWS Organization change: DeletePolicy"
+  },
+  "record": {
+   "eventName": "DeletePolicy",
+   "eventSource": "organizations.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "AWS Organization change: DeletePolicy"
+  },
+  "record": {
+   "eventName": "DeletePolicy"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "AWS Organization change: LeaveOrganization"
+  },
+  "record": {
+   "eventName": "LeaveOrganization"
+  }
+ }
+]

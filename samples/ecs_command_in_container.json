@@ -1,0 +1,85 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-34",
+   "eventName": "DescribeTasks",
+   "eventSource": "ecs.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-35",
+   "eventName": "ExecuteCommand",
+   "eventSource": "ssm.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {},
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Command run in container api of task 0123abcd (cluster prod): /bin/sh"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "e-33",
+   "eventName": "ExecuteCommand",
+   "eventSource": "ecs.amazonaws.com",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "cluster": "arn:aws:ecs:us-east-2:111122223333:cluster/prod",
+    "command": "/bin/sh",
+    "container": "api",
+    "interactive": true,
+    "task": "arn:aws:ecs:us-east-2:111122223333:task/prod/0123abcd"
+   },
+   "responseElements": null,
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ }
+]

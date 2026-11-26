@@ -1,0 +1,70 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DisableDomainTransferLock",
+   "eventSource": "route53.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Domain offered to another AWS account: example.com"
+  },
+  "record": {
+   "eventName": "TransferDomainToAnotherAwsAccount",
+   "eventSource": "route53domains.amazonaws.com",
+   "requestParameters": {
+    "accountId": "444455556666",
+    "domainName": "example.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Domain transfer code read: example.com"
+  },
+  "record": {
+   "eventName": "retrieveDomainAuthCode",
+   "eventSource": "route53domains.amazonaws.com",
+   "requestParameters": {
+    "domainName": "example.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Domain transfer lock turned off: example.com"
+  },
+  "record": {
+   "eventName": "DisableDomainTransferLock",
+   "eventSource": "route53domains.amazonaws.com",
+   "requestParameters": {
+    "domainName": "example.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Domain transfer lock turned off: example.com"
+  },
+  "record": {
+   "eventName": "disableDomainTransferLock",
+   "eventSource": "route53domains.amazonaws.com",
+   "requestParameters": {
+    "domainName": {
+     "name": "example.com"
+    }
+   }
+  }
+ }
+]

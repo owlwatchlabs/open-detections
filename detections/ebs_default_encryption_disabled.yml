@@ -1,0 +1,16 @@
+id: ebs_default_encryption_disabled
+name: Disk encryption by default turned off
+goal: Expose or take data
+notices: New disks in a region stop being encrypted by default, or the default encryption key is changed.
+severity: medium
+event_names: [DisableEbsEncryptionByDefault, ModifyEbsDefaultKmsKeyId]
+needs: Management events, which every trail records.
+check: Ask who turned it off and why, and turn it back on. Look for unencrypted disks or snapshots made since.
+known_limits:
+  - The default key itself opened to one other account (PutKeyPolicy, CreateGrant); a key opened to anyone is "Resource opened to anyone".
+techniques: [T1578]
+controls:
+  soc2: [CC7.1, CC7.2]
+  pci: [3.5.1, 10.4.1]
+  cis_aws: [5.1.1]
+from: {library: v0.79.0, commit: 3b21ee9}

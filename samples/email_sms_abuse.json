@@ -1,0 +1,264 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "CreateEmailIdentity",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "emailIdentity": "x.example"
+   },
+   "userIdentity": {
+    "invokedBy": "cloudformation.amazonaws.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "CreateEmailIdentity",
+   "eventSource": "sns.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "emailIdentity": "x.example"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "DeleteEmailIdentity",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "emailIdentity": "x.example"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "PutAccountSendingAttributes",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "sendingEnabled": false
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "PutAccountSendingAttributes",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {}
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "UpdateAccountSendingEnabled",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "enabled": false
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "UpdateAccountSendingEnabled",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {}
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "SES production access requested for https://shop.example"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "PutAccountDetails",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "mailType": "MARKETING",
+    "productionAccessEnabled": true,
+    "websiteURL": "https://shop.example"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Phone number added to the SNS text message sandbox"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "CreateSMSSandboxPhoneNumber",
+   "eventSource": "sns.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "phoneNumber": "+15550100"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES account details filed"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "PutAccountDetails",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "MailType": "TRANSACTIONAL"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES sending identity added: ceo@example.com"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "VerifyEmailIdentity",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "emailAddress": "ceo@example.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES sending identity added: example.org"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "VerifyDomainIdentity",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "domain": "example.org"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES sending identity added: news.example"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "CreateEmailIdentity",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "emailIdentity": "news.example"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES sending identity added: ops@example.com"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "VerifyEmailAddress",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "EmailAddress": "ops@example.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES sending turned back on"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "PutAccountSendingAttributes",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "sendingEnabled": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SES sending turned back on"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "UpdateAccountSendingEnabled",
+   "eventSource": "ses.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "enabled": true
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "SNS text message settings changed: DefaultSMSType, MonthlySpendLimit"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "SetSMSAttributes",
+   "eventSource": "sns.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "attributes": {
+     "DefaultSMSType": "Promotional",
+     "MonthlySpendLimit": "5000"
+    }
+   }
+  }
+ }
+]

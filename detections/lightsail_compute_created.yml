@@ -1,0 +1,15 @@
+id: lightsail_compute_created
+name: Lightsail servers created
+goal: Hide
+notices: 'Lightsail instances or a Lightsail container service are created: servers outside EC2, in their own console, on the same bill.'
+severity: medium
+event_names: [CreateInstances, CreateInstancesFromSnapshot, CreateContainerService]
+needs: Management events, which every trail records.
+check: Ask who created them and what for. If your team doesn't use Lightsail, delete them and block whoever made them.
+known_limits:
+  - Lightsail databases, buckets and distributions.
+techniques: [T1578.002]
+controls:
+  soc2: [CC6.8, CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

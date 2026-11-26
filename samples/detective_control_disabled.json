@@ -1,0 +1,126 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DescribeAlarms"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective control disabled: DeleteAlarms"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "a1",
+   "eventName": "DeleteAlarms",
+   "eventSource": "monitoring.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "alarmNames": [
+     "cpu"
+    ]
+   },
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective control disabled: DeleteAlarms"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "a1",
+   "eventName": "DeleteAlarms",
+   "eventSource": "monitoring.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "alarmNames": [
+     "cpu"
+    ]
+   },
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective control disabled: DeleteAlarms"
+  },
+  "record": {
+   "eventName": "DeleteAlarms",
+   "requestParameters": {
+    "alarmNames": [
+     "prod-alarm"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective control disabled: DeleteConfigRule"
+  },
+  "record": {
+   "eventName": "DeleteConfigRule"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective control disabled: DeleteFlowLogs"
+  },
+  "record": {
+   "eventName": "DeleteFlowLogs",
+   "requestParameters": {
+    "flowLogIds": [
+     "fl-1"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective control disabled: DisableAlarmActions"
+  },
+  "record": {
+   "eventName": "DisableAlarmActions"
+  }
+ }
+]

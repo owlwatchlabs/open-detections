@@ -1,0 +1,36 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DescribeInstances"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyInstanceAttribute",
+   "requestParameters": {
+    "disableApiTermination": true,
+    "instanceId": "i-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "EC2 userData modified (boot-script injection): i-1"
+  },
+  "record": {
+   "eventName": "ModifyInstanceAttribute",
+   "requestParameters": {
+    "instanceId": "i-1",
+    "userData": "base64script"
+   }
+  }
+ }
+]
