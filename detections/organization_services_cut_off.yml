@@ -1,0 +1,16 @@
+id: organization_services_cut_off
+name: Organization service cut off
+goal: Hide
+notices: An AWS service is cut off from acting across the organization, or the account that ran it for the organization is removed as its delegated administrator.
+severity: critical
+event_names: [DeregisterDelegatedAdministrator, DisableAWSServiceAccess]
+needs: Management events, which every trail records.
+check: Check which service it was and whether whoever runs the organization planned it. Cut off, a security service stops in every account at once, and CloudFormation StackSets stops reaching the member accounts.
+known_limits:
+  - "A service turned off in each account one by one, or a security tool's own settings changed: other detections read those."
+techniques: [T1685, T1666]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+  cis_aws: ['4.15']
+from: {library: v0.79.0, commit: 3b21ee9}

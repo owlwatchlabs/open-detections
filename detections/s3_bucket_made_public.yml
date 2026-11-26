@@ -1,0 +1,19 @@
+id: s3_bucket_made_public
+name: Bucket made public
+goal: Expose or take data
+notices: 'A change can expose a bucket: a public policy or access list, or the public access block removed.'
+severity: high
+event_names: [PutBucketAcl, PutBucketPolicy, PutBucketPublicAccessBlock, DeleteBucketPublicAccessBlock]
+needs: Management events, which every trail records.
+check: "Open the bucket's permissions: is it public now, and what does it hold? Close it first if the data isn't meant to be public."
+known_limits:
+  - Access granted to one particular outside account, rather than to everyone.
+  - A bucket created already public, with a public ACL in the same call (possible only where its owner turned ACLs on).
+  - 'Single objects made public with their own ACL (PutObjectAcl): a data event, which no detection reads.'
+  - "The account-wide public access block removed (S3 Control's PutPublicAccessBlock or DeletePublicAccessBlock): \"S3 Block Public Access loosened for the account\" tells that."
+techniques: [T1530]
+controls:
+  soc2: [CC6.6, CC7.1, CC7.2]
+  pci: [1.4.2, 10.4.1]
+  cis_aws: [2.1.4, '4.8']
+from: {library: v0.79.0, commit: 3b21ee9}

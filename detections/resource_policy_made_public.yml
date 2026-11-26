@@ -1,0 +1,17 @@
+id: resource_policy_made_public
+name: Resource opened to anyone
+goal: Expose or take data
+notices: A topic, queue, secret, container repository or KMS key gets a policy that lets anyone in, with no condition.
+severity: 'medium, high or critical: see severity() in the rule'
+event_names: [SetTopicAttributes, CreateTopic, SetQueueAttributes, CreateQueue, PutResourcePolicy, SetRepositoryPolicy, PutKeyPolicy, CreateKey]
+needs: Management events, which every trail records.
+check: Look at the policy that was set and who set it. Put the previous policy back unless the resource is meant to be public.
+known_limits:
+  - A policy that lets in one particular outside account rather than everyone.
+  - Other resources that take a policy, such as EventBridge buses, OpenSearch domains or EFS file systems. Buckets and Lambda functions have their own detections.
+techniques: [T1530]
+controls:
+  soc2: [CC6.6, CC7.1, CC7.2]
+  pci: [1.4.2, 10.4.1]
+  cis_aws: ['4.8']
+from: {library: v0.79.0, commit: 3b21ee9}

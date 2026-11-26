@@ -1,0 +1,36 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "Decrypt"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "KMS key at risk: ScheduleKeyDeletion on k-1"
+  },
+  "record": {
+   "eventName": "ScheduleKeyDeletion",
+   "requestParameters": {
+    "keyId": "k-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "KMS key at risk: DisableKey on k-1"
+  },
+  "record": {
+   "eventName": "DisableKey",
+   "requestParameters": {
+    "keyId": "k-1"
+   }
+  }
+ }
+]

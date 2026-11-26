@@ -1,0 +1,189 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "BatchUpdateFindings",
+   "eventSource": "securityhub.amazonaws.com",
+   "requestParameters": {
+    "workflow": {
+     "status": "RESOLVED"
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "BatchUpdateFindings",
+   "eventSource": "securityhub.amazonaws.com",
+   "requestParameters": {
+    "workflow": {
+     "status": "SUPPRESSED"
+    }
+   },
+   "userIdentity": {
+    "invokedBy": "securityhub.amazonaws.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateAutomationRule",
+   "eventSource": "securityhub.amazonaws.com",
+   "requestParameters": {
+    "actions": [
+     {
+      "findingFieldsUpdate": {
+       "note": {
+        "text": "x"
+       }
+      },
+      "type": "FINDING_FIELDS_UPDATE"
+     }
+    ],
+    "ruleName": "tag"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateFilter",
+   "eventSource": "guardduty.amazonaws.com",
+   "requestParameters": {
+    "action": "NOOP",
+    "name": "x"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateFilter",
+   "eventSource": "inspector2.amazonaws.com",
+   "requestParameters": {
+    "action": "ARCHIVE"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "GuardDuty filter archives findings: quiet"
+  },
+  "record": {
+   "eventName": "CreateFilter",
+   "eventSource": "guardduty.amazonaws.com",
+   "requestParameters": {
+    "action": "ARCHIVE",
+    "detectorId": "d1",
+    "findingCriteria": {
+     "criterion": {}
+    },
+    "name": "quiet"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Security Hub rule changed to suppress findings"
+  },
+  "record": {
+   "eventName": "BatchUpdateAutomationRules",
+   "eventSource": "securityhub.amazonaws.com",
+   "requestParameters": {
+    "updateAutomationRulesRequestItems": [
+     {
+      "actions": [
+       {
+        "findingFieldsUpdate": {
+         "workflow": {
+          "status": "SUPPRESSED"
+         }
+        }
+       }
+      ],
+      "ruleArn": "r"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Security Hub rule suppresses findings: mute"
+  },
+  "record": {
+   "eventName": "CreateAutomationRule",
+   "eventSource": "securityhub.amazonaws.com",
+   "requestParameters": {
+    "actions": [
+     {
+      "findingFieldsUpdate": {
+       "workflow": {
+        "status": "SUPPRESSED"
+       }
+      },
+      "type": "FINDING_FIELDS_UPDATE"
+     }
+    ],
+    "ruleName": "mute"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 Security Hub finding(s) suppressed"
+  },
+  "record": {
+   "eventName": "BatchUpdateFindings",
+   "eventSource": "securityhub.amazonaws.com",
+   "requestParameters": {
+    "findingIdentifiers": [
+     {
+      "id": "f"
+     }
+    ],
+    "workflow": {
+     "status": "SUPPRESSED"
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "2 GuardDuty finding(s) archived: d1"
+  },
+  "record": {
+   "eventName": "ArchiveFindings",
+   "eventSource": "guardduty.amazonaws.com",
+   "requestParameters": {
+    "detectorId": "d1",
+    "findingIds": [
+     "a",
+     "b"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,210 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "Disable",
+   "eventSource": "ec2.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "EnableSecurityHub",
+   "eventSource": "securityhub.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "UpdateMacieSession",
+   "eventSource": "macie2.amazonaws.com",
+   "requestParameters": {
+    "status": "ENABLED"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Inspector turned off: ? (?)"
+  },
+  "record": {
+   "eventName": "Disable",
+   "eventSource": "inspector2.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Security Hub turned off: 111111111111 (us-east-2)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "c1",
+   "eventName": "DisableSecurityHub",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {},
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Security Hub turned off: ? (?)"
+  },
+  "record": {
+   "eventName": "DisableSecurityHubV2",
+   "eventSource": "securityhub.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "Security Hub turned off: ? (us-east-1)"
+  },
+  "record": {
+   "awsRegion": "us-east-1",
+   "eventName": "DisableSecurityHub",
+   "eventSource": "securityhub.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Detective's behavior graph deleted: 111111111111 (us-east-2)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "c1",
+   "eventName": "DeleteGraph",
+   "eventSource": "detective.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {},
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "IAM Access Analyzer deleted: 111111111111 (us-east-2)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "c1",
+   "eventName": "DeleteAnalyzer",
+   "eventSource": "access-analyzer.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {},
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "IAM Access Analyzer deleted: org"
+  },
+  "record": {
+   "eventName": "DeleteAnalyzer",
+   "eventSource": "access-analyzer.amazonaws.com",
+   "requestParameters": {
+    "analyzerName": "org"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Macie paused: ? (?)"
+  },
+  "record": {
+   "eventName": "UpdateMacieSession",
+   "eventSource": "macie2.amazonaws.com",
+   "requestParameters": {
+    "status": "PAUSED"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Security Hub standards turned off: 111111111111 (us-east-2)"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventID": "c1",
+   "eventName": "BatchDisableStandards",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventTime": "2026-01-01T00:00:00Z",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {},
+   "sourceIPAddress": "198.51.100.7",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   }
+  }
+ }
+]

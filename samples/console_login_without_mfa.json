@@ -1,0 +1,40 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "additionalEventData": {
+    "MFAUsed": "Yes"
+   },
+   "eventName": "ConsoleLogin",
+   "responseElements": {
+    "ConsoleLogin": "Success"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:iam::1:user/example-user-1",
+    "type": "IAMUser"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "example-user-1 signed in to the console without MFA"
+  },
+  "record": {
+   "additionalEventData": {
+    "MFAUsed": "No"
+   },
+   "eventName": "ConsoleLogin",
+   "responseElements": {
+    "ConsoleLogin": "Success"
+   },
+   "userIdentity": {
+    "arn": "arn:aws:iam::1:user/example-user-1",
+    "type": "IAMUser"
+   }
+  }
+ }
+]

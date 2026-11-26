@@ -1,0 +1,17 @@
+id: mfa_device_removed
+name: MFA device removed
+goal: Get in
+notices: An IAM user's MFA device, or the root user's, is turned off.
+severity: 'high or critical: see severity() in the rule'
+event_names: [DeactivateMFADevice]
+needs: Management events, which every trail records.
+check: Ask the user whether they removed it, for example after changing phones. If not, change their password and look at what their sessions did.
+known_limits:
+  - 'A second device added to a user by someone else (EnableMFADevice): "Several ways back in" counts it as one step of several, not an alert of its own.'
+  - 'A user deleted outright: "User or role deleted" tells that.'
+techniques: [T1556.006]
+controls:
+  soc2: [CC7.2]
+  pci: [8.4.1, 8.4.2, 10.4.1]
+  cis_aws: ['1.4', '1.5', '1.9']
+from: {library: v0.79.0, commit: 3b21ee9}

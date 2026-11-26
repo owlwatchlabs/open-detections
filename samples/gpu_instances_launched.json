@@ -1,0 +1,545 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "c7gn.xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "d3.xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "gp3.unknown",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "gp3.unknown"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "i4i.large"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "m5.large",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "m5.large"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "m6g.large"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "r6g.large"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "t3.micro",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "t3.micro"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "launchTemplate": {
+     "launchTemplateId": "lt-1"
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceType": "m5.large"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "12 instance(s) with accelerators launched: g5.xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "g5.xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 12
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-1",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-2",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-3",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-4",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-5",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-6",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-7",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-8",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-9",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-10",
+       "instanceType": "g5.xlarge"
+      },
+      {
+       "instanceId": "i-11",
+       "instanceType": "g5.xlarge"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Auto Scaling group of up to 999 instance(s) with accelerators: g5.xlarge, p4d.24xlarge"
+  },
+  "record": {
+   "eventName": "CreateAutoScalingGroup",
+   "requestParameters": {
+    "autoScalingGroupName": "a",
+    "maxSize": 999,
+    "mixedInstancesPolicy": {
+     "launchTemplate": {
+      "overrides": [
+       {
+        "instanceType": "p4d.24xlarge"
+       },
+       {
+        "instanceType": "g5.xlarge"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: g4dn.xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "g4dn.xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "g4dn.xlarge"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: g5.12xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "launchTemplate": {
+     "launchTemplateId": "lt-1"
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceType": "g5.12xlarge"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: g7e.2xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "g7e.2xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: gr6.4xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "gr6.4xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: inf2.xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "inf2.xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "inf2.xlarge"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: p4d.24xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "p4d.24xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "p4d.24xlarge"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: p4de.24xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "p4de.24xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: p6-b200.48xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "p6-b200.48xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: p6e-gb200.36xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "p6e-gb200.36xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: trn1.32xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "trn1.32xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "trn1.32xlarge"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: trn3.48xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "trn3.48xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "1 instance(s) with accelerators launched: vt1.3xlarge"
+  },
+  "record": {
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "vt1.3xlarge"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Dry run: 4 instance(s) with accelerators asked for: p5.48xlarge"
+  },
+  "record": {
+   "errorCode": "Client.DryRunOperation",
+   "eventName": "RunInstances",
+   "requestParameters": {
+    "instanceType": "p5.48xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "maxCount": 4
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Launch template set up for instances with accelerators: g4dn.xlarge"
+  },
+  "record": {
+   "eventName": "CreateLaunchTemplate",
+   "requestParameters": {
+    "CreateLaunchTemplateRequest": {
+     "LaunchTemplateData": {
+      "InstanceType": "g4dn.xlarge"
+     },
+     "LaunchTemplateName": "x"
+    }
+   }
+  }
+ }
+]

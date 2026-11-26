@@ -1,0 +1,25 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateAccessKey"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Access key created for example-user-1"
+  },
+  "record": {
+   "eventName": "CreateAccessKey",
+   "responseElements": {
+    "accessKey": {
+     "userName": "example-user-1"
+    }
+   }
+  }
+ }
+]

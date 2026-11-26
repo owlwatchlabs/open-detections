@@ -1,0 +1,16 @@
+id: database_exposed
+name: Database opened or its password replaced
+goal: Expose or take data
+notices: A database is made reachable from the internet, its master password is replaced, its deletion protection is turned off, or it is deleted with no final snapshot.
+severity: 'medium or high: see severity() in the rule'
+event_names: [ModifyDBInstance, ModifyDBCluster, ModifyCluster, DeleteDBInstance, DeleteDBCluster]
+needs: Management events, which every trail records.
+check: Ask the database's owner whether they made the change. If not, make it private again, set a new password and look at who signed in since.
+known_limits:
+  - A database restored from a snapshot as public.
+techniques: [T1098, T1485]
+controls:
+  soc2: [CC6.6, CC7.1, CC7.2]
+  pci: [1.4.2, 10.4.1]
+  cis_aws: [2.2.3]
+from: {library: v0.79.0, commit: 3b21ee9}

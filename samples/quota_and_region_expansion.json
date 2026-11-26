@@ -1,0 +1,137 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "DisableRegion",
+   "eventSource": "account.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "RegionName": "ap-east-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "RequestServiceQuotaIncrease",
+   "eventSource": "ec2.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "serviceCode": "ec2"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "EC2 quota for G and VT instances raised to 64 in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "RequestServiceQuotaIncrease",
+   "eventSource": "servicequotas.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-DB2E81BA",
+    "serviceCode": "ec2"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "EC2 quota for P Spot instances raised to 64 in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "RequestServiceQuotaIncrease",
+   "eventSource": "servicequotas.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-7212CCBC",
+    "serviceCode": "ec2"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Region ap-east-1 turned on for account 999999999999"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "EnableRegion",
+   "eventSource": "account.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "AccountId": "999999999999",
+    "RegionName": "ap-east-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "low",
+   "title": "Quota L-0263D0A3 of ec2 raised to 64 in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "RequestServiceQuotaIncrease",
+   "eventSource": "servicequotas.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-0263D0A3",
+    "serviceCode": "ec2"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "low",
+   "title": "Quota L-B99A9384 of lambda raised to 5000 in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "RequestServiceQuotaIncrease",
+   "eventSource": "servicequotas.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "DesiredValue": 5000,
+    "QuotaCode": "L-B99A9384",
+    "ServiceCode": "lambda"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "EC2 quota for Standard instances raised to 64 in us-east-2"
+  },
+  "record": {
+   "awsRegion": "us-east-2",
+   "eventName": "RequestServiceQuotaIncrease",
+   "eventSource": "servicequotas.amazonaws.com",
+   "recipientAccountId": "111111111111",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-1216C47A",
+    "serviceCode": "ec2"
+   }
+  }
+ }
+]

@@ -1,0 +1,64 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifySnapshotAttribute",
+   "requestParameters": {
+    "createVolumePermission": {
+     "add": {
+      "items": []
+     }
+    },
+    "snapshotId": "snap-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "EBS snapshot shared externally: snap-1"
+  },
+  "record": {
+   "eventName": "ModifySnapshotAttribute",
+   "requestParameters": {
+    "attributeType": "createVolumePermission",
+    "createVolumePermission": {
+     "add": {
+      "items": [
+       {
+        "group": "all"
+       }
+      ]
+     }
+    },
+    "snapshotId": "snap-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "EBS snapshot shared externally: snap-1"
+  },
+  "record": {
+   "eventName": "ModifySnapshotAttribute",
+   "requestParameters": {
+    "attributeType": "createVolumePermission",
+    "createVolumePermission": {
+     "add": {
+      "items": [
+       {
+        "userId": "111122223333"
+       }
+      ]
+     }
+    },
+    "snapshotId": "snap-1"
+   }
+  }
+ }
+]

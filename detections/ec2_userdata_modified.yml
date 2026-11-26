@@ -1,0 +1,16 @@
+id: ec2_userdata_modified
+name: Startup script changed on a server
+goal: Run commands
+notices: The script a server runs when it starts is replaced.
+severity: high
+event_names: [ModifyInstanceAttribute]
+needs: Management events, which every trail records.
+check: 'Read the new startup script before the server starts again: it can run with full rights on the server.'
+known_limits:
+  - A startup script put in a launch template or launch configuration (CreateLaunchTemplateVersion), run by every server started from it.
+  - A new server launched with its own startup script (RunInstances).
+techniques: [T1059, T1546]
+controls:
+  soc2: [CC7.2, CC8.1]
+  pci: [6.5.1, 10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

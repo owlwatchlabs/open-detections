@@ -1,0 +1,49 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateBudget",
+   "eventSource": "budgets.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "DeleteNotification",
+   "eventSource": "codestar-notifications.amazonaws.com"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Budget deleted: monthly"
+  },
+  "record": {
+   "eventName": "DeleteBudget",
+   "eventSource": "budgets.amazonaws.com",
+   "requestParameters": {
+    "accountId": "1",
+    "budgetName": "monthly"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Cost anomaly monitor deleted: abc"
+  },
+  "record": {
+   "eventName": "DeleteAnomalyMonitor",
+   "eventSource": "ce.amazonaws.com",
+   "requestParameters": {
+    "monitorArn": "arn:aws:ce::111111111111:anomalymonitor/abc"
+   }
+  }
+ }
+]

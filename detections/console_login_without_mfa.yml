@@ -1,0 +1,17 @@
+id: console_login_without_mfa
+name: Console sign-in without MFA
+goal: Get in
+notices: An IAM user or the root user signs in to the AWS console and no second factor was used.
+severity: high
+event_names: [ConsoleLogin]
+needs: Management events, which every trail records.
+check: Ask the user whether that sign-in was theirs. If it was, have them add MFA; if it wasn't, change the password and look at what the session did.
+known_limits:
+  - 'Sign-ins through IAM Identity Center or another identity provider: whether a second factor was asked is up to the provider.'
+  - "Calls made with a user's access key, which never ask for a second factor: only console sign-ins are read."
+techniques: [T1078.004]
+controls:
+  soc2: [CC7.2]
+  pci: [8.4.1, 8.4.2, 10.4.1]
+  cis_aws: ['1.9', '4.2']
+from: {library: v0.79.0, commit: 3b21ee9}

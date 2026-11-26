@@ -1,0 +1,49 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "ModifyDBSnapshotAttribute",
+   "requestParameters": {
+    "attributeName": "restore",
+    "dBSnapshotIdentifier": "snap-1",
+    "valuesToAdd": []
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "critical",
+   "title": "RDS snapshot snap-1 shared to PUBLIC"
+  },
+  "record": {
+   "eventName": "ModifyDBSnapshotAttribute",
+   "requestParameters": {
+    "attributeName": "restore",
+    "dBSnapshotIdentifier": "snap-1",
+    "valuesToAdd": [
+     "all"
+    ]
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "RDS snapshot snap-1 shared to 111122223333"
+  },
+  "record": {
+   "eventName": "ModifyDBSnapshotAttribute",
+   "requestParameters": {
+    "attributeName": "restore",
+    "dBSnapshotIdentifier": "snap-1",
+    "valuesToAdd": [
+     "111122223333"
+    ]
+   }
+  }
+ }
+]

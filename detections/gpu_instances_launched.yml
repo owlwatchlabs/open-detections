@@ -1,0 +1,16 @@
+id: gpu_instances_launched
+name: Instances with accelerators launched
+goal: Destroy or lock out
+notices: Instances with GPUs, machine-learning chips or FPGAs are launched, or set up to be launched in a template, an Auto Scaling group or a fleet.
+severity: 'medium or high: see severity() in the rule'
+event_names: [RunInstances, CreateLaunchTemplate, CreateLaunchTemplateVersion, CreateAutoScalingGroup, CreateFleet, RequestSpotInstances, RequestSpotFleet]
+needs: Management events, which every trail records.
+check: 'Ask who launched them and what for. If nobody knows, stop them: they are among the most expensive instances, and miners use them.'
+known_limits:
+  - Mining on large instances without accelerators.
+  - "Accelerated capacity started through SageMaker, AWS Batch, EKS node groups or ECS: this detection doesn't read their calls."
+techniques: [T1496, T1496.001]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

@@ -1,0 +1,16 @@
+id: organization_changed
+name: Organization changed
+goal: Hide
+notices: An account leaves, is removed, invited or created, or an organization policy is deleted, detached, edited or switched off.
+severity: 'high or critical: see severity() in the rule'
+event_names: [LeaveOrganization, CreateAccount, InviteAccountToOrganization, RemoveAccountFromOrganization, DeletePolicy, DetachPolicy, DisablePolicyType, UpdatePolicy]
+needs: Management events, which every trail records.
+check: Check which account or policy changed and whether the organization's owners planned it. An account that left is no longer under any of the organization's policies.
+known_limits:
+  - 'Organization services cut off from the organization (DisableAWSServiceAccess) or their delegated administrator removed: "Organization service cut off" tells that.'
+techniques: [T1666]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+  cis_aws: ['4.15']
+from: {library: v0.79.0, commit: 3b21ee9}

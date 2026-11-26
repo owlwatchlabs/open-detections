@@ -1,0 +1,13 @@
+id: ec2_block_public_access_disabled
+name: Block on public images or snapshots turned off
+goal: Expose or take data
+notices: The account-wide block that stops machine images or disk snapshots from being made public is turned off.
+severity: 'medium or high: see severity() in the rule'
+event_names: [DisableImageBlockPublicAccess, DisableSnapshotBlockPublicAccess, EnableSnapshotBlockPublicAccess]
+needs: Management events, which every trail records.
+check: Ask who turned it off and why, and turn it back on. Then look for images or snapshots made public since.
+techniques: [T1537]
+controls:
+  soc2: [CC7.1, CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

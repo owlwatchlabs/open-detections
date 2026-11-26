@@ -1,0 +1,15 @@
+id: cost_alerting_disabled
+name: Cost alerts removed
+goal: Hide
+notices: A budget, a budget's alert or its recipient is deleted, or a cost anomaly monitor or its alert is deleted.
+severity: medium
+event_names: [DeleteBudget, DeleteNotification, DeleteSubscriber, DeleteAnomalyMonitor, DeleteAnomalySubscription]
+needs: Management events, which every trail records.
+check: Ask whoever owns the bill whether they removed it. If not, put it back and look at what is running on the account that wasn't before.
+known_limits:
+  - A budget's amount or an alert's threshold raised.
+techniques: [T1685, T1496]
+controls:
+  soc2: [CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}

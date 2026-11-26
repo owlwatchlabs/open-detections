@@ -1,0 +1,228 @@
+[
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission",
+   "recipientAccountId": "111122223333",
+   "requestParameters": {
+    "functionName": "arn:aws:lambda:us-east-2:210987654321:function:f",
+    "principal": "arn:aws:iam::210987654321:role/example-role-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::111122223333:root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::111:role/example-role-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "a:b:c:d:999999999999:e"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::12345:root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::210987654321:role/example-role-1"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::210987654321:root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::cloudfront:user/x"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:s3:::a-bucket"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": false
+  },
+  "record": {
+   "eventName": "CreateFunction"
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Lambda invoke granted to '*' on f"
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "*"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Lambda invoke granted to '111122223333' on f"
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "111122223333"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Lambda invoke granted to '123456789012' on f"
+  },
+  "record": {
+   "eventName": "AddPermission",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "123456789012"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Lambda invoke granted to 'arn:aws:iam::111122223333:role/example-role-2' on f"
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::111122223333:role/example-role-2"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Lambda invoke granted to 'arn:aws:iam::111122223333:root' on f"
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "recipientAccountId": "210987654321",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "arn:aws:iam::111122223333:root"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "high",
+   "title": "Lambda invoke granted to 'events.amazonaws.com' on f (no source restriction)"
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "requestParameters": {
+    "functionName": "f",
+    "principal": "events.amazonaws.com"
+   }
+  }
+ },
+ {
+  "expect": {
+   "alert": true,
+   "severity": "medium",
+   "title": "Lambda invoke granted to '*' on hook"
+  },
+  "record": {
+   "eventName": "AddPermission20150331v2",
+   "requestParameters": {
+    "action": "lambda:InvokeFunctionUrl",
+    "functionName": "hook",
+    "functionUrlAuthType": "NONE",
+    "principal": "*"
+   }
+  }
+ }
+]

@@ -1,0 +1,15 @@
+id: sse_c_objects_written
+name: Objects encrypted with the writer's own key
+goal: Destroy or lock out
+notices: An object is written, copied or uploaded encrypted with a key the writer provides (SSE-C), as in the Codefinger ransom, where only the attacker holds the key.
+severity: critical
+event_names: [PutObject, CopyObject, CreateMultipartUpload, UploadPart, UploadPartCopy]
+needs: S3 data events (object writes) for the buckets you want watched. No trail records them by default.
+check: Find who wrote it. If it isn't an application of yours that uses its own keys, stop that principal now, block SSE-C on the bucket again, and restore the objects from versions or a backup.
+known_limits:
+  - Buckets whose object writes your trail doesn't record.
+techniques: [T1486]
+controls:
+  soc2: [A1.2, CC7.2]
+  pci: [10.4.1]
+from: {library: v0.79.0, commit: 3b21ee9}
