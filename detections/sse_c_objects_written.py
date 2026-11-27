@@ -3,7 +3,7 @@
 """Objects encrypted with the writer's own key.
 
 What it notices, what to check, what it can't see and the events it reads: sse_c_objects_written.yml.
-Exported from Owlwatch's detection library at v0.79.0, commit 3b21ee9."""
+Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
 
 ID = "sse_c_objects_written"
 EVENT_NAMES = ["PutObject", "CopyObject", "CreateMultipartUpload", "UploadPart", "UploadPartCopy"]

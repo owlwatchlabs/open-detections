@@ -1,34 +1,189 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "errorCode": "Client.DryRunOperation",
+   "requestParameters": {
+    "instanceType": "p5.48xlarge",
+    "instancesSet": {
+     "items": [
+      {
+       "maxCount": 4
+      }
+     ]
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000000",
+   "eventID": "00000000-0000-4000-8000-a01900000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "autoscaling.amazonaws.com",
+   "eventName": "CreateAutoScalingGroup",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "autoScalingGroupName": "a",
+    "maxSize": 999,
+    "mixedInstancesPolicy": {
+     "launchTemplate": {
+      "overrides": [
+       {
+        "instanceType": "p4d.24xlarge"
+       },
+       {
+        "instanceType": "g5.xlarge"
+       }
+      ]
+     }
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000001",
+   "eventID": "00000000-0000-4000-8000-a01900000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "CreateLaunchTemplate",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "CreateLaunchTemplateRequest": {
+     "LaunchTemplateData": {
+      "InstanceType": "g4dn.xlarge"
+     },
+     "LaunchTemplateName": "x"
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000002",
+   "eventID": "00000000-0000-4000-8000-a01900000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "c7gn.xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000003",
+   "eventID": "00000000-0000-4000-8000-a01900000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "d3.xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000004",
+   "eventID": "00000000-0000-4000-8000-a01900000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "instanceType": "gp3.unknown",
+    "instanceType": "g4dn.xlarge",
     "instancesSet": {
      "items": [
       {
@@ -43,134 +198,35 @@
      "items": [
       {
        "instanceId": "i-0",
-       "instanceType": "gp3.unknown"
-      }
-     ]
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "RunInstances",
-   "requestParameters": {
-    "instanceType": "i4i.large"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "RunInstances",
-   "requestParameters": {
-    "instanceType": "m5.large",
-    "instancesSet": {
-     "items": [
-      {
-       "imageId": "ami-1",
-       "maxCount": 1
+       "instanceType": "g4dn.xlarge"
       }
      ]
     }
    },
-   "responseElements": {
-    "instancesSet": {
-     "items": [
-      {
-       "instanceId": "i-0",
-       "instanceType": "m5.large"
-      }
-     ]
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   "requestID": "00000000-0000-4000-8000-b01900000005",
+   "eventID": "00000000-0000-4000-8000-a01900000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "RunInstances",
-   "requestParameters": {
-    "instanceType": "m6g.large"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "RunInstances",
-   "requestParameters": {
-    "instanceType": "r6g.large"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "RunInstances",
-   "requestParameters": {
-    "instanceType": "t3.micro",
-    "instancesSet": {
-     "items": [
-      {
-       "imageId": "ami-1",
-       "maxCount": 1
-      }
-     ]
-    }
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
    },
-   "responseElements": {
-    "instancesSet": {
-     "items": [
-      {
-       "instanceId": "i-0",
-       "instanceType": "t3.micro"
-      }
-     ]
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
-   "requestParameters": {
-    "launchTemplate": {
-     "launchTemplateId": "lt-1"
-    }
-   },
-   "responseElements": {
-    "instancesSet": {
-     "items": [
-      {
-       "instanceType": "m5.large"
-      }
-     ]
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "12 instance(s) with accelerators launched: g5.xlarge"
-  },
-  "record": {
-   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "g5.xlarge",
     "instancesSet": {
@@ -235,45 +291,61 @@
       }
      ]
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Auto Scaling group of up to 999 instance(s) with accelerators: g5.xlarge, p4d.24xlarge"
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000006",
+   "eventID": "00000000-0000-4000-8000-a01900000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "CreateAutoScalingGroup",
-   "requestParameters": {
-    "autoScalingGroupName": "a",
-    "maxSize": 999,
-    "mixedInstancesPolicy": {
-     "launchTemplate": {
-      "overrides": [
-       {
-        "instanceType": "p4d.24xlarge"
-       },
-       {
-        "instanceType": "g5.xlarge"
-       }
-      ]
-     }
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: g4dn.xlarge"
-  },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "instanceType": "g4dn.xlarge",
+    "instanceType": "g7e.2xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000007",
+   "eventID": "00000000-0000-4000-8000-a01900000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "instanceType": "gp3.unknown",
     "instancesSet": {
      "items": [
       {
@@ -288,71 +360,91 @@
      "items": [
       {
        "instanceId": "i-0",
-       "instanceType": "g4dn.xlarge"
+       "instanceType": "gp3.unknown"
       }
      ]
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: g5.12xlarge"
-  },
-  "record": {
-   "eventName": "RunInstances",
-   "requestParameters": {
-    "launchTemplate": {
-     "launchTemplateId": "lt-1"
     }
    },
-   "responseElements": {
-    "instancesSet": {
-     "items": [
-      {
-       "instanceType": "g5.12xlarge"
-      }
-     ]
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: g7e.2xlarge"
+   "requestID": "00000000-0000-4000-8000-b01900000008",
+   "eventID": "00000000-0000-4000-8000-a01900000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
-   "requestParameters": {
-    "instanceType": "g7e.2xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: gr6.4xlarge"
-  },
-  "record": {
-   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "gr6.4xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: inf2.xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000009",
+   "eventID": "00000000-0000-4000-8000-a01900000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "instanceType": "i4i.large"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000010",
+   "eventID": "00000000-0000-4000-8000-a01900000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "inf2.xlarge",
     "instancesSet": {
@@ -373,17 +465,104 @@
       }
      ]
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: p4d.24xlarge"
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000011",
+   "eventID": "00000000-0000-4000-8000-a01900000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:12:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "instanceType": "m5.large",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "m5.large"
+      }
+     ]
+    }
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000012",
+   "eventID": "00000000-0000-4000-8000-a01900000012",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:13:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "instanceType": "m6g.large"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000013",
+   "eventID": "00000000-0000-4000-8000-a01900000013",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:14:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "p4d.24xlarge",
     "instancesSet": {
@@ -404,56 +583,188 @@
       }
      ]
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: p4de.24xlarge"
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000014",
+   "eventID": "00000000-0000-4000-8000-a01900000014",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:15:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "p4de.24xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: p6-b200.48xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000015",
+   "eventID": "00000000-0000-4000-8000-a01900000015",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:16:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "p6-b200.48xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: p6e-gb200.36xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000016",
+   "eventID": "00000000-0000-4000-8000-a01900000016",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:17:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "p6e-gb200.36xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: trn1.32xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000017",
+   "eventID": "00000000-0000-4000-8000-a01900000017",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:18:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "instanceType": "r6g.large"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000018",
+   "eventID": "00000000-0000-4000-8000-a01900000018",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:19:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "instanceType": "t3.micro",
+    "instancesSet": {
+     "items": [
+      {
+       "imageId": "ami-1",
+       "maxCount": 1
+      }
+     ]
+    }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceId": "i-0",
+       "instanceType": "t3.micro"
+      }
+     ]
+    }
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000019",
+   "eventID": "00000000-0000-4000-8000-a01900000019",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:20:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "trn1.32xlarge",
     "instancesSet": {
@@ -474,72 +785,146 @@
       }
      ]
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: trn3.48xlarge"
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000020",
+   "eventID": "00000000-0000-4000-8000-a01900000020",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:21:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "trn3.48xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 instance(s) with accelerators launched: vt1.3xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000021",
+   "eventID": "00000000-0000-4000-8000-a01900000021",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:22:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "instanceType": "vt1.3xlarge"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Dry run: 4 instance(s) with accelerators asked for: p5.48xlarge"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01900000022",
+   "eventID": "00000000-0000-4000-8000-a01900000022",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "errorCode": "Client.DryRunOperation",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:23:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "instanceType": "p5.48xlarge",
+    "launchTemplate": {
+     "launchTemplateId": "lt-1"
+    }
+   },
+   "responseElements": {
     "instancesSet": {
      "items": [
       {
-       "maxCount": 4
+       "instanceType": "g5.12xlarge"
       }
      ]
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Launch template set up for instances with accelerators: g4dn.xlarge"
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000023",
+   "eventID": "00000000-0000-4000-8000-a01900000023",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "CreateLaunchTemplate",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:24:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RunInstances",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "CreateLaunchTemplateRequest": {
-     "LaunchTemplateData": {
-      "InstanceType": "g4dn.xlarge"
-     },
-     "LaunchTemplateName": "x"
+    "launchTemplate": {
+     "launchTemplateId": "lt-1"
     }
-   }
+   },
+   "responseElements": {
+    "instancesSet": {
+     "items": [
+      {
+       "instanceType": "m5.large"
+      }
+     ]
+    }
+   },
+   "requestID": "00000000-0000-4000-8000-b01900000024",
+   "eventID": "00000000-0000-4000-8000-a01900000024",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

@@ -1,83 +1,53 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutResourcePolicy",
-   "eventSource": "logs.amazonaws.com",
-   "requestParameters": {
-    "policyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "SetQueueAttributes",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "sqs.amazonaws.com",
+   "eventName": "CreateQueue",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "attributes": {
-     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"StringEquals\": {\"aws:PrincipalOrgID\": \"o-example\"}}}]}"
+     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {}}]}"
     },
     "queueName": "q",
     "queueUrl": "q"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000000",
+   "eventID": "00000000-0000-4000-8000-a03300000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "SetQueueAttributes",
-   "eventSource": "sqs.amazonaws.com",
-   "requestParameters": {
-    "attributes": {
-     "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"*\",\"Condition\":{\"ArnEquals\":{\"aws:SourceArn\":\"arn:aws:sns:us-east-1:111122223333:t\"}}}]}"
-    },
-    "queueUrl": "https://sqs.us-east-1.amazonaws.com/111122223333/q"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "SetRepositoryPolicy",
-   "eventSource": "ecr.amazonaws.com",
-   "requestParameters": {
-    "policyText": "not json",
-    "repositoryName": "app"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "SetTopicAttributes",
-   "eventSource": "sns.amazonaws.com",
-   "requestParameters": {
-    "attributeName": "DisplayName",
-    "attributeValue": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
-    "topicArn": "t"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Kms key opened to anyone: k-1"
-  },
-  "record": {
-   "eventName": "PutKeyPolicy",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "kms.amazonaws.com",
+   "eventName": "PutKeyPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "keyId": "k-1",
     "policy": {
@@ -94,121 +64,345 @@
      ]
     },
     "policyName": "default"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Secret opened to anyone: prod/db"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000001",
+   "eventID": "00000000-0000-4000-8000-a03300000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "logs.amazonaws.com",
    "eventName": "PutResourcePolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "policyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000002",
+   "eventID": "00000000-0000-4000-8000-a03300000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
    "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "PutResourcePolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "resourcePolicy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"secretsmanager:GetSecretValue\",\"Resource\":\"*\"}]}",
     "secretId": "prod/db"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Public container repository opened to anyone: app"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000003",
+   "eventID": "00000000-0000-4000-8000-a03300000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "SetRepositoryPolicy",
-   "eventSource": "ecr-public.amazonaws.com",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "secretsmanager.amazonaws.com",
+   "eventName": "PutResourcePolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
-    "repositoryName": "app"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Sns topic opened to anyone: arn:aws:sns:us-east-1:111122223333:t"
+    "secretId": "prod/db"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000004",
+   "eventID": "00000000-0000-4000-8000-a03300000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "SetTopicAttributes",
-   "eventSource": "sns.amazonaws.com",
-   "requestParameters": {
-    "attributeName": "Policy",
-    "attributeValue": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
-    "topicArn": "arn:aws:sns:us-east-1:111122223333:t"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Sqs queue opened to anyone: q"
-  },
-  "record": {
-   "eventName": "CreateQueue",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
    "eventSource": "sqs.amazonaws.com",
-   "requestParameters": {
-    "attributes": {
-     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {}}]}"
-    },
-    "queueName": "q",
-    "queueUrl": "q"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Sqs queue opened to anyone: q"
-  },
-  "record": {
    "eventName": "SetQueueAttributes",
-   "eventSource": "sqs.amazonaws.com",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "attributes": {
      "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
     },
     "queueName": "q",
     "queueUrl": "q"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Sqs queue opened to anyone: q"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000005",
+   "eventID": "00000000-0000-4000-8000-a03300000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "SetQueueAttributes",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
    "eventSource": "sqs.amazonaws.com",
+   "eventName": "SetQueueAttributes",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "attributes": {
+     "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"StringEquals\": {\"aws:PrincipalOrgID\": \"o-example\"}}}]}"
+    },
+    "queueName": "q",
+    "queueUrl": "q"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000006",
+   "eventID": "00000000-0000-4000-8000-a03300000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "sqs.amazonaws.com",
+   "eventName": "SetQueueAttributes",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "attributes": {
      "Policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": \"sqs:SendMessage\", \"Condition\": {\"StringLike\": {\"aws:PrincipalOrgID\": \"*\"}}}]}"
     },
     "queueName": "q",
     "queueUrl": "q"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Secret's policy changed, policy not shown: prod/db"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000007",
+   "eventID": "00000000-0000-4000-8000-a03300000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "PutResourcePolicy",
-   "eventSource": "secretsmanager.amazonaws.com",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "sqs.amazonaws.com",
+   "eventName": "SetQueueAttributes",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "secretId": "prod/db"
-   }
+    "attributes": {
+     "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"*\",\"Condition\":{\"ArnEquals\":{\"aws:SourceArn\":\"arn:aws:sns:us-east-1:111122223333:t\"}}}]}"
+    },
+    "queueUrl": "https://sqs.us-east-1.amazonaws.com/111122223333/q"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000008",
+   "eventID": "00000000-0000-4000-8000-a03300000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "ecr-public.amazonaws.com",
+   "eventName": "SetRepositoryPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
+    "repositoryName": "app"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000009",
+   "eventID": "00000000-0000-4000-8000-a03300000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "ecr.amazonaws.com",
+   "eventName": "SetRepositoryPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "policyText": "not json",
+    "repositoryName": "app"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000010",
+   "eventID": "00000000-0000-4000-8000-a03300000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "sns.amazonaws.com",
+   "eventName": "SetTopicAttributes",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "attributeName": "DisplayName",
+    "attributeValue": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
+    "topicArn": "t"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000011",
+   "eventID": "00000000-0000-4000-8000-a03300000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:12:00Z",
+   "eventSource": "sns.amazonaws.com",
+   "eventName": "SetTopicAttributes",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "attributeName": "Policy",
+    "attributeValue": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sns:Publish\",\"Resource\":\"*\"}]}",
+    "topicArn": "arn:aws:sns:us-east-1:111122223333:t"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03300000012",
+   "eventID": "00000000-0000-4000-8000-a03300000012",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

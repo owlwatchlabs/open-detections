@@ -1,30 +1,7 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ListIPSets"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "GuardDuty trusted-IP/threat set changed (CreateIPSet)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "g2",
-   "eventName": "CreateIPSet",
-   "eventSource": "guardduty.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "detectorId": "d1",
-    "name": "office"
-   },
-   "sourceIPAddress": "198.51.100.7",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
@@ -36,40 +13,28 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "GuardDuty trusted-IP/threat set changed (CreateIPSet)"
-  },
-  "record": {
-   "eventName": "CreateIPSet",
-   "requestParameters": {
-    "name": "trusted"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "GuardDuty trusted-IP/threat set changed (CreateThreatIntelSet)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "g1",
-   "eventName": "CreateThreatIntelSet",
-   "eventSource": "guardduty.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "CreateThreatIntelSet",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "detectorId": "d1",
     "name": "bad-ips"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02000000000",
+   "eventID": "g1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
@@ -81,17 +46,110 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "GuardDuty trusted-IP/threat set changed (UpdateIPSet)"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "CreateIPSet",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "d1",
+    "name": "office"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02000000001",
+   "eventID": "g2",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "UpdateIPSet"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "CreateIPSet",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "trusted"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02000000002",
+   "eventID": "00000000-0000-4000-8000-a02000000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "ListIPSets",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "12abc34d567e8fa901bc2d34eexample"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02000000003",
+   "eventID": "00000000-0000-4000-8000-a02000000003",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "UpdateIPSet",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "12abc34d567e8fa901bc2d34eexample",
+    "ipSetId": "0cb0141ab9fbde177613ab9436example"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02000000004",
+   "eventID": "00000000-0000-4000-8000-a02000000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

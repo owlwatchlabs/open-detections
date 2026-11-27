@@ -1,83 +1,167 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "GetAlternateContact",
-   "eventSource": "account.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {}
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutContactInformation",
-   "eventSource": "ec2.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {}
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Account 999999999999 closed"
-  },
-  "record": {
-   "eventName": "CloseAccount",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "organizations.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "CloseAccount",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "accountId": "999999999999"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Root user's email change started for account 999999999999"
-  },
-  "record": {
-   "eventName": "StartPrimaryEmailUpdate",
-   "eventSource": "account.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00100000000",
+   "eventID": "00000000-0000-4000-8000-a00100000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "account.amazonaws.com",
+   "eventName": "GetAlternateContact",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00100000001",
+   "eventID": "00000000-0000-4000-8000-a00100000001",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "account.amazonaws.com",
+   "eventName": "PutAlternateContact",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "alternateContactType": "SECURITY"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00100000002",
+   "eventID": "00000000-0000-4000-8000-a00100000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "account.amazonaws.com",
+   "eventName": "PutContactInformation",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00100000003",
+   "eventID": "00000000-0000-4000-8000-a00100000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "PutContactInformation",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00100000004",
+   "eventID": "00000000-0000-4000-8000-a00100000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "account.amazonaws.com",
+   "eventName": "StartPrimaryEmailUpdate",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "accountId": "999999999999",
     "primaryEmail": "HIDDEN"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Account 111111111111's security contact set"
-  },
-  "record": {
-   "eventName": "PutAlternateContact",
-   "eventSource": "account.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00100000005",
+   "eventID": "00000000-0000-4000-8000-a00100000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "alternateContactType": "SECURITY"
-   }
+   "eventCategory": "Management"
   }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Account 111111111111's contact information changed"
-  },
-  "record": {
-   "eventName": "PutContactInformation",
-   "eventSource": "account.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {}
-  }
- }
-]
+ ]
+}

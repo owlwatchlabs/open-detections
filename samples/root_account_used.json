@@ -1,130 +1,210 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "AssumeRole",
-   "eventType": "AwsServiceEvent",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "invokedBy": "ec2.amazonaws.com",
-    "type": "Root"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "CreateServiceLinkedRole",
-   "eventSource": "iam.amazonaws.com",
-   "eventType": "AwsApiCall",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "aWSServiceName": "organizations.amazonaws.com"
+    "type": "Root",
+    "accountId": "111122223333"
    },
-   "sourceIPAddress": "AWS Internal",
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "sts.amazonaws.com",
+   "eventName": "AssumeRole",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
    "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "roleArn": "arn:aws:iam::111122223333:role/example-role",
+    "roleSessionName": "example-session"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000000",
+   "eventID": "00000000-0000-4000-8000-a03400000000",
+   "readOnly": false,
+   "eventType": "AwsServiceEvent",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:iam::111122223333:root",
     "type": "Root"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutBucketPolicy",
-   "userIdentity": {
-    "type": "IAMUser"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Root account used in 111122223333: CreateRole"
-  },
-  "record": {
-   "eventName": "CreateRole",
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "iam.amazonaws.com",
-   "eventType": "AwsApiCall",
-   "recipientAccountId": "111122223333",
+   "eventName": "CreateRole",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "AWS Internal",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "roleName": "example-role-1"
    },
-   "sourceIPAddress": "AWS Internal",
-   "userAgent": "example-client/1.0",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000001",
+   "eventID": "00000000-0000-4000-8000-a03400000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:iam::111122223333:root",
     "type": "Root"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Root account used in 111122223333: CreateServiceLinkedRole"
-  },
-  "record": {
-   "eventName": "CreateServiceLinkedRole",
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
    "eventSource": "iam.amazonaws.com",
-   "eventType": "AwsApiCall",
-   "recipientAccountId": "111122223333",
+   "eventName": "CreateServiceLinkedRole",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "AWS Internal",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "aWSServiceName": "ecs.amazonaws.com"
    },
-   "sourceIPAddress": "AWS Internal",
-   "userAgent": "example-client/1.0",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000002",
+   "eventID": "00000000-0000-4000-8000-a03400000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:iam::111122223333:root",
     "type": "Root"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Root account used in 111122223333: CreateServiceLinkedRole"
-  },
-  "record": {
-   "eventName": "CreateServiceLinkedRole",
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
    "eventSource": "iam.amazonaws.com",
-   "eventType": "AwsApiCall",
-   "recipientAccountId": "111122223333",
+   "eventName": "CreateServiceLinkedRole",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "203.0.113.10",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "aWSServiceName": "organizations.amazonaws.com"
    },
-   "sourceIPAddress": "203.0.113.10",
-   "userAgent": "example-client/1.0",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000003",
+   "eventID": "00000000-0000-4000-8000-a03400000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:iam::111122223333:root",
     "type": "Root"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Root account used in 111: PutBucketPolicy"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "CreateServiceLinkedRole",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "AWS Internal",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "aWSServiceName": "organizations.amazonaws.com"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000004",
+   "eventID": "00000000-0000-4000-8000-a03400000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "PutBucketPolicy",
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111",
     "type": "Root"
-   }
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "example-bucket",
+    "bucketPolicy": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111:role/example-role"
+       },
+       "Action": "s3:GetObject",
+       "Resource": "arn:aws:s3:::example-bucket/*"
+      }
+     ]
+    },
+    "policy": [
+     ""
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000005",
+   "eventID": "00000000-0000-4000-8000-a03400000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "111122223333"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "example-bucket",
+    "bucketPolicy": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/example-role"
+       },
+       "Action": "s3:GetObject",
+       "Resource": "arn:aws:s3:::example-bucket/*"
+      }
+     ]
+    },
+    "policy": [
+     ""
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03400000006",
+   "eventID": "00000000-0000-4000-8000-a03400000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

@@ -3,7 +3,7 @@
 """User or role deleted.
 
 What it notices, what to check, what it can't see and the events it reads: iam_entity_deleted.yml.
-Exported from Owlwatch's detection library at v0.79.0, commit 3b21ee9."""
+Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
 
 ID = "iam_entity_deleted"
 EVENT_NAMES = ["DeleteUser", "DeleteRole"]

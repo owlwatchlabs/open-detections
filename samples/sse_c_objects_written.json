@@ -1,241 +1,319 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "additionalEventData": {
-    "SSEApplied": "SSE_C"
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
    },
-   "eventCategory": "Data",
-   "eventName": "GetObject",
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "CopyObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "client-data",
     "key": "invoices/2026.csv"
    },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+   "responseElements": null,
    "additionalEventData": {
     "SSEApplied": "SSE_C"
    },
-   "eventCategory": "Data",
-   "eventName": "PutObject",
-   "eventSource": "ec2.amazonaws.com",
+   "requestID": "00000000-0000-4000-8000-b03800000000",
+   "eventID": "00000000-0000-4000-8000-a03800000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "CreateMultipartUpload",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "client-data",
     "key": "invoices/2026.csv"
    },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   "responseElements": null,
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "requestID": "00000000-0000-4000-8000-b03800000001",
+   "eventID": "00000000-0000-4000-8000-a03800000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "requestID": "00000000-0000-4000-8000-b03800000002",
+   "eventID": "00000000-0000-4000-8000-a03800000002",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "requestID": "00000000-0000-4000-8000-b03800000003",
+   "eventID": "00000000-0000-4000-8000-a03800000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "requestID": "00000000-0000-4000-8000-b03800000004",
+   "eventID": "00000000-0000-4000-8000-a03800000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "UploadPart",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "requestID": "00000000-0000-4000-8000-b03800000005",
+   "eventID": "00000000-0000-4000-8000-a03800000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "UploadPartCopy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
+   "additionalEventData": {
+    "SSEApplied": "SSE_C"
+   },
+   "requestID": "00000000-0000-4000-8000-b03800000006",
+   "eventID": "00000000-0000-4000-8000-a03800000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
    "additionalEventData": {
     "SSEApplied": "SSE_KMS"
    },
-   "eventCategory": "Data",
-   "eventName": "PutObject",
-   "eventSource": "s3.amazonaws.com",
+   "requestID": "00000000-0000-4000-8000-b03800000007",
+   "eventID": "00000000-0000-4000-8000-a03800000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "client-data",
     "key": "invoices/2026.csv"
    },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+   "responseElements": null,
    "additionalEventData": {
     "SSEApplied": "SSE_S3"
    },
-   "eventCategory": "Data",
+   "requestID": "00000000-0000-4000-8000-b03800000008",
+   "eventID": "00000000-0000-4000-8000-a03800000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutObject",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventCategory": "Data",
-   "eventName": "PutObject",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
-  },
-  "record": {
-   "additionalEventData": {
-    "SSEApplied": "SSE_C"
-   },
-   "eventCategory": "Data",
-   "eventName": "CopyObject",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
-  },
-  "record": {
-   "additionalEventData": {
-    "SSEApplied": "SSE_C"
-   },
-   "eventCategory": "Data",
-   "eventName": "CreateMultipartUpload",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
-  },
-  "record": {
-   "additionalEventData": {
-    "SSEApplied": "SSE_C"
-   },
-   "eventCategory": "Data",
-   "eventName": "PutObject",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
-  },
-  "record": {
-   "additionalEventData": {
-    "SSEApplied": "SSE_C"
-   },
-   "eventCategory": "Data",
-   "eventName": "UploadPart",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
-  },
-  "record": {
-   "additionalEventData": {
-    "SSEApplied": "SSE_C"
-   },
-   "eventCategory": "Data",
-   "eventName": "UploadPartCopy",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "bucketName": "client-data",
-    "key": "invoices/2026.csv"
-   },
-   "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Object in bucket client-data written with an encryption key the writer provides (SSE-C): invoices/2026.csv"
-  },
-  "record": {
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "errorCode": "AccessDenied",
-   "eventCategory": "Data",
-   "eventName": "PutObject",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
    "requestParameters": {
     "bucketName": "client-data",
     "key": "invoices/2026.csv",
     "x-amz-server-side-encryption-customer-algorithm": "AES256"
    },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03800000009",
+   "eventID": "00000000-0000-4000-8000-a03800000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
-    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1"
-   }
+    "arn": "arn:aws:sts::111111111111:assumed-role/example-role-1/example-session-1",
+    "type": "AssumedRole",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "client-data",
+    "key": "invoices/2026.csv"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03800000010",
+   "eventID": "00000000-0000-4000-8000-a03800000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": false,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Data"
   }
- }
-]
+ ]
+}

@@ -1,54 +1,110 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteVirtualMFADevice",
-   "requestParameters": {
-    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "EnableMFADevice"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "MFA device turned off for the root user"
-  },
-  "record": {
-   "eventName": "DeactivateMFADevice",
-   "requestParameters": {
-    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-2"
-   },
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
-    "type": "Root"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "MFA device turned off for example-user-1"
-  },
-  "record": {
+    "type": "IAMUser",
+    "accountId": "111122223333"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "iam.amazonaws.com",
    "eventName": "DeactivateMFADevice",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-1",
     "userName": "example-user-1"
    },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02700000000",
+   "eventID": "00000000-0000-4000-8000-a02700000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
-    "type": "IAMUser"
-   }
+    "type": "Root",
+    "accountId": "111122223333"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "DeactivateMFADevice",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-2"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02700000001",
+   "eventID": "00000000-0000-4000-8000-a02700000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "DeleteVirtualMFADevice",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "serialNumber": "arn:aws:iam::111122223333:mfa/example-device-1"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02700000002",
+   "eventID": "00000000-0000-4000-8000-a02700000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "EnableMFADevice",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "userName": "example-user",
+    "serialNumber": "arn:aws:iam::111122223333:mfa/example-user"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02700000003",
+   "eventID": "00000000-0000-4000-8000-a02700000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

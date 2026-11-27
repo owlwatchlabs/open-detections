@@ -1,141 +1,123 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "Disable",
-   "eventSource": "ec2.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "EnableSecurityHub",
-   "eventSource": "securityhub.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "UpdateMacieSession",
-   "eventSource": "macie2.amazonaws.com",
-   "requestParameters": {
-    "status": "ENABLED"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Inspector turned off: ? (?)"
-  },
-  "record": {
-   "eventName": "Disable",
-   "eventSource": "inspector2.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Security Hub turned off: 111111111111 (us-east-2)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "DisableSecurityHub",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "securityhub.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {},
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Security Hub turned off: ? (?)"
-  },
-  "record": {
-   "eventName": "DisableSecurityHubV2",
-   "eventSource": "securityhub.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Security Hub turned off: ? (us-east-1)"
-  },
-  "record": {
-   "awsRegion": "us-east-1",
    "eventName": "DisableSecurityHub",
-   "eventSource": "securityhub.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective's behavior graph deleted: 111111111111 (us-east-2)"
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000000",
+   "eventID": "00000000-0000-4000-8000-a03700000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "BatchDisableStandards",
    "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000001",
    "eventID": "c1",
-   "eventName": "DeleteGraph",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "access-analyzer.amazonaws.com",
+   "eventName": "DeleteAnalyzer",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000002",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
    "eventSource": "detective.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {},
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "IAM Access Analyzer deleted: 111111111111 (us-east-2)"
-  },
-  "record": {
+   "eventName": "DeleteGraph",
    "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "DeleteAnalyzer",
-   "eventSource": "access-analyzer.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {},
    "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000003",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
@@ -147,64 +129,210 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "IAM Access Analyzer deleted: org"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "DisableSecurityHub",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000004",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DeleteAnalyzer",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
    "eventSource": "access-analyzer.amazonaws.com",
+   "eventName": "DeleteAnalyzer",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "analyzerName": "org"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Macie paused: ? (?)"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000005",
+   "eventID": "00000000-0000-4000-8000-a03700000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "UpdateMacieSession",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "Disable",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000006",
+   "eventID": "00000000-0000-4000-8000-a03700000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "inspector2.amazonaws.com",
+   "eventName": "Disable",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000007",
+   "eventID": "00000000-0000-4000-8000-a03700000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "DisableSecurityHubV2",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000008",
+   "eventID": "00000000-0000-4000-8000-a03700000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "EnableSecurityHub",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000009",
+   "eventID": "00000000-0000-4000-8000-a03700000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
    "eventSource": "macie2.amazonaws.com",
+   "eventName": "UpdateMacieSession",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "status": "ENABLED"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000010",
+   "eventID": "00000000-0000-4000-8000-a03700000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "macie2.amazonaws.com",
+   "eventName": "UpdateMacieSession",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "status": "PAUSED"
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03700000011",
+   "eventID": "00000000-0000-4000-8000-a03700000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Security Hub standards turned off: 111111111111 (us-east-2)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "BatchDisableStandards",
-   "eventSource": "securityhub.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {},
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- }
-]
+ ]
+}

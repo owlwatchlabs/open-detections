@@ -14,4 +14,4 @@ controls:
   soc2: [CC7.1, CC7.2]
   pci: [10.4.1, 10.7.1, 10.7.2]
   cis_aws: ['3.3', '4.9']
-from: {library: v0.79.0, commit: 3b21ee9}
+from: {library: v0.81.0, commit: f1fa2cc}

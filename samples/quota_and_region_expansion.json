@@ -1,137 +1,239 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "DisableRegion",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "account.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "DisableRegion",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "RegionName": "ap-east-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "RequestServiceQuotaIncrease",
-   "eventSource": "ec2.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000000",
+   "eventID": "00000000-0000-4000-8000-a03100000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "serviceCode": "ec2"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "EC2 quota for G and VT instances raised to 64 in us-east-2"
+   "eventCategory": "Management"
   },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "RequestServiceQuotaIncrease",
-   "eventSource": "servicequotas.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "desiredValue": 64.0,
-    "quotaCode": "L-DB2E81BA",
-    "serviceCode": "ec2"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "EC2 quota for P Spot instances raised to 64 in us-east-2"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "RequestServiceQuotaIncrease",
-   "eventSource": "servicequotas.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "desiredValue": 64.0,
-    "quotaCode": "L-7212CCBC",
-    "serviceCode": "ec2"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Region ap-east-1 turned on for account 999999999999"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "EnableRegion",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "account.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "EnableRegion",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "AccountId": "999999999999",
     "RegionName": "ap-east-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "low",
-   "title": "Quota L-0263D0A3 of ec2 raised to 64 in us-east-2"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "RequestServiceQuotaIncrease",
-   "eventSource": "servicequotas.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000001",
+   "eventID": "00000000-0000-4000-8000-a03100000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "RequestServiceQuotaIncrease",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "desiredValue": 64.0,
-    "quotaCode": "L-0263D0A3",
     "serviceCode": "ec2"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "low",
-   "title": "Quota L-B99A9384 of lambda raised to 5000 in us-east-2"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "RequestServiceQuotaIncrease",
-   "eventSource": "servicequotas.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000002",
+   "eventID": "00000000-0000-4000-8000-a03100000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "servicequotas.amazonaws.com",
+   "eventName": "RequestServiceQuotaIncrease",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "DesiredValue": 5000,
     "QuotaCode": "L-B99A9384",
     "ServiceCode": "lambda"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "EC2 quota for Standard instances raised to 64 in us-east-2"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "RequestServiceQuotaIncrease",
-   "eventSource": "servicequotas.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000003",
+   "eventID": "00000000-0000-4000-8000-a03100000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "servicequotas.amazonaws.com",
+   "eventName": "RequestServiceQuotaIncrease",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-0263D0A3",
+    "serviceCode": "ec2"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000004",
+   "eventID": "00000000-0000-4000-8000-a03100000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "servicequotas.amazonaws.com",
+   "eventName": "RequestServiceQuotaIncrease",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "desiredValue": 64.0,
     "quotaCode": "L-1216C47A",
     "serviceCode": "ec2"
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000005",
+   "eventID": "00000000-0000-4000-8000-a03100000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "servicequotas.amazonaws.com",
+   "eventName": "RequestServiceQuotaIncrease",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-7212CCBC",
+    "serviceCode": "ec2"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000006",
+   "eventID": "00000000-0000-4000-8000-a03100000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "servicequotas.amazonaws.com",
+   "eventName": "RequestServiceQuotaIncrease",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "desiredValue": 64.0,
+    "quotaCode": "L-DB2E81BA",
+    "serviceCode": "ec2"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03100000007",
+   "eventID": "00000000-0000-4000-8000-a03100000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

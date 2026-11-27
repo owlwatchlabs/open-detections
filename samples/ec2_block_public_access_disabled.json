@@ -1,118 +1,254 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "EnableSnapshotBlockPublicAccess",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DisableImageBlockPublicAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000000",
+   "eventID": "00000000-0000-4000-8000-a01200000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DisableSnapshotBlockPublicAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000001",
+   "eventID": "00000000-0000-4000-8000-a01200000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "EnableSnapshotBlockPublicAccessRequest": {
      "State": "block-all-sharing"
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "EnableImageBlockPublicAccess"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "EnableSnapshotBlockPublicAccess",
-   "requestParameters": {
-    "State": "block-all-sharing"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Block on public disk snapshots turned off in 111122223333 (us-east-1)"
-  },
-  "record": {
-   "awsRegion": "us-east-1",
-   "eventName": "DisableSnapshotBlockPublicAccess",
-   "recipientAccountId": "111122223333"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Block on public machine images turned off in 111122223333 (us-east-1)"
-  },
-  "record": {
-   "awsRegion": "us-east-1",
-   "eventName": "DisableImageBlockPublicAccess",
-   "recipientAccountId": "111122223333"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Block on public machine images turned off in ? (?)"
-  },
-  "record": {
-   "eventName": "DisableImageBlockPublicAccess",
-   "requestParameters": {
-    "DisableImageBlockPublicAccessRequest": ""
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Block on public disk snapshots weakened in 111122223333 (us-east-2): those already public are public again"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "EnableSnapshotBlockPublicAccess",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000002",
+   "eventID": "00000000-0000-4000-8000-a01200000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "EnableSnapshotBlockPublicAccessRequest": {
      "State": "block-new-sharing"
     }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Block on public disk snapshots weakened in 111122223333 (us-east-2): those already public are public again"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "EnableSnapshotBlockPublicAccess",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000003",
+   "eventID": "00000000-0000-4000-8000-a01200000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "State": "block-new-sharing"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Block on public disk snapshots weakened in ? (?): those already public are public again"
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "EnableSnapshotBlockPublicAccess",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "State": "block-new-sharing"
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000004",
+   "eventID": "00000000-0000-4000-8000-a01200000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DisableImageBlockPublicAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "DisableImageBlockPublicAccessRequest": ""
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000005",
+   "eventID": "00000000-0000-4000-8000-a01200000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "EnableImageBlockPublicAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000006",
+   "eventID": "00000000-0000-4000-8000-a01200000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "State": "block-all-sharing"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000007",
+   "eventID": "00000000-0000-4000-8000-a01200000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "EnableSnapshotBlockPublicAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "State": "block-new-sharing"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01200000008",
+   "eventID": "00000000-0000-4000-8000-a01200000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

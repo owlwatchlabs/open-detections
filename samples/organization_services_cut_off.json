@@ -1,14 +1,7 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeletePolicy",
-   "eventSource": "organizations.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": {},
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
@@ -16,103 +9,25 @@
      "userId": "00000000-0000-4000-8000-000000000001"
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DisableAWSServiceAccess",
-   "eventSource": "ram.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": {},
-   "userIdentity": {
-    "accountId": "111122223333",
-    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
-    "onBehalfOf": {
-     "userId": "00000000-0000-4000-8000-000000000001"
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DisableAWSServiceAccess",
-   "eventSource": null,
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": {},
-   "userIdentity": {
-    "accountId": "111122223333",
-    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
-    "onBehalfOf": {
-     "userId": "00000000-0000-4000-8000-000000000001"
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "EnableAWSServiceAccess",
-   "eventSource": "organizations.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": {},
-   "userIdentity": {
-    "accountId": "111122223333",
-    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
-    "onBehalfOf": {
-     "userId": "00000000-0000-4000-8000-000000000001"
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "RegisterDelegatedAdministrator",
-   "eventSource": "organizations.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": {},
-   "userIdentity": {
-    "accountId": "111122223333",
-    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
-    "onBehalfOf": {
-     "userId": "00000000-0000-4000-8000-000000000001"
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Organization service cut off from the organization: member.org.stacksets.cloudformation.amazonaws.com"
-  },
-  "record": {
-   "eventName": "DisableAWSServiceAccess",
-   "eventSource": "organizations.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "servicePrincipal": "member.org.stacksets.cloudformation.amazonaws.com"
    },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "organizations.amazonaws.com",
+   "eventName": "DeletePolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
    "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000000",
+   "eventID": "00000000-0000-4000-8000-a02900000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
@@ -120,24 +35,28 @@
      "userId": "00000000-0000-4000-8000-000000000001"
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Organization service's delegated administrator removed: guardduty.amazonaws.com (account 444455556666)"
-  },
-  "record": {
-   "eventName": "DeregisterDelegatedAdministrator",
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "organizations.amazonaws.com",
-   "recipientAccountId": "111122223333",
+   "eventName": "DeregisterDelegatedAdministrator",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "accountId": "444455556666",
     "servicePrincipal": "guardduty.amazonaws.com"
    },
    "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000001",
+   "eventID": "00000000-0000-4000-8000-a02900000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
@@ -145,7 +64,128 @@
      "userId": "00000000-0000-4000-8000-000000000001"
     },
     "type": "AssumedRole"
-   }
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "organizations.amazonaws.com",
+   "eventName": "DisableAWSServiceAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "servicePrincipal": "member.org.stacksets.cloudformation.amazonaws.com"
+   },
+   "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000002",
+   "eventID": "00000000-0000-4000-8000-a02900000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "ram.amazonaws.com",
+   "eventName": "DisableAWSServiceAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000003",
+   "eventID": "00000000-0000-4000-8000-a02900000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": null,
+   "eventName": "DisableAWSServiceAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000004",
+   "eventID": "00000000-0000-4000-8000-a02900000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "organizations.amazonaws.com",
+   "eventName": "EnableAWSServiceAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000005",
+   "eventID": "00000000-0000-4000-8000-a02900000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "userId": "00000000-0000-4000-8000-000000000001"
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "organizations.amazonaws.com",
+   "eventName": "RegisterDelegatedAdministrator",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": {},
+   "requestID": "00000000-0000-4000-8000-b02900000006",
+   "eventID": "00000000-0000-4000-8000-a02900000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}
