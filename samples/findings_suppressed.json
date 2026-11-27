@@ -1,110 +1,53 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "BatchUpdateFindings",
-   "eventSource": "securityhub.amazonaws.com",
-   "requestParameters": {
-    "workflow": {
-     "status": "RESOLVED"
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "BatchUpdateFindings",
-   "eventSource": "securityhub.amazonaws.com",
-   "requestParameters": {
-    "workflow": {
-     "status": "SUPPRESSED"
-    }
-   },
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
-    "invokedBy": "securityhub.amazonaws.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "CreateAutomationRule",
-   "eventSource": "securityhub.amazonaws.com",
-   "requestParameters": {
-    "actions": [
-     {
-      "findingFieldsUpdate": {
-       "note": {
-        "text": "x"
-       }
-      },
-      "type": "FINDING_FIELDS_UPDATE"
-     }
-    ],
-    "ruleName": "tag"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "CreateFilter",
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "guardduty.amazonaws.com",
+   "eventName": "ArchiveFindings",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "action": "NOOP",
-    "name": "x"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "CreateFilter",
-   "eventSource": "inspector2.amazonaws.com",
-   "requestParameters": {
-    "action": "ARCHIVE"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "GuardDuty filter archives findings: quiet"
-  },
-  "record": {
-   "eventName": "CreateFilter",
-   "eventSource": "guardduty.amazonaws.com",
-   "requestParameters": {
-    "action": "ARCHIVE",
     "detectorId": "d1",
-    "findingCriteria": {
-     "criterion": {}
-    },
-    "name": "quiet"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Security Hub rule changed to suppress findings"
+    "findingIds": [
+     "a",
+     "b"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000000",
+   "eventID": "00000000-0000-4000-8000-a01700000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "BatchUpdateAutomationRules",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "securityhub.amazonaws.com",
+   "eventName": "BatchUpdateAutomationRules",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "updateAutomationRulesRequestItems": [
      {
@@ -120,18 +63,161 @@
       "ruleArn": "r"
      }
     ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Security Hub rule suppresses findings: mute"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000001",
+   "eventID": "00000000-0000-4000-8000-a01700000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "CreateAutomationRule",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
    "eventSource": "securityhub.amazonaws.com",
+   "eventName": "BatchUpdateFindings",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "findingIdentifiers": [
+     {
+      "id": "f"
+     }
+    ],
+    "workflow": {
+     "status": "SUPPRESSED"
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000002",
+   "eventID": "00000000-0000-4000-8000-a01700000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "BatchUpdateFindings",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "workflow": {
+     "status": "RESOLVED"
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000003",
+   "eventID": "00000000-0000-4000-8000-a01700000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "invokedBy": "securityhub.amazonaws.com",
+    "accountId": "111122223333"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "BatchUpdateFindings",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "workflow": {
+     "status": "SUPPRESSED"
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000004",
+   "eventID": "00000000-0000-4000-8000-a01700000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "CreateAutomationRule",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "actions": [
+     {
+      "findingFieldsUpdate": {
+       "note": {
+        "text": "x"
+       }
+      },
+      "type": "FINDING_FIELDS_UPDATE"
+     }
+    ],
+    "ruleName": "tag"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000005",
+   "eventID": "00000000-0000-4000-8000-a01700000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "CreateAutomationRule",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "actions": [
      {
@@ -144,46 +230,105 @@
      }
     ],
     "ruleName": "mute"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "1 Security Hub finding(s) suppressed"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000006",
+   "eventID": "00000000-0000-4000-8000-a01700000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "BatchUpdateFindings",
-   "eventSource": "securityhub.amazonaws.com",
-   "requestParameters": {
-    "findingIdentifiers": [
-     {
-      "id": "f"
-     }
-    ],
-    "workflow": {
-     "status": "SUPPRESSED"
-    }
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "2 GuardDuty finding(s) archived: d1"
-  },
-  "record": {
-   "eventName": "ArchiveFindings",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
    "eventSource": "guardduty.amazonaws.com",
+   "eventName": "CreateFilter",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
+    "action": "ARCHIVE",
     "detectorId": "d1",
-    "findingIds": [
-     "a",
-     "b"
-    ]
-   }
+    "findingCriteria": {
+     "criterion": {}
+    },
+    "name": "quiet"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000007",
+   "eventID": "00000000-0000-4000-8000-a01700000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "CreateFilter",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "action": "NOOP",
+    "name": "x"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000008",
+   "eventID": "00000000-0000-4000-8000-a01700000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "inspector2.amazonaws.com",
+   "eventName": "CreateFilter",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "action": "ARCHIVE"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01700000009",
+   "eventID": "00000000-0000-4000-8000-a01700000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

@@ -1,40 +1,138 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "AuthorizeSnapshotAccess",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "redshift.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "AuthorizeSnapshotAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "accountWithRestoreAccess": "111111111111",
     "snapshotIdentifier": "n"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ExportTableToPointInTime",
-   "eventSource": "dynamodb.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000000",
+   "eventID": "00000000-0000-4000-8000-a00600000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "redshift.amazonaws.com",
+   "eventName": "AuthorizeSnapshotAccess",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "accountWithRestoreAccess": "999999999999",
+    "snapshotIdentifier": "nightly"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000001",
+   "eventID": "00000000-0000-4000-8000-a00600000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "dynamodb.amazonaws.com",
+   "eventName": "ExportTableToPointInTime",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "s3Bucket": "drop",
+    "s3BucketOwner": "999999999999",
+    "tableArn": "arn:aws:dynamodb:us-east-1:111111111111:table/orders"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000002",
+   "eventID": "00000000-0000-4000-8000-a00600000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "dynamodb.amazonaws.com",
+   "eventName": "ExportTableToPointInTime",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "s3Bucket": "mine",
     "tableArn": "t"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutBucketReplication",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000003",
+   "eventID": "00000000-0000-4000-8000-a00600000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketReplication",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "ReplicationConfiguration": {
      "Role": "arn:aws:iam::111111111111:role/example-role-1",
@@ -49,17 +147,28 @@
      ]
     },
     "bucketName": "data"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutBucketReplication",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000004",
+   "eventID": "00000000-0000-4000-8000-a00600000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "invokedBy": "cloudformation.amazonaws.com",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketReplication",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "ReplicationConfiguration": {
      "Role": "arn:aws:iam::111111111111:role/example-role-1",
@@ -75,19 +184,31 @@
     },
     "bucketName": "data"
    },
-   "userIdentity": {
-    "invokedBy": "cloudformation.amazonaws.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutBucketReplication",
-   "eventSource": "s3.amazonaws.com",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000005",
+   "eventID": "00000000-0000-4000-8000-a00600000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketReplication",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "ReplicationConfiguration": {
      "Role": "arn:aws:iam::111111111111:role/example-role-1",
@@ -102,52 +223,32 @@
      ]
     },
     "bucketName": "data"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "DynamoDB table exported to bucket drop in account 999999999999: arn:aws:dynamodb:us-east-1:111111111111:table/orders"
-  },
-  "record": {
-   "eventName": "ExportTableToPointInTime",
-   "eventSource": "dynamodb.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000006",
+   "eventID": "00000000-0000-4000-8000-a00600000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "s3Bucket": "drop",
-    "s3BucketOwner": "999999999999",
-    "tableArn": "arn:aws:dynamodb:us-east-1:111111111111:table/orders"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Redshift snapshot shared with account 999999999999: nightly"
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "AuthorizeSnapshotAccess",
-   "eventSource": "redshift.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "accountWithRestoreAccess": "999999999999",
-    "snapshotIdentifier": "nightly"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 bucket data replicated to bucket theirs in account 999999999999"
-  },
-  "record": {
-   "eventName": "PutBucketReplication",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
    "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "PutBucketReplication",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "ReplicationConfiguration": {
      "Role": "arn:aws:iam::111111111111:role/example-role-1",
@@ -162,43 +263,32 @@
      ]
     },
     "bucketName": "data"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 bucket data replicated to bucket theirs in account 999999999999"
-  },
-  "record": {
-   "eventName": "PutBucketReplication",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000007",
+   "eventID": "00000000-0000-4000-8000-a00600000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "ReplicationConfiguration": {
-     "Rule": {
-      "Destination": {
-       "Account": "999999999999",
-       "Bucket": "arn:aws:s3:::theirs"
-      },
-      "Status": "Enabled"
-     }
-    },
-    "bucketName": "data"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "S3 bucket data replicated to bucket somewhere (its account not said)"
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "PutBucketReplication",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
    "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "PutBucketReplication",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "ReplicationConfiguration": {
      "Role": "arn:aws:iam::111111111111:role/example-role-1",
@@ -212,7 +302,52 @@
      ]
     },
     "bucketName": "data"
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000008",
+   "eventID": "00000000-0000-4000-8000-a00600000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketReplication",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "ReplicationConfiguration": {
+     "Rule": {
+      "Destination": {
+       "Account": "999999999999",
+       "Bucket": "arn:aws:s3:::theirs"
+      },
+      "Status": "Enabled"
+     }
+    },
+    "bucketName": "data"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00600000009",
+   "eventID": "00000000-0000-4000-8000-a00600000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

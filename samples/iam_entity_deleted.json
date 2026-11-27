@@ -1,86 +1,218 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteUser",
-   "eventSource": "elasticache.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteUser",
-   "eventSource": "identitystore.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteUser",
-   "eventSource": "mq.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteUser",
-   "eventSource": "transfer.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "GetUser"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "IAM role deleted: example-role-1"
-  },
-  "record": {
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "iam.amazonaws.com",
    "eventName": "DeleteRole",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "roleName": "example-role-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "IAM user deleted: example-user-1"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000000",
+   "eventID": "00000000-0000-4000-8000-a02200000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "elasticache.amazonaws.com",
    "eventName": "DeleteUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000001",
+   "eventID": "00000000-0000-4000-8000-a02200000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
    "eventSource": "iam.amazonaws.com",
+   "eventName": "DeleteUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "userName": "example-user-1"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "IAM user deleted: example-user-2"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000002",
+   "eventID": "00000000-0000-4000-8000-a02200000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "identitystore.amazonaws.com",
    "eventName": "DeleteUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000003",
+   "eventID": "00000000-0000-4000-8000-a02200000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "mq.amazonaws.com",
+   "eventName": "DeleteUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000004",
+   "eventID": "00000000-0000-4000-8000-a02200000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "transfer.amazonaws.com",
+   "eventName": "DeleteUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000005",
+   "eventID": "00000000-0000-4000-8000-a02200000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "DeleteUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "userName": "example-user-2"
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000006",
+   "eventID": "00000000-0000-4000-8000-a02200000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "GetUser",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02200000007",
+   "eventID": "00000000-0000-4000-8000-a02200000007",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

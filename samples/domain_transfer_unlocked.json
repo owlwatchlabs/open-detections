@@ -1,70 +1,145 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "route53.amazonaws.com",
    "eventName": "DisableDomainTransferLock",
-   "eventSource": "route53.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Domain offered to another AWS account: example.com"
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00900000000",
+   "eventID": "00000000-0000-4000-8000-a00900000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "TransferDomainToAnotherAwsAccount",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "route53domains.amazonaws.com",
+   "eventName": "DisableDomainTransferLock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "domainName": "example.com"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00900000001",
+   "eventID": "00000000-0000-4000-8000-a00900000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "route53domains.amazonaws.com",
+   "eventName": "TransferDomainToAnotherAwsAccount",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "accountId": "444455556666",
     "domainName": "example.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Domain transfer code read: example.com"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00900000002",
+   "eventID": "00000000-0000-4000-8000-a00900000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "retrieveDomainAuthCode",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
    "eventSource": "route53domains.amazonaws.com",
-   "requestParameters": {
-    "domainName": "example.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Domain transfer lock turned off: example.com"
-  },
-  "record": {
-   "eventName": "DisableDomainTransferLock",
-   "eventSource": "route53domains.amazonaws.com",
-   "requestParameters": {
-    "domainName": "example.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Domain transfer lock turned off: example.com"
-  },
-  "record": {
    "eventName": "disableDomainTransferLock",
-   "eventSource": "route53domains.amazonaws.com",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "domainName": {
      "name": "example.com"
     }
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00900000003",
+   "eventID": "00000000-0000-4000-8000-a00900000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "route53domains.amazonaws.com",
+   "eventName": "retrieveDomainAuthCode",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "domainName": "example.com"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00900000004",
+   "eventID": "00000000-0000-4000-8000-a00900000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

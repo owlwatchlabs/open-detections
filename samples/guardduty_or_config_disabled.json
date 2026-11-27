@@ -1,165 +1,462 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteMembers",
-   "eventSource": "detective.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteMembers",
-   "eventSource": "macie2.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteMembers",
-   "eventSource": "securityhub.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ListDetectors"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "UpdateDetector",
-   "eventSource": "guardduty.amazonaws.com",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "config.amazonaws.com",
+   "eventName": "DeleteConfigurationRecorder",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "enable": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+    "configurationRecorderName": "default"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000000",
+   "eventID": "00000000-0000-4000-8000-a02100000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "UpdateDetector",
-   "requestParameters": {
-    "enable": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DeleteConfigurationRecorder"
-  },
-  "record": {
-   "eventName": "DeleteConfigurationRecorder"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DeleteDeliveryChannel"
-  },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "config.amazonaws.com",
    "eventName": "DeleteDeliveryChannel",
-   "eventSource": "config.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DeleteDeliveryChannel"
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "deliveryChannelName": "default"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000001",
+   "eventID": "00000000-0000-4000-8000-a02100000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DeleteDeliveryChannel"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DeleteDetector"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "config.amazonaws.com",
+   "eventName": "DeleteDeliveryChannel",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "deliveryChannelName": "default"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000002",
+   "eventID": "00000000-0000-4000-8000-a02100000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DeleteDetector"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DeleteMembers"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "DeleteDetector",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "12abc34d567e8fa901bc2d34eexample"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000003",
+   "eventID": "00000000-0000-4000-8000-a02100000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "detective.amazonaws.com",
    "eventName": "DeleteMembers",
-   "eventSource": "guardduty.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DeleteMembers"
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "graphArn": "arn:aws:detective:us-east-1:111122223333:graph:example1234",
+    "accountIds": [
+     "444455556666"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000004",
+   "eventID": "00000000-0000-4000-8000-a02100000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DeleteMembers"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: DisableOrganizationAdminAccount"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "DeleteMembers",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "12abc34d567e8fa901bc2d34eexample",
+    "accountIds": [
+     "444455556666"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000005",
+   "eventID": "00000000-0000-4000-8000-a02100000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DisableOrganizationAdminAccount"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: StopConfigurationRecorder"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "macie2.amazonaws.com",
+   "eventName": "DeleteMembers",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000006",
+   "eventID": "00000000-0000-4000-8000-a02100000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "StopConfigurationRecorder"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: StopMonitoringMembers"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "securityhub.amazonaws.com",
+   "eventName": "DeleteMembers",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "accountIds": [
+     "444455556666"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000007",
+   "eventID": "00000000-0000-4000-8000-a02100000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "StopMonitoringMembers"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "Detective control disabled: UpdateDetector"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "DeleteMembers",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "12abc34d567e8fa901bc2d34eexample",
+    "accountIds": [
+     "444455556666"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000008",
+   "eventID": "00000000-0000-4000-8000-a02100000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "DisableOrganizationAdminAccount",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "adminAccountId": "444455556666"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000009",
+   "eventID": "00000000-0000-4000-8000-a02100000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "ListDetectors",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000010",
+   "eventID": "00000000-0000-4000-8000-a02100000010",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "config.amazonaws.com",
+   "eventName": "StopConfigurationRecorder",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "configurationRecorderName": "default"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000011",
+   "eventID": "00000000-0000-4000-8000-a02100000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:12:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "StopMonitoringMembers",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "detectorId": "12abc34d567e8fa901bc2d34eexample",
+    "accountIds": [
+     "444455556666"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000012",
+   "eventID": "00000000-0000-4000-8000-a02100000012",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:13:00Z",
+   "eventSource": "guardduty.amazonaws.com",
    "eventName": "UpdateDetector",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "enable": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000013",
+   "eventID": "00000000-0000-4000-8000-a02100000013",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:14:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "UpdateDetector",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "enable": false
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000014",
+   "eventID": "00000000-0000-4000-8000-a02100000014",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:15:00Z",
+   "eventSource": "guardduty.amazonaws.com",
+   "eventName": "UpdateDetector",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "enable": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b02100000015",
+   "eventID": "00000000-0000-4000-8000-a02100000015",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

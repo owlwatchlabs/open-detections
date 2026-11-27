@@ -1,31 +1,7 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DescribeAlarms"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective control disabled: DeleteAlarms"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "a1",
-   "eventName": "DeleteAlarms",
-   "eventSource": "monitoring.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "alarmNames": [
-     "cpu"
-    ]
-   },
-   "sourceIPAddress": "198.51.100.7",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-1",
@@ -37,28 +13,29 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective control disabled: DeleteAlarms"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "a1",
-   "eventName": "DeleteAlarms",
-   "eventSource": "monitoring.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "monitoring.amazonaws.com",
+   "eventName": "DeleteAlarms",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "alarmNames": [
      "cpu"
     ]
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000000",
+   "eventID": "a1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -70,57 +47,170 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective control disabled: DeleteAlarms"
-  },
-  "record": {
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "monitoring.amazonaws.com",
    "eventName": "DeleteAlarms",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "alarmNames": [
+     "cpu"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000001",
+   "eventID": "a1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "monitoring.amazonaws.com",
+   "eventName": "DeleteAlarms",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "alarmNames": [
      "prod-alarm"
     ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective control disabled: DeleteConfigRule"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000002",
+   "eventID": "00000000-0000-4000-8000-a00800000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DeleteConfigRule"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective control disabled: DeleteFlowLogs"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "config.amazonaws.com",
+   "eventName": "DeleteConfigRule",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "configRuleName": "example-config-rule"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000003",
+   "eventID": "00000000-0000-4000-8000-a00800000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "ec2.amazonaws.com",
    "eventName": "DeleteFlowLogs",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "flowLogIds": [
      "fl-1"
     ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Detective control disabled: DisableAlarmActions"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000004",
+   "eventID": "00000000-0000-4000-8000-a00800000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "DisableAlarmActions"
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "monitoring.amazonaws.com",
+   "eventName": "DescribeAlarms",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000005",
+   "eventID": "00000000-0000-4000-8000-a00800000005",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "monitoring.amazonaws.com",
+   "eventName": "DisableAlarmActions",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "alarmNames": [
+     "example-alarm"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00800000006",
+   "eventID": "00000000-0000-4000-8000-a00800000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

@@ -1,170 +1,320 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteDBCluster",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "DeleteDBCluster",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "dBClusterIdentifier": "a",
     "finalDBSnapshotIdentifier": "a-final",
     "skipFinalSnapshot": false
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ModifyDBInstance",
-   "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "dBInstanceClass": "db.r6g.large",
-    "dBInstanceIdentifier": "p"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ModifyDBInstance",
-   "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "dBInstanceIdentifier": "p",
-    "deletionProtection": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ModifyDBInstance",
-   "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "dBInstanceIdentifier": "p",
-    "manageMasterUserPassword": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ModifyDBInstance",
-   "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "dBInstanceIdentifier": "p",
-    "publiclyAccessible": false
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "ModifyDBInstance",
-   "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "publiclyAccessible": true
    },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000000",
+   "eventID": "00000000-0000-4000-8000-a00700000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
-    "invokedBy": "cloudformation.amazonaws.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Database aurora master password replaced"
-  },
-  "record": {
-   "eventName": "ModifyDBCluster",
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
    "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "dBClusterIdentifier": "aurora",
-    "masterUserPassword": "HIDDEN_DUE_TO_SECURITY_REASONS"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Database prod deleted with no final snapshot"
-  },
-  "record": {
    "eventName": "DeleteDBInstance",
-   "eventSource": "rds.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "dBInstanceIdentifier": "prod",
     "skipFinalSnapshot": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Database prod made publicly accessible"
-  },
-  "record": {
-   "eventName": "ModifyDBInstance",
-   "eventSource": "rds.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000001",
+   "eventID": "00000000-0000-4000-8000-a00700000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "redshift.amazonaws.com",
+   "eventName": "ModifyCluster",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "clusterIdentifier": "dw",
+    "publiclyAccessible": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000002",
+   "eventID": "00000000-0000-4000-8000-a00700000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBCluster",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "dBClusterIdentifier": "aurora",
+    "masterUserPassword": "HIDDEN_DUE_TO_SECURITY_REASONS"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000003",
+   "eventID": "00000000-0000-4000-8000-a00700000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "applyImmediately": true,
     "dBInstanceIdentifier": "prod",
     "publiclyAccessible": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "Redshift cluster dw made publicly accessible"
-  },
-  "record": {
-   "eventName": "ModifyCluster",
-   "eventSource": "redshift.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000004",
+   "eventID": "00000000-0000-4000-8000-a00700000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "clusterIdentifier": "dw",
-    "publiclyAccessible": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Database prod deletion protection turned off"
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "ModifyDBInstance",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
    "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "dBInstanceClass": "db.r6g.large",
+    "dBInstanceIdentifier": "p"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000005",
+   "eventID": "00000000-0000-4000-8000-a00700000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "dBInstanceIdentifier": "p",
+    "deletionProtection": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000006",
+   "eventID": "00000000-0000-4000-8000-a00700000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "dBInstanceIdentifier": "p",
+    "manageMasterUserPassword": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000007",
+   "eventID": "00000000-0000-4000-8000-a00700000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "dBInstanceIdentifier": "p",
+    "publiclyAccessible": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000008",
+   "eventID": "00000000-0000-4000-8000-a00700000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "dBInstanceIdentifier": "prod",
     "deletionProtection": false
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000009",
+   "eventID": "00000000-0000-4000-8000-a00700000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "invokedBy": "cloudformation.amazonaws.com",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBInstance",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "publiclyAccessible": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00700000010",
+   "eventID": "00000000-0000-4000-8000-a00700000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

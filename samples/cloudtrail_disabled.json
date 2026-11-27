@@ -1,20 +1,56 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "DeleteBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "Host": "org-trail-logs.s3.amazonaws.com",
-    "bucketName": "org-trail-logs"
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+    "accountId": "444455556666",
+    "arn": "arn:aws:sts::444455556666:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
+    "onBehalfOf": {
+     "identityStoreArn": "arn:aws:identitystore::444455556666:identitystore/d-1234567890",
+     "userId": "00000000-0000-4000-8000-000000000000"
+    },
+    "principalId": "AROAEXAMPLEROLEID01:example-session-1",
+    "sessionContext": {
+     "attributes": {
+      "creationDate": "2026-10-14T08:49:00Z",
+      "mfaAuthenticated": "false"
+     },
+     "sessionIssuer": {
+      "accountId": "444455556666",
+      "arn": "arn:aws:iam::444455556666:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_0000000000000001",
+      "principalId": "AROAEXAMPLEROLEID01",
+      "type": "Role",
+      "userName": "AWSReservedSSO_AdministratorAccess_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "eventTime": "2026-10-15T10:30:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "203.0.113.24",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "arn:aws:cloudtrail:us-east-1:444455556666:trail/example-org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000000",
+   "eventID": "00000000-0000-4000-8000-111122223333",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666",
+   "eventCategory": "Management",
+   "tlsDetails": {
+    "cipherSuite": "TLS_AES_128_GCM_SHA256",
+    "clientProvidedHostHeader": "iam.amazonaws.com",
+    "tlsVersion": "TLSv1.3"
+   }
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -26,20 +62,79 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
+   "requestParameters": {
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000001",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "DeleteBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "Host": "org-trail-logs.s3.amazonaws.com",
+    "bucketName": "org-trail-logs"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000002",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -63,7 +158,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000003",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -75,20 +180,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -108,7 +206,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000004",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -120,20 +228,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -166,7 +267,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000005",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -178,20 +289,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -216,7 +320,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000006",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -228,20 +342,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -273,7 +380,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000007",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -285,20 +402,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -325,7 +435,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000008",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -337,20 +457,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -366,7 +479,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000009",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -378,20 +501,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b1",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "finance-archive",
     "bucketPolicy": {
@@ -406,7 +522,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000010",
+   "eventID": "b1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -418,25 +544,28 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b2",
-   "eventName": "DeleteBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "DeleteBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000011",
+   "eventID": "b2",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -448,20 +577,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b2",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -479,7 +601,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000012",
+   "eventID": "b2",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -491,20 +623,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "b3",
-   "eventName": "PutBucketPolicy",
-   "eventSource": "s3.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "Host": "org-trail-logs.s3.amazonaws.com",
     "bucketName": "org-trail-logs",
@@ -523,7 +648,17 @@
      "Version": "2012-10-17"
     }
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000013",
+   "eventID": "b3",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -535,25 +670,157 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c2",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000014",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:01:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000015",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:05:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000016",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail",
+    "s3BucketName": "attacker-logs"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000017",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "isMultiRegionTrail": true,
     "name": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000018",
+   "eventID": "c2",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -565,20 +832,129 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "isMultiRegionTrail": false,
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000019",
+   "eventID": "c3",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "DeleteTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000020",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "advancedEventSelectors": [
+     {
+      "fieldSelectors": [
+       {
+        "equals": [
+         "Data"
+        ],
+        "field": "eventCategory"
+       },
+       {
+        "equals": [
+         "AWS::S3::Object"
+        ],
+        "field": "resources.type"
+       }
+      ],
+      "name": "data"
+     }
+    ],
+    "trailName": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000021",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "advancedEventSelectors": [
      {
@@ -601,7 +977,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000022",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -613,20 +999,64 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "advancedEventSelectors": [
+     {
+      "fieldSelectors": [
+       {
+        "equals": [
+         "Management"
+        ],
+        "field": "eventCategory"
+       },
+       {
+        "equals": [
+         "true"
+        ],
+        "field": "readOnly"
+       }
+      ],
+      "name": "mgmt"
+     }
+    ],
+    "trailName": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000023",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "advancedEventSelectors": [
      {
@@ -660,7 +1090,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000024",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -672,20 +1112,64 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "advancedEventSelectors": [
+     {
+      "fieldSelectors": [
+       {
+        "equals": [
+         "Management"
+        ],
+        "field": "eventCategory"
+       },
+       {
+        "field": "eventSource",
+        "notEquals": [
+         "iam.amazonaws.com"
+        ]
+       }
+      ],
+      "name": "mgmt"
+     }
+    ],
+    "trailName": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000025",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "advancedEventSelectors": [
      {
@@ -709,694 +1193,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "advancedEventSelectors": [
-     {
-      "fieldSelectors": [
-       {
-        "equals": [
-         "Management"
-        ],
-        "field": "eventCategory"
-       }
-      ],
-      "name": "mgmt"
-     },
-     {
-      "fieldSelectors": [
-       {
-        "equals": [
-         "Data"
-        ],
-        "field": "eventCategory"
-       }
-      ],
-      "name": "data"
-     }
-    ],
-    "trailName": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "eventSelectors": [
-     {
-      "dataResources": [
-       {
-        "type": "AWS::S3::Object",
-        "values": [
-         "arn:aws:s3"
-        ]
-       }
-      ],
-      "includeManagementEvents": true,
-      "readWriteType": "All"
-     }
-    ],
-    "trailName": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "eventSelectors": [
-     {
-      "includeManagementEvents": true,
-      "readWriteType": "ReadOnly"
-     },
-     {
-      "includeManagementEvents": true,
-      "readWriteType": "All"
-     }
-    ],
-    "trailName": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "eventSelectors": [
-     {
-      "includeManagementEvents": true,
-      "readWriteType": "WriteOnly"
-     }
-    ],
-    "trailName": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "trailName": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "enableLogFileValidation": true,
-    "includeGlobalServiceEvents": true,
-    "isMultiRegionTrail": true,
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "includeGlobalServiceEvents": true,
-    "name": "org-trail",
-    "snsTopicName": "ops"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "UpdateTrail",
-   "requestParameters": {
-    "isMultiRegionTrail": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: DeleteTrail on a trail"
-  },
-  "record": {
-   "eventName": "DeleteTrail"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: DeleteTrail on arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-  },
-  "record": {
-   "eventID": "s-420-DeleteTrail",
-   "eventName": "DeleteTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-10-16T00:07:00Z",
-   "recipientAccountId": "123456789012",
-   "requestParameters": {
-    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-   },
-   "userIdentity": {
-    "accessKeyId": "ASIAEXAMPLE000000002",
-    "accountId": "123456789012",
-    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::123456789012:role/example-role-2",
-      "type": "Role",
-      "userName": "example-user-1"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: DeleteTrail on org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "DeleteTrail",
-   "eventSource": "iam.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on a trail"
-  },
-  "record": {
-   "eventName": "StopLogging"
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-  },
-  "record": {
-   "errorCode": "AccessDenied",
-   "eventID": "s-1000-StopLogging",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-10-16T00:16:40Z",
-   "recipientAccountId": "123456789012",
-   "requestParameters": {
-    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-   },
-   "userIdentity": {
-    "accessKeyId": "ASIAEXAMPLE000000001",
-    "accountId": "123456789012",
-    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::123456789012:role/example-role-2",
-      "type": "Role",
-      "userName": "example-user-1"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-  },
-  "record": {
-   "errorCode": "AccessDenied",
-   "eventID": "s-300-StopLogging",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-10-16T00:05:00Z",
-   "recipientAccountId": "123456789012",
-   "requestParameters": {
-    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-   },
-   "userIdentity": {
-    "accessKeyId": "ASIAEXAMPLE000000002",
-    "accountId": "123456789012",
-    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::123456789012:role/example-role-2",
-      "type": "Role",
-      "userName": "example-user-1"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-  },
-  "record": {
-   "eventID": "s-600-StopLogging",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-10-16T00:10:00Z",
-   "recipientAccountId": "123456789012",
-   "requestParameters": {
-    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-   },
-   "userIdentity": {
-    "accessKeyId": "ASIAEXAMPLE000000002",
-    "accountId": "123456789012",
-    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::123456789012:role/example-role-2",
-      "type": "Role",
-      "userName": "example-user-1"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-  },
-  "record": {
-   "eventID": "s-900-StopLogging",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-10-16T00:15:00Z",
-   "recipientAccountId": "123456789012",
-   "requestParameters": {
-    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
-   },
-   "userIdentity": {
-    "accessKeyId": "ASIAEXAMPLE000000003",
-    "accountId": "123456789012",
-    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::123456789012:role/example-role-2",
-      "type": "Role",
-      "userName": "example-user-1"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on arn:aws:cloudtrail:us-east-1:444455556666:trail/example-org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-1",
-   "eventCategory": "Management",
-   "eventID": "00000000-0000-4000-8000-111122223333",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-10-15T10:30:00Z",
-   "eventType": "AwsApiCall",
-   "eventVersion": "1.11",
-   "managementEvent": true,
-   "readOnly": true,
-   "recipientAccountId": "444455556666",
-   "requestParameters": {
-    "name": "arn:aws:cloudtrail:us-east-1:444455556666:trail/example-org-trail"
-   },
    "responseElements": null,
-   "sourceIPAddress": "203.0.113.24",
-   "tlsDetails": {
-    "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "iam.amazonaws.com",
-    "tlsVersion": "TLSv1.3"
-   },
-   "userAgent": "example-client/1.0",
-   "userIdentity": {
-    "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
-    "accountId": "444455556666",
-    "arn": "arn:aws:sts::444455556666:assumed-role/AWSReservedSSO_AdministratorAccess_0000000000000001/example-session-1",
-    "onBehalfOf": {
-     "identityStoreArn": "arn:aws:identitystore::444455556666:identitystore/d-1234567890",
-     "userId": "00000000-0000-4000-8000-000000000000"
-    },
-    "principalId": "AROAEXAMPLEROLEID01:example-session-1",
-    "sessionContext": {
-     "attributes": {
-      "creationDate": "2026-10-14T08:49:00Z",
-      "mfaAuthenticated": "false"
-     },
-     "sessionIssuer": {
-      "accountId": "444455556666",
-      "arn": "arn:aws:iam::444455556666:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_0000000000000001",
-      "principalId": "AROAEXAMPLEROLEID01",
-      "type": "Role",
-      "userName": "AWSReservedSSO_AdministratorAccess_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "errorCode": "AccessDenied",
-   "eventID": "c1",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:01:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "StopLogging",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:05:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail control change: StopLogging on org-trail"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
+   "requestID": "00000000-0000-4000-8000-b00300000026",
    "eventID": "e1",
-   "eventName": "StopLogging",
-   "eventSource": "iam.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -1408,278 +1215,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail trail org-trail set to record less: no global services (IAM, STS) (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
    "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "includeGlobalServiceEvents": false,
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail trail org-trail set to record less: one region only (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c3",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "isMultiRegionTrail": false,
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "CloudTrail trail org-trail set to record less: one region only (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "isMultiRegionTrail": false,
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail named where its logs go: logs encrypted with key key/00000000-0000-4000-8000-000000000001 (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "kmsKeyId": "arn:aws:kms:us-east-2:111111111111:key/00000000-0000-4000-8000-000000000001",
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail named where its logs go: logs sent to bucket attacker-logs (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "c1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail",
-    "s3BucketName": "attacker-logs"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail named where its logs go: logs sent to bucket attacker-logs (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail",
-    "s3BucketName": "attacker-logs"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail named where its logs go: logs sent to bucket client-logs (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "name": "org-trail",
-    "s3BucketName": "client-logs"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: log file validation off (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "enableLogFileValidation": false,
-    "name": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: management events filtered by eventName, userIdentity.arn (PutEventSelectors)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
    "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "advancedEventSelectors": [
      {
@@ -1708,7 +1250,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000027",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -1720,22 +1272,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: management events filtered by eventSource (PutEventSelectors)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "advancedEventSelectors": [
      {
@@ -1745,49 +1288,10 @@
          "Management"
         ],
         "field": "eventCategory"
-       },
-       {
-        "field": "eventSource",
-        "notEquals": [
-         "iam.amazonaws.com"
-        ]
        }
       ],
       "name": "mgmt"
-     }
-    ],
-    "trailName": "org-trail"
-   },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: no management events (PutEventSelectors)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "advancedEventSelectors": [
+     },
      {
       "fieldSelectors": [
        {
@@ -1795,12 +1299,6 @@
          "Data"
         ],
         "field": "eventCategory"
-       },
-       {
-        "equals": [
-         "AWS::S3::Object"
-        ],
-        "field": "resources.type"
        }
       ],
       "name": "data"
@@ -1808,7 +1306,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000028",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -1820,22 +1328,59 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: no management events (PutEventSelectors)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "eventSelectors": [
+     {
+      "dataResources": [
+       {
+        "type": "AWS::S3::Object",
+        "values": [
+         "arn:aws:s3"
+        ]
+       }
+      ],
+      "includeManagementEvents": true,
+      "readWriteType": "All"
+     }
+    ],
+    "trailName": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000029",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "eventSelectors": [
      {
@@ -1845,7 +1390,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000030",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -1857,77 +1412,37 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: not the whole organization (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
-   "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "isOrganizationTrail": false,
-    "name": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
-   "userIdentity": {
-    "accountId": "111111111111",
-    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
-      "type": "Role",
-      "userName": "AWSReservedSSO_Dev_0000000000000001"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: read calls only (PutEventSelectors)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
-    "advancedEventSelectors": [
+    "eventSelectors": [
      {
-      "fieldSelectors": [
-       {
-        "equals": [
-         "Management"
-        ],
-        "field": "eventCategory"
-       },
-       {
-        "equals": [
-         "true"
-        ],
-        "field": "readOnly"
-       }
-      ],
-      "name": "mgmt"
+      "includeManagementEvents": true,
+      "readWriteType": "ReadOnly"
+     },
+     {
+      "includeManagementEvents": true,
+      "readWriteType": "All"
      }
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000031",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -1939,22 +1454,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "CloudTrail trail org-trail set to record less: read calls only (PutEventSelectors)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "PutEventSelectors",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "eventSelectors": [
      {
@@ -1964,7 +1470,17 @@
     ],
     "trailName": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000032",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -1976,28 +1492,131 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "CloudTrail trail org-trail named where its logs go: logs no longer sent to CloudWatch Logs (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "eventSelectors": [
+     {
+      "includeManagementEvents": true,
+      "readWriteType": "WriteOnly"
+     }
+    ],
+    "trailName": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000033",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "PutEventSelectors",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "trailName": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000034",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "iam.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000035",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "cloudWatchLogsLogGroupArn": "",
     "cloudWatchLogsRoleArn": "",
     "name": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000036",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -2009,27 +1628,28 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "CloudTrail trail org-trail named where its logs go: logs sent to log group theirs (UpdateTrail)"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e1",
-   "eventName": "UpdateTrail",
-   "eventSource": "cloudtrail.amazonaws.com",
+   },
    "eventTime": "2026-01-01T00:00:00Z",
-   "recipientAccountId": "111111111111",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "cloudWatchLogsLogGroupArn": "arn:aws:logs:us-east-2:111111111111:log-group:theirs:*",
     "name": "org-trail"
    },
-   "sourceIPAddress": "198.51.100.7",
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000037",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111111111111",
     "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
@@ -2041,7 +1661,539 @@
      }
     },
     "type": "AssumedRole"
-   }
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "enableLogFileValidation": false,
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000038",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "enableLogFileValidation": true,
+    "includeGlobalServiceEvents": true,
+    "isMultiRegionTrail": true,
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000039",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "includeGlobalServiceEvents": false,
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000040",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "includeGlobalServiceEvents": true,
+    "name": "org-trail",
+    "snsTopicName": "ops"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000041",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "isMultiRegionTrail": false,
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000042",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "isOrganizationTrail": false,
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000043",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "kmsKeyId": "arn:aws:kms:us-east-2:111111111111:key/00000000-0000-4000-8000-000000000001",
+    "name": "org-trail"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000044",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail",
+    "s3BucketName": "attacker-logs"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000045",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "org-trail",
+    "s3BucketName": "client-logs"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000046",
+   "eventID": "e1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accessKeyId": "ASIAEXAMPLE000000001",
+    "accountId": "123456789012",
+    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::123456789012:role/example-role-2",
+      "type": "Role",
+      "userName": "example-user-1"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-10-16T00:16:40Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
+   "requestParameters": {
+    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000047",
+   "eventID": "s-1000-StopLogging",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "123456789012",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accessKeyId": "ASIAEXAMPLE000000002",
+    "accountId": "123456789012",
+    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::123456789012:role/example-role-2",
+      "type": "Role",
+      "userName": "example-user-1"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-10-16T00:05:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
+   "requestParameters": {
+    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000048",
+   "eventID": "s-300-StopLogging",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "123456789012",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accessKeyId": "ASIAEXAMPLE000000002",
+    "accountId": "123456789012",
+    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::123456789012:role/example-role-2",
+      "type": "Role",
+      "userName": "example-user-1"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-10-16T00:07:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "DeleteTrail",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000049",
+   "eventID": "s-420-DeleteTrail",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "123456789012",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accessKeyId": "ASIAEXAMPLE000000002",
+    "accountId": "123456789012",
+    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::123456789012:role/example-role-2",
+      "type": "Role",
+      "userName": "example-user-1"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-10-16T00:10:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000050",
+   "eventID": "s-600-StopLogging",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "123456789012",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accessKeyId": "ASIAEXAMPLE000000003",
+    "accountId": "123456789012",
+    "arn": "arn:aws:sts::123456789012:assumed-role/example-role-2/example-session-3",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::123456789012:role/example-role-2",
+      "type": "Role",
+      "userName": "example-user-1"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-10-16T00:15:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000051",
+   "eventID": "s-900-StopLogging",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "123456789012",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:52:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "DeleteTrail",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000052",
+   "eventID": "00000000-0000-4000-8000-a00300000052",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:53:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000053",
+   "eventID": "00000000-0000-4000-8000-a00300000053",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:54:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "UpdateTrail",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "isMultiRegionTrail": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000054",
+   "eventID": "00000000-0000-4000-8000-a00300000054",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

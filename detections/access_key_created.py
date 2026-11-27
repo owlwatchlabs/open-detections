@@ -3,7 +3,7 @@
 """New access key.
 
 What it notices, what to check, what it can't see and the events it reads: access_key_created.yml.
-Exported from Owlwatch's detection library at v0.79.0, commit 3b21ee9."""
+Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
 
 ID = "access_key_created"
 EVENT_NAMES = ["CreateAccessKey"]

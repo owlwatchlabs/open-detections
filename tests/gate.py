@@ -54,7 +54,7 @@ KEY_ID = re.compile(r"(?<![A-Z0-9])(?:AKIA|ASIA|AIDA|AROA|AGPA|ANPA|ANVA|APKA|AS
 RESOURCE = re.compile(r"(?<![A-Za-z0-9-])(i|vol|snap|sg|vpc|subnet|eni|ami)-([0-9a-f]{8}|[0-9a-f]{17})(?![0-9a-f])")
 RESOURCE_EXAMPLE = re.compile(r"^(?:0+[0-9]{1,4}|1234567890abcdef0|12345678)$")
 UUID = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?![0-9a-fA-F])")
-UUID_EXAMPLE = re.compile(r"^00000000-0000-4000-8000-[0-9]{12}$")
+UUID_EXAMPLE = re.compile(r"^00000000-0000-4000-8000-[0-9a-f]{12}$")
 ORG = re.compile(r"(?<![A-Za-z0-9-])(o-[a-z0-9]{10,32}|ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}|r-[a-z0-9]{4,32}"
                  r"|ssoins-[0-9a-f]{16}|d-[0-9a-z]{10})(?![A-Za-z0-9-])")
 ORG_EXAMPLE = re.compile(r"^(?:o-example[a-z0-9]*|o-abcdef1234|o-abc123def4|ou-exam-example[0-9]+|r-exam[0-9]*"
@@ -63,7 +63,7 @@ INTERNAL = re.compile(r"(?<![A-Za-z0-9])(?:R[0-9]{3}|OW-[0-9]{2,5})(?![A-Za-z0-9
 TOKEN = re.compile(r"[A-Za-z0-9+/=_-]{40,}")
 BASE64 = re.compile(r"^[A-Za-z0-9+/]{20,}={0,2}$")
 CREDENTIAL_KEYS = ("sessiontoken", "secretaccesskey")
-TEXT_FILES = (".py", ".json", ".yml", ".yaml", ".md", ".txt", ".sha256", "")
+TEXT_FILES = (".py", ".json", ".jsonl", ".yml", ".yaml", ".md", ".txt", ".sha256", "")
 HASH = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{40}(?:[0-9a-f]{24})?(?![0-9A-Za-z])")   # a commit or a file's sha256
 PIECE = re.compile(r"[A-Za-z0-9+=]{16,}")
 

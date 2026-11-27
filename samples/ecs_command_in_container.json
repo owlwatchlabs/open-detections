@@ -1,16 +1,7 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e-34",
-   "eventName": "DescribeTasks",
-   "eventSource": "ecs.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": null,
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
@@ -21,46 +12,13 @@
      }
     },
     "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e-35",
-   "eventName": "ExecuteCommand",
-   "eventSource": "ssm.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {},
-   "responseElements": null,
-   "userIdentity": {
-    "accountId": "111122223333",
-    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
-    "sessionContext": {
-     "sessionIssuer": {
-      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
-      "type": "Role"
-     }
-    },
-    "type": "AssumedRole"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Command run in container api of task 0123abcd (cluster prod): /bin/sh"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventID": "e-33",
-   "eventName": "ExecuteCommand",
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "ecs.amazonaws.com",
-   "recipientAccountId": "111122223333",
+   "eventName": "ExecuteCommand",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "cluster": "arn:aws:ecs:us-east-2:111122223333:cluster/prod",
     "command": "/bin/sh",
@@ -69,6 +27,16 @@
     "task": "arn:aws:ecs:us-east-2:111122223333:task/prod/0123abcd"
    },
    "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01500000000",
+   "eventID": "e-33",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
     "accountId": "111122223333",
     "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
@@ -79,7 +47,51 @@
      }
     },
     "type": "AssumedRole"
-   }
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "ecs.amazonaws.com",
+   "eventName": "DescribeTasks",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01500000001",
+   "eventID": "e-34",
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111122223333",
+    "arn": "arn:aws:sts::111122223333:assumed-role/AWSReservedSSO_AdministratorAccess_1/example-session-1",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_AdministratorAccess_1",
+      "type": "Role"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "ssm.amazonaws.com",
+   "eventName": "ExecuteCommand",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01500000002",
+   "eventID": "e-35",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

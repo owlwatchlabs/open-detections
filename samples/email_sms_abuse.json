@@ -1,264 +1,477 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "CreateEmailIdentity",
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
    "eventSource": "ses.amazonaws.com",
+   "eventName": "CreateEmailIdentity",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "emailIdentity": "news.example"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000000",
+   "eventID": "00000000-0000-4000-8000-a01600000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "invokedBy": "cloudformation.amazonaws.com",
+    "accountId": "111111111111"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "CreateEmailIdentity",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "emailIdentity": "x.example"
    },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000001",
+   "eventID": "00000000-0000-4000-8000-a01600000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
    "userIdentity": {
-    "invokedBy": "cloudformation.amazonaws.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "CreateEmailIdentity",
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
    "eventSource": "sns.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "eventName": "CreateEmailIdentity",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "emailIdentity": "x.example"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000002",
+   "eventID": "00000000-0000-4000-8000-a01600000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "sns.amazonaws.com",
+   "eventName": "CreateSMSSandboxPhoneNumber",
    "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "phoneNumber": "+15550100"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000003",
+   "eventID": "00000000-0000-4000-8000-a01600000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "ses.amazonaws.com",
    "eventName": "DeleteEmailIdentity",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "emailIdentity": "x.example"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "PutAccountSendingAttributes",
-   "eventSource": "ses.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000004",
+   "eventID": "00000000-0000-4000-8000-a01600000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "sendingEnabled": false
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   "eventCategory": "Management"
   },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "PutAccountSendingAttributes",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
    "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {}
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "UpdateAccountSendingEnabled",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "enabled": false
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "UpdateAccountSendingEnabled",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {}
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "SES production access requested for https://shop.example"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
    "eventName": "PutAccountDetails",
-   "eventSource": "ses.amazonaws.com",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "MailType": "TRANSACTIONAL"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000005",
+   "eventID": "00000000-0000-4000-8000-a01600000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "PutAccountDetails",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "mailType": "MARKETING",
     "productionAccessEnabled": true,
     "websiteURL": "https://shop.example"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "Phone number added to the SNS text message sandbox"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "CreateSMSSandboxPhoneNumber",
-   "eventSource": "sns.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000006",
+   "eventID": "00000000-0000-4000-8000-a01600000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "phoneNumber": "+15550100"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES account details filed"
+   "eventCategory": "Management"
   },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "PutAccountDetails",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
    "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "MailType": "TRANSACTIONAL"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES sending identity added: ceo@example.com"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "VerifyEmailIdentity",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "emailAddress": "ceo@example.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES sending identity added: example.org"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "VerifyDomainIdentity",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "domain": "example.org"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES sending identity added: news.example"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "CreateEmailIdentity",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "emailIdentity": "news.example"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES sending identity added: ops@example.com"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "VerifyEmailAddress",
-   "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "EmailAddress": "ops@example.com"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES sending turned back on"
-  },
-  "record": {
-   "awsRegion": "us-east-2",
    "eventName": "PutAccountSendingAttributes",
-   "eventSource": "ses.amazonaws.com",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "sendingEnabled": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000007",
+   "eventID": "00000000-0000-4000-8000-a01600000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "PutAccountSendingAttributes",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "sendingEnabled": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SES sending turned back on"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000008",
+   "eventID": "00000000-0000-4000-8000-a01600000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   },
-  "record": {
-   "awsRegion": "us-east-2",
-   "eventName": "UpdateAccountSendingEnabled",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
    "eventSource": "ses.amazonaws.com",
-   "recipientAccountId": "111111111111",
-   "requestParameters": {
-    "enabled": true
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "medium",
-   "title": "SNS text message settings changed: DefaultSMSType, MonthlySpendLimit"
-  },
-  "record": {
+   "eventName": "PutAccountSendingAttributes",
    "awsRegion": "us-east-2",
-   "eventName": "SetSMSAttributes",
-   "eventSource": "sns.amazonaws.com",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000009",
+   "eventID": "00000000-0000-4000-8000-a01600000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "sns.amazonaws.com",
+   "eventName": "SetSMSAttributes",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "attributes": {
      "DefaultSMSType": "Promotional",
      "MonthlySpendLimit": "5000"
     }
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000010",
+   "eventID": "00000000-0000-4000-8000-a01600000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "UpdateAccountSendingEnabled",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "enabled": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000011",
+   "eventID": "00000000-0000-4000-8000-a01600000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:12:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "UpdateAccountSendingEnabled",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "enabled": true
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000012",
+   "eventID": "00000000-0000-4000-8000-a01600000012",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:13:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "UpdateAccountSendingEnabled",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {},
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000013",
+   "eventID": "00000000-0000-4000-8000-a01600000013",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:14:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "VerifyDomainIdentity",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "domain": "example.org"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000014",
+   "eventID": "00000000-0000-4000-8000-a01600000014",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:15:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "VerifyEmailAddress",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "EmailAddress": "ops@example.com"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000015",
+   "eventID": "00000000-0000-4000-8000-a01600000015",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111111111111:user/example-user",
+    "accountId": "111111111111",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:16:00Z",
+   "eventSource": "ses.amazonaws.com",
+   "eventName": "VerifyEmailIdentity",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "emailAddress": "ceo@example.com"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b01600000016",
+   "eventID": "00000000-0000-4000-8000-a01600000016",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

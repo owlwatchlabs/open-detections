@@ -1,0 +1,1 @@
+{"detection": "ssm_command_sent", "severity": "high", "title": "SSM command sent to EC2 (document: AWS-RunShellScript)", "time": "2026-09-22T03:01:00Z", "who": "arn:aws:iam::111122223333:user/example-user", "call": "ssm:SendCommand", "account": "111122223333", "region": "us-east-1", "from": "198.51.100.23", "resource": "i-123", "eventID": "00000000-0000-4000-8000-a03900000001"}

@@ -1,34 +1,137 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "s3-outposts.amazonaws.com",
    "eventName": "DeleteAccountPublicAccessBlock",
-   "eventSource": "s3-outposts.amazonaws.com"
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "DeleteBucketPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000000",
+   "eventID": "00000000-0000-4000-8000-a03500000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "DeleteAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000001",
+   "eventID": "00000000-0000-4000-8000-a03500000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "DeleteBucketPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "x-amz-account-id": "111122223333"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000002",
+   "eventID": "00000000-0000-4000-8000-a03500000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": "false",
+     "BlockPublicPolicy": false,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "x-amz-account-id": "111122223333"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000003",
+   "eventID": "00000000-0000-4000-8000-a03500000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "PublicAccessBlockConfiguration": {
      "BlockPublicAcls": "true",
@@ -38,93 +141,32 @@
      "xmlns": "x"
     },
     "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000004",
+   "eventID": "00000000-0000-4000-8000-a03500000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "PublicAccessBlockConfiguration": {
-     "BlockPublicAcls": true,
-     "BlockPublicPolicy": true,
-     "IgnorePublicAcls": true,
-     "RestrictPublicBuckets": true
-    },
-    "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
-   "eventName": "PutBucketPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "PublicAccessBlockConfiguration": {
-     "BlockPublicAcls": false,
-     "BlockPublicPolicy": true,
-     "IgnorePublicAcls": true,
-     "RestrictPublicBuckets": true
-    },
-    "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "S3 Block Public Access removed for the whole account 111122223333"
-  },
-  "record": {
-   "eventName": "DeleteAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: BlockPublicAcls, BlockPublicPolicy off"
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "PublicAccessBlockConfiguration": {
-     "BlockPublicAcls": "false",
-     "BlockPublicPolicy": false,
-     "IgnorePublicAcls": true,
-     "RestrictPublicBuckets": true
-    },
-    "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets off"
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111122223333",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "PublicAccessBlockConfiguration": {
      "BlockPublicAcls": false,
@@ -133,35 +175,32 @@
      "RestrictPublicBuckets": false
     },
     "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets off"
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000005",
+   "eventID": "00000000-0000-4000-8000-a03500000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
-   "requestParameters": {
-    "PublicAccessBlockConfiguration": {},
-    "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: RestrictPublicBuckets off"
+   "eventCategory": "Management"
   },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
    "eventSource": "s3.amazonaws.com",
-   "recipientAccountId": "111122223333",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "PublicAccessBlockConfiguration": {
      "BlockPublicAcls": true,
@@ -170,19 +209,66 @@
      "RestrictPublicBuckets": false
     },
     "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: RestrictPublicBuckets off"
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000006",
+   "eventID": "00000000-0000-4000-8000-a03500000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "x-amz-account-id": "111122223333"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000007",
+   "eventID": "00000000-0000-4000-8000-a03500000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "PublicAccessBlockConfiguration": {
      "BlockPublicAcls": true,
@@ -190,19 +276,32 @@
      "IgnorePublicAcls": true
     },
     "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: RestrictPublicBuckets off"
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000008",
+   "eventID": "00000000-0000-4000-8000-a03500000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "PublicAccessBlockConfiguration": {
      "blockpublicacls": true,
@@ -212,22 +311,106 @@
      "xmlns": "http://s3.amazonaws.com/doc/2006-03-01/"
     },
     "x-amz-account-id": "111122223333"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 Block Public Access loosened for the whole account 111122223333: settings not in the record"
-  },
-  "record": {
-   "eventName": "PutAccountPublicAccessBlock",
-   "eventSource": "s3.amazonaws.com",
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000009",
+   "eventID": "00000000-0000-4000-8000-a03500000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
    "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {},
+    "x-amz-account-id": "111122223333"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000010",
+   "eventID": "00000000-0000-4000-8000-a03500000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutAccountPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "x-amz-account-id": "111122223333"
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000011",
+   "eventID": "00000000-0000-4000-8000-a03500000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:12:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": false,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "x-amz-account-id": "111122223333"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03500000012",
+   "eventID": "00000000-0000-4000-8000-a03500000012",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

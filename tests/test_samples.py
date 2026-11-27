@@ -1,5 +1,8 @@
-"""Every rule gives each of its samples the expected result, and has at least one alerting and one quiet sample."""
-import json
+"""Every rule's sample file prints exactly its expected lines; each has an alerting and a quiet event; run.py reads
+only what it's given, writes only to standard output, and says a refused call as Owlwatch says it."""
+import ast
+import contextlib
+import io
 import pathlib
 import sys
 import unittest
@@ -8,32 +11,111 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import run  # noqa: E402
+from record import Record  # noqa: E402
+
+RULES = run.load_rules(ROOT / "detections")
 
 
 class Samples(unittest.TestCase):
-    rules = {rule.ID: rule for rule in run.load_rules(ROOT / "detections")}
+    def test_each_rule_has_its_description_sample_and_expected_lines(self):
+        for rule in RULES:
+            with self.subTest(detection=rule.ID):
+                described = (ROOT / "detections" / f"{rule.ID}.yml").read_text(encoding="utf-8")
+                self.assertIn(f"id: {rule.ID}\n", described)
+                self.assertTrue((ROOT / "samples" / f"{rule.ID}.json").is_file())
+                self.assertTrue((ROOT / "tests" / "expected" / f"{rule.ID}.jsonl").is_file())
 
-    def test_each_rule_has_its_description_and_samples(self):
-        for detection in self.rules:
-            with self.subTest(detection=detection):
-                described = (ROOT / "detections" / f"{detection}.yml").read_text(encoding="utf-8")
-                self.assertIn(f"id: {detection}\n", described)
-                self.assertTrue((ROOT / "samples" / f"{detection}.json").is_file())
-
-    def test_every_sample_gives_its_expected_result(self):
+    def test_every_sample_prints_its_expected_lines(self):
         for path in sorted((ROOT / "samples").glob("*.json")):
-            rule = self.rules[path.stem]
-            samples = json.loads(path.read_text(encoding="utf-8"))
-            kinds = {sample["expect"]["alert"] for sample in samples}
-            self.assertEqual(kinds, {True, False}, f"{path.stem} needs an alerting and a quiet sample")
-            for number, sample in enumerate(samples):
-                with self.subTest(detection=path.stem, sample=number):
-                    alert = run.judge(rule, sample["record"])
-                    expect = sample["expect"]
-                    self.assertEqual(alert is not None, expect["alert"])
-                    if alert:
-                        self.assertEqual(alert["severity"], expect["severity"])
-                        self.assertEqual(alert["title"], expect["title"])
+            with self.subTest(sample=path.name):
+                results = list(run.alerts(RULES, run.read(str(path))))
+                self.assertEqual([text for kind, text in results if kind == "failed"], [])
+                expected = (ROOT / "tests" / "expected" / f"{path.stem}.jsonl").read_text(encoding="utf-8").splitlines()
+                self.assertEqual([text for kind, text in results if kind == "alert"], expected)
+
+    def test_each_sample_has_an_event_its_rule_alerts_on_and_one_it_doesnt(self):
+        for rule in RULES:
+            with self.subTest(detection=rule.ID):
+                events = run.read(str(ROOT / "samples" / f"{rule.ID}.json"))
+                decided = [run.judge(rule, event) is not None for event in events]
+                self.assertIn(True, decided)
+                self.assertIn(False, decided)
+
+    def test_each_rules_alerts_name_what_the_call_acted_on_at_least_once(self):
+        for rule in RULES:
+            with self.subTest(detection=rule.ID):
+                events = run.read(str(ROOT / "samples" / f"{rule.ID}.json"))
+                said = [alert for alert in (run.judge(rule, event) for event in events) if alert]
+                self.assertTrue(any("resource" in alert for alert in said))
+
+    def test_the_command_line_prints_the_same(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = run.main(["--only", "access_key_created", str(ROOT / "samples" / "access_key_created.json")])
+        self.assertEqual(code, 0)
+        expected = [line for line in (ROOT / "tests" / "expected" / "access_key_created.jsonl").read_text(
+            encoding="utf-8").splitlines() if line.startswith('{"detection": "access_key_created"')]
+        self.assertEqual(out.getvalue().splitlines(), expected)
+
+
+    def test_the_readme_shows_what_try_it_prints(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        expected = [line for line in (ROOT / "tests" / "expected" / "access_key_created.jsonl").read_text(
+            encoding="utf-8").splitlines() if line.startswith('{"detection": "access_key_created"')]
+        self.assertTrue(expected)
+        self.assertIn("\n".join("    " + line for line in expected), readme)
+
+
+class RunReadsOnly(unittest.TestCase):
+    tree = ast.parse((ROOT / "run.py").read_text(encoding="utf-8"))
+
+    def test_it_imports_only_the_standard_library_and_record(self):
+        imported = set()
+        for node in ast.walk(self.tree):
+            if isinstance(node, ast.Import):
+                imported |= {a.name.split(".")[0] for a in node.names}
+            elif isinstance(node, ast.ImportFrom):
+                imported.add((node.module or "").split(".")[0])
+        self.assertEqual(imported, {"argparse", "gzip", "importlib", "json", "os", "pathlib", "re", "sys", "record"})
+
+    def test_it_opens_files_only_to_read_text_and_writes_none(self):
+        for node in ast.walk(self.tree):
+            if not isinstance(node, ast.Call):
+                continue
+            name = getattr(node.func, "attr", None) or getattr(node.func, "id", None)
+            if name == "opener":
+                self.assertEqual([a.value for a in node.args[1:2]], ["rt"])
+            self.assertNotIn(name, {"write_text", "write_bytes", "mkdir", "unlink", "rename", "replace", "rmdir",
+                                    "touch", "system", "popen", "urlopen", "socket"})
+
+
+class AsOwlwatchSaysIt(unittest.TestCase):
+    def outcome(self, **event):
+        return run.outcome(Record(event))
+
+    def test_the_outcome_of_a_call(self):
+        self.assertEqual(self.outcome(eventName="CreateUser"), "SUCCESS")
+        self.assertEqual(self.outcome(errorCode="AccessDenied"), "DENIED")
+        self.assertEqual(self.outcome(errorCode="Client.UnauthorizedOperation"), "DENIED")
+        self.assertEqual(self.outcome(errorCode="ValidationException"), "FAILED")
+        self.assertEqual(self.outcome(eventName="ConsoleLogin", responseElements={"ConsoleLogin": "Failure"}), "FAILED")
+        self.assertEqual(self.outcome(eventName="CredentialVerification", eventType="AwsServiceEvent",
+                                      serviceEventDetails={"CredentialVerification": "Failure"}), "FAILED")
+        self.assertEqual(self.outcome(eventName="CredentialVerification", eventType="AwsServiceEvent",
+                                      serviceEventDetails={"CredentialVerification": "Success"}), "SUCCESS")
+
+    def test_a_refused_call_is_one_level_lower_and_said_to_be_blocked(self):
+        denied = Record(errorCode="AccessDenied")
+        self.assertEqual(run.adjust_for_outcome("high", "Trail stopped", denied), ("medium", "BLOCKED attempt: Trail stopped"))
+        self.assertEqual(run.adjust_for_outcome("low", "x", denied), ("low", "BLOCKED attempt: x"))
+        self.assertEqual(run.adjust_for_outcome("high", "BLOCKED attempt: x", denied), ("medium", "BLOCKED attempt: x"))
+
+    def test_a_call_that_failed_otherwise_is_low(self):
+        failed = Record(errorCode="ValidationException")
+        self.assertEqual(run.adjust_for_outcome("critical", "x", failed), ("low", "FAILED attempt: x"))
+
+    def test_a_rule_that_rates_its_own_outcome_is_left_as_it_says(self):
+        self.assertEqual(run.adjust_for_outcome("high", "x", Record(errorCode="AccessDenied"), True), ("high", "x"))
 
 
 if __name__ == "__main__":

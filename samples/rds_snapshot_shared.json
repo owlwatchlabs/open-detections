@@ -1,49 +1,98 @@
-[
- {
-  "expect": {
-   "alert": false
-  },
-  "record": {
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "rds.amazonaws.com",
    "eventName": "ModifyDBSnapshotAttribute",
-   "requestParameters": {
-    "attributeName": "restore",
-    "dBSnapshotIdentifier": "snap-1",
-    "valuesToAdd": []
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "critical",
-   "title": "RDS snapshot snap-1 shared to PUBLIC"
-  },
-  "record": {
-   "eventName": "ModifyDBSnapshotAttribute",
-   "requestParameters": {
-    "attributeName": "restore",
-    "dBSnapshotIdentifier": "snap-1",
-    "valuesToAdd": [
-     "all"
-    ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "RDS snapshot snap-1 shared to 111122223333"
-  },
-  "record": {
-   "eventName": "ModifyDBSnapshotAttribute",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "attributeName": "restore",
     "dBSnapshotIdentifier": "snap-1",
     "valuesToAdd": [
      "111122223333"
     ]
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03200000000",
+   "eventID": "00000000-0000-4000-8000-a03200000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBSnapshotAttribute",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "attributeName": "restore",
+    "dBSnapshotIdentifier": "snap-1",
+    "valuesToAdd": [
+     "all"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03200000001",
+   "eventID": "00000000-0000-4000-8000-a03200000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "rds.amazonaws.com",
+   "eventName": "ModifyDBSnapshotAttribute",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "attributeName": "restore",
+    "dBSnapshotIdentifier": "snap-1",
+    "valuesToAdd": []
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03200000002",
+   "eventID": "00000000-0000-4000-8000-a03200000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- }
-]
+ ]
+}

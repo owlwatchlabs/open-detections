@@ -4,6 +4,7 @@
     python3 run.py events.jsonl          one event per line
     aws cloudtrail lookup-events --output json | python3 run.py -
     python3 run.py --only root_account_used logs/
+    python3 run.py samples/              the samples, which are CloudTrail log files too
 
 It reads:
 - a file of {"Records": [...]}, as CloudTrail writes to S3 (.json or .json.gz);
@@ -11,14 +12,19 @@ It reads:
 - EventBridge events (their "detail");
 - one event, a list of events, or one event per line.
 
-Each alert names the detection, severity, title, event time and event id, plus "error" when AWS refused the call.
-Python 3.12 standard library only.
+Each alert names, in this order: the detection, severity, title, time, who, call, account, region, from, resource,
+error and event id. Every value is read from the event itself; a key with nothing to say is left out. A call AWS
+refused, or that failed, is said as Owlwatch says it: see adjust_for_outcome() below.
+
+It only reads the files it is given and writes to standard output. Python 3.12 standard library only.
 """
 import argparse
 import gzip
 import importlib.util
 import json
+import os
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -27,6 +33,8 @@ sys.path.insert(0, str(HERE))
 from record import Record  # noqa: E402
 
 SUFFIXES = (".json", ".jsonl", ".json.gz", ".jsonl.gz")
+KEYS = ("detection", "severity", "title", "time", "who", "call", "account", "region", "from", "resource", "error",
+        "eventID")
 
 
 def load_rules(folder=HERE / "detections", only=()):
@@ -87,24 +95,252 @@ def read(source):
             yield from read_text(handle.read())
 
 
+# ---------------------------------------------------------------- as Owlwatch's engine says it
+# Copied from Owlwatch's detection engine at v0.200.0, modules/router/src/framework/cloudtrail.py: TARGET_BY_SOURCE,
+# service_name(), denied_resource_arn(), _name_from_arn(), _denied_target(), extract_target(), outcome() and
+# adjust_for_outcome(). Only their CloudTrail branches: run.py reads nothing else. A change here follows one there.
+
+TARGET_BY_SOURCE = {
+    "s3.amazonaws.com":       {"_default": ["requestParameters.bucketName"]},
+    "ec2.amazonaws.com":      {
+        # a new group's id is assigned by AWS, so it's only in the response
+        "CreateSecurityGroup": ["responseElements.groupId", "requestParameters.groupName"],
+        "_default": ["requestParameters.groupId"],
+    },
+    "kms.amazonaws.com":      {"_default": ["requestParameters.keyId"]},
+    "rds.amazonaws.com":      {"_default": ["requestParameters.dBSnapshotIdentifier",
+                                            "requestParameters.dBClusterSnapshotIdentifier"]},
+    "cloudtrail.amazonaws.com": {"_default": ["requestParameters.name"]},
+    "signin.amazonaws.com":   {"_default": ["userIdentity.userName", "userIdentity.arn"]},
+    "organizations.amazonaws.com": {
+        "DeletePolicy":                   ["requestParameters.policyId"],
+        "DetachPolicy":                   ["requestParameters.policyId"],
+        "AttachPolicy":                   ["requestParameters.policyId"],
+        "UpdatePolicy":                   ["requestParameters.policyId"],
+        "DisablePolicyType":              ["requestParameters.rootId"],
+        "CreateAccount":                  ["requestParameters.accountName", "requestParameters.email"],
+        "InviteAccountToOrganization":    ["requestParameters.target.id"],
+        "RemoveAccountFromOrganization":  ["requestParameters.accountId"],
+        # LeaveOrganization has no resource parameter: a member leaving names no target
+        "_default":                       ["requestParameters.policyId", "requestParameters.accountId"],
+    },
+    "guardduty.amazonaws.com": {
+        "_default": ["requestParameters.detectorId"],
+    },
+    "config.amazonaws.com": {
+        "StopConfigurationRecorder":   ["requestParameters.configurationRecorderName"],
+        "DeleteConfigurationRecorder": ["requestParameters.configurationRecorderName"],
+        "DeleteDeliveryChannel":       ["requestParameters.deliveryChannelName"],
+        "_default":                    ["requestParameters.configurationRecorderName"],
+    },
+    "ec2-instance-connect.amazonaws.com": {
+        "_default": ["requestParameters.instanceId"],
+    },
+    "iam.amazonaws.com": {
+        "CreateAccessKey":   ["responseElements.accessKey.userName", "requestParameters.userName"],
+        "AttachRolePolicy":  ["requestParameters.roleName"],
+        "PutRolePolicy":     ["requestParameters.roleName"],
+        "AttachGroupPolicy": ["requestParameters.groupName"],
+        "PutGroupPolicy":    ["requestParameters.groupName"],
+        "CreatePolicy":      ["responseElements.policy.policyName",
+                              "requestParameters.policyName"],
+        "CreatePolicyVersion": ["requestParameters.policyArn"],
+        "_default":          ["requestParameters.userName", "requestParameters.roleName"],
+    },
+}
+
+# "... is not authorized to perform: <action> on resource: <arn> because ..." or
+# "... with an explicit deny in a service control policy ...". Some services quote
+# the ARN; older IAM messages name the resource as "user bob" instead of an ARN.
+_DENIED_ARN = re.compile(r'on resource: "?(arn:aws[a-z-]*:[^\s"]+)')
+_DENIED_IAM_NAME = re.compile(r"on resource: (?:user|role|group) ([\w+=,.@-]+)")
+
+# ARN services accepted for an event's service, besides its own: sts:AssumeRole is refused on an IAM role
+_ARN_SERVICES = {"sts": {"iam"}}
+
+# ARN resource types whose target is the name or id, which is what the table above returns for the same resource
+# when the call succeeds. Other types keep the whole ARN, e.g. IAM policies (the table uses policyArn).
+_NAMED_ARN_TYPES = {
+    ("iam", "user"), ("iam", "role"), ("iam", "group"),
+    ("ec2", "security-group"), ("ec2", "instance"),
+    ("events", "rule"), ("cloudtrail", "trail"), ("lambda", "function"),
+    ("rds", "snapshot"), ("rds", "cluster-snapshot"), ("guardduty", "detector"),
+    ("organizations", "policy"), ("organizations", "account"), ("organizations", "root"),
+}
+
+SEVERITY_ORDER = ("informational", "low", "medium", "high", "critical")
+_PREFIX = {"DENIED": "BLOCKED attempt: ", "FAILED": "FAILED attempt: "}
+
+
+def service_name(record):
+    """'iam' for 'iam.amazonaws.com'; None if eventSource is missing."""
+    src = record.deepget("eventSource")
+    return str(src).split(".", 1)[0] if src else None
+
+
+def denied_resource_arn(record):
+    """ARN of the resource a refused call named in errorMessage, or None: only for calls with an errorCode, and only
+    an ARN of the call's own service (or one in _ARN_SERVICES)."""
+    if not record.deepget("errorCode"):
+        return None
+    match = _DENIED_ARN.search(str(record.deepget("errorMessage") or ""))
+    if not match:
+        return None
+    arn = match.group(1).rstrip(".,;")
+    parts = arn.split(":", 5)
+    service = service_name(record)
+    if len(parts) < 6 or not parts[5] or (parts[2] != service and parts[2] not in _ARN_SERVICES.get(service, ())):
+        return None
+    return arn
+
+
+def _name_from_arn(arn):
+    _, _, service, _, _, resource = arn.split(":", 5)
+    if service == "s3":
+        return resource.split("/", 1)[0] or arn          # the bucket (bucketName), also for an object
+    kind, sep, rest = resource.partition("/")
+    if not sep:
+        kind, sep, rest = resource.partition(":")        # lambda function:name[:qualifier], rds snapshot:name
+    if not rest or (service, kind) not in _NAMED_ARN_TYPES:
+        return arn
+    return rest.split(":", 1)[0] if service == "lambda" else rest.rsplit("/", 1)[-1]
+
+
+def _denied_target(record):
+    arn = denied_resource_arn(record)
+    if arn:
+        return _name_from_arn(arn)
+    if record.deepget("errorCode") and service_name(record) == "iam":
+        match = _DENIED_IAM_NAME.search(str(record.deepget("errorMessage") or ""))
+        if match:
+            return match.group(1).rstrip(".,;")
+    return None
+
+
+def extract_target(record):
+    """What a call was about, from where its service names it, else from a refused call's errorMessage."""
+    src = record.deepget("eventSource")
+    if src:
+        svc = TARGET_BY_SOURCE.get(src) or {}
+        name = record.deepget("eventName")
+        for path in (svc.get(name) or svc.get("_default", [])):
+            v = record.deepget(path)
+            if v:
+                return v
+        # a refused call: requestParameters may be null, the resource is in errorMessage
+        return _denied_target(record)
+    return None
+
+
+def outcome(record):
+    """SUCCESS if the call succeeded, DENIED if AWS refused it (IAM, an SCP), else FAILED."""
+    code = record.deepget("errorCode")
+    if code is None:
+        # a failed console sign-in has no errorCode, only this response field
+        if record.deepget("responseElements.ConsoleLogin") == "Failure":
+            return "FAILED"
+        # Identity Center's sign-in says how it went in serviceEventDetails, under the event's own name
+        # ({"CredentialVerification": "Success"}). Anything said there that is not a success is not one.
+        if record.deepget("eventType") == "AwsServiceEvent":
+            details = record.deepget("serviceEventDetails")
+            said = details.get(record.deepget("eventName")) if isinstance(details, dict) else None
+            if isinstance(said, str) and said.lower() != "success":
+                return "FAILED"
+        return "SUCCESS"
+    lowered = str(code).lower()
+    return "DENIED" if ("denied" in lowered or "unauthorized" in lowered) else "FAILED"
+
+
+def adjust_for_outcome(severity, title, record, outcome_aware=False):
+    """(severity, title) for a call that may not have succeeded. A rule rates the action as if it happened; unless it
+    sets OUTCOME_AWARE = True (it rates failed and refused calls itself), a refused call is one level lower with
+    "BLOCKED attempt: " before its title (nothing happened, but someone with credentials tried), and a call that
+    failed for another reason is low with "FAILED attempt: " (nothing happened)."""
+    result = outcome(record)
+    if outcome_aware or result == "SUCCESS":
+        return severity, title
+    level = str(severity or "").lower()
+    if result == "DENIED":
+        if level in SEVERITY_ORDER:
+            level = SEVERITY_ORDER[max(1, SEVERITY_ORDER.index(level) - 1)] if level != "informational" else level
+    else:
+        level = "low" if level != "informational" else level
+    title = str(title or "")
+    if not title.lower().startswith(("blocked attempt", "failed attempt")):
+        title = _PREFIX[result] + title
+    return level or severity, title
+
+
+# ---------------------------------------------------------------- one alert line
+
+def _said(value):
+    """A value worth a key: not missing, not empty."""
+    return value not in (None, "", [], {})
+
+
+def who(record):
+    """userIdentity.arn as the event gives it; with no ARN, the identity's type and principalId, or the AWS service
+    that made the call."""
+    arn = record.deepget("userIdentity.arn")
+    if _said(arn):
+        return str(arn)
+    kind = record.deepget("userIdentity.type")
+    name = record.deepget("userIdentity.principalId") or record.deepget("userIdentity.invokedBy")
+    if _said(name):
+        return f"{kind} {name}" if _said(kind) else str(name)
+    return None
+
+
+def call(record):
+    """The service and eventName, as in iam:CreateAccessKey."""
+    service, name = service_name(record), record.deepget("eventName")
+    return f"{service}:{name}" if service and name else None
+
+
+def resource(rule, record):
+    """What the call acted on, as the event names it: the rule's own target(), else where the call's service names
+    it, else what a refused call's errorMessage names."""
+    found = None
+    if hasattr(rule, "target"):
+        try:
+            found = rule.target(record)
+        except Exception:                                    # a rule's target() failing doesn't lose the alert
+            found = None
+    found = found or extract_target(record)
+    return str(found) if _said(found) else None
+
+
 def judge(rule, event):
-    """The alert one rule raises on one event, or None."""
+    """The alert one rule raises on one event, as a dict in the line's order, or None."""
     names = getattr(rule, "EVENT_NAMES", None)
     if names is not None and event.get("eventName") not in names:
         return None
     record = Record(event)
     if not rule.detect(record):
         return None
-    alert = {
-        "detection": rule.ID,
-        "severity": rule.severity(record) if hasattr(rule, "severity") else rule.DEFAULT_SEVERITY,
-        "title": rule.title(record) if hasattr(rule, "title") else rule.ID,
-        "eventTime": event.get("eventTime"),
-        "eventID": event.get("eventID"),
+    severity = (rule.severity(record) if hasattr(rule, "severity") else None) or getattr(rule, "DEFAULT_SEVERITY", "medium")
+    title = (rule.title(record) if hasattr(rule, "title") else None) or rule.ID
+    severity, title = adjust_for_outcome(severity, title, record, getattr(rule, "OUTCOME_AWARE", False) is True)
+    values = {
+        "detection": rule.ID, "severity": severity, "title": title, "time": record.deepget("eventTime"),
+        "who": who(record), "call": call(record), "account": record.deepget("recipientAccountId"),
+        "region": record.deepget("awsRegion"), "from": record.deepget("sourceIPAddress"),
+        "resource": resource(rule, record), "error": record.deepget("errorCode"), "eventID": record.deepget("eventID"),
     }
-    if event.get("errorCode"):
-        alert["error"] = event["errorCode"]
-    return alert
+    return {key: values[key] for key in KEYS if _said(values[key])}
+
+
+def alerts(rules, events):
+    """("alert", line) or ("failed", why) for these events, each event read by every rule in turn."""
+    for event in events:
+        for rule in rules:
+            try:
+                alert = judge(rule, event)
+            except Exception as error:                   # one rule's failure doesn't stop the others
+                yield "failed", f"{rule.ID} failed on event {event.get('eventID')}: {type(error).__name__}"
+                continue
+            if alert:
+                yield "alert", json.dumps(alert)
 
 
 def main(argv=None):
@@ -115,18 +351,18 @@ def main(argv=None):
     rules = load_rules(only=args.only)
     failed = 0
     for source in args.sources:
-        for event in read(source):
-            for rule in rules:
-                try:
-                    alert = judge(rule, event)
-                except Exception as error:               # one rule's failure doesn't stop the others
-                    failed += 1
-                    print(f"{rule.ID} failed on event {event.get('eventID')}: {type(error).__name__}", file=sys.stderr)
-                    continue
-                if alert:
-                    print(json.dumps(alert, sort_keys=True))
+        for kind, text in alerts(rules, read(source)):
+            if kind == "alert":
+                print(text)
+            else:
+                failed += 1
+                print(text, file=sys.stderr)
     return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:                                  # piped into head or grep -m1: what was read is enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(0)

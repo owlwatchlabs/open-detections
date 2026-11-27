@@ -1,10 +1,49 @@
-[
- {
-  "expect": {
-   "alert": false
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "DeleteBucketPublicAccessBlock",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000000",
+   "eventID": "00000000-0000-4000-8000-a03600000000",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:01:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "AccessControlPolicy": {
      "AccessControlList": {
@@ -18,53 +57,350 @@
      }
     },
     "bucketName": "b"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000001",
+   "eventID": "00000000-0000-4000-8000-a03600000001",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:02:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "AccessControlPolicy": {
+     "AccessControlList": {
+      "Grant": [
+       {
+        "Grantee": {
+         "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+        }
+       }
+      ]
+     }
+    },
+    "bucketName": "b"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000002",
+   "eventID": "00000000-0000-4000-8000-a03600000002",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:03:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "b",
     "x-amz-acl": "bucket-owner-full-control"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000003",
+   "eventID": "00000000-0000-4000-8000-a03600000003",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:04:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": "public-read-write"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000004",
+   "eventID": "00000000-0000-4000-8000-a03600000004",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:05:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "Public-Read"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000005",
+   "eventID": "00000000-0000-4000-8000-a03600000005",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:06:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "authenticated-read"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000006",
+   "eventID": "00000000-0000-4000-8000-a03600000006",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:07:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "b",
     "x-amz-acl": [
      "private"
     ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000007",
+   "eventID": "00000000-0000-4000-8000-a03600000007",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:08:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b",
+    "x-amz-acl": [
+     "public-read"
+    ]
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000008",
+   "eventID": "00000000-0000-4000-8000-a03600000008",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:09:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketAcl",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "b",
     "x-amz-acl": null
-   }
-  }
- },
- {
-  "expect": {
-   "alert": false
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000009",
+   "eventID": "00000000-0000-4000-8000-a03600000009",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   },
-  "record": {
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:10:00Z",
+   "eventSource": "s3.amazonaws.com",
    "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b",
+    "bucketPolicy": "{\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\"}]}"
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000010",
+   "eventID": "00000000-0000-4000-8000-a03600000010",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:11:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
+   "requestParameters": {
+    "bucketName": "b",
+    "bucketPolicy": {
+     "Statement": [
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": "*",
+       "Resource": "arn:aws:s3:::b/*"
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000011",
+   "eventID": "00000000-0000-4000-8000-a03600000011",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDACKCEVSQ6C2EXAMPLE",
+    "arn": "arn:aws:iam::111122223333:user/example-user",
+    "accountId": "111122223333",
+    "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "userName": "example-user"
+   },
+   "eventTime": "2026-09-22T03:12:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutBucketPolicy",
+   "awsRegion": "us-east-1",
+   "sourceIPAddress": "198.51.100.23",
+   "userAgent": "example-client/1.0",
    "requestParameters": {
     "bucketName": "b",
     "bucketPolicy": {
@@ -79,144 +415,15 @@
       }
      ]
     }
-   }
+   },
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b03600000012",
+   "eventID": "00000000-0000-4000-8000-a03600000012",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111122223333",
+   "eventCategory": "Management"
   }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: DeleteBucketPublicAccessBlock"
-  },
-  "record": {
-   "eventName": "DeleteBucketPublicAccessBlock",
-   "requestParameters": {
-    "bucketName": "b"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketAcl"
-  },
-  "record": {
-   "eventName": "PutBucketAcl",
-   "requestParameters": {
-    "AccessControlPolicy": {
-     "AccessControlList": {
-      "Grant": [
-       {
-        "Grantee": {
-         "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
-        }
-       }
-      ]
-     }
-    },
-    "bucketName": "b"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketAcl"
-  },
-  "record": {
-   "eventName": "PutBucketAcl",
-   "requestParameters": {
-    "bucketName": "b",
-    "x-amz-acl": "public-read-write"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketAcl"
-  },
-  "record": {
-   "eventName": "PutBucketAcl",
-   "requestParameters": {
-    "bucketName": "b",
-    "x-amz-acl": [
-     "Public-Read"
-    ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketAcl"
-  },
-  "record": {
-   "eventName": "PutBucketAcl",
-   "requestParameters": {
-    "bucketName": "b",
-    "x-amz-acl": [
-     "authenticated-read"
-    ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketAcl"
-  },
-  "record": {
-   "eventName": "PutBucketAcl",
-   "requestParameters": {
-    "bucketName": "b",
-    "x-amz-acl": [
-     "public-read"
-    ]
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketPolicy"
-  },
-  "record": {
-   "eventName": "PutBucketPolicy",
-   "requestParameters": {
-    "bucketName": "b",
-    "bucketPolicy": "{\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\"}]}"
-   }
-  }
- },
- {
-  "expect": {
-   "alert": true,
-   "severity": "high",
-   "title": "S3 exposure risk on b: PutBucketPolicy"
-  },
-  "record": {
-   "eventName": "PutBucketPolicy",
-   "requestParameters": {
-    "bucketName": "b",
-    "bucketPolicy": {
-     "Statement": [
-      {
-       "Action": "s3:GetObject",
-       "Effect": "Allow",
-       "Principal": "*",
-       "Resource": "arn:aws:s3:::b/*"
-      }
-     ],
-     "Version": "2012-10-17"
-    }
-   }
-  }
- }
-]
+ ]
+}
