@@ -37,7 +37,7 @@
    },
    "responseElements": null,
    "requestID": "00000000-0000-4000-8000-b00300000000",
-   "eventID": "00000000-0000-4000-8000-111122223333",
+   "eventID": "00000000-0000-4000-8000-210987654321",
    "readOnly": true,
    "eventType": "AwsApiCall",
    "managementEvent": true,
@@ -1235,7 +1235,7 @@
        {
         "field": "userIdentity.arn",
         "notEquals": [
-         "arn:aws:iam::1:role/example-role-1"
+         "arn:aws:iam::111122223333:role/example-role-1"
         ]
        },
        {

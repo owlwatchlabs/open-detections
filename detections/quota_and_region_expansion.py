@@ -3,7 +3,7 @@
 """Region turned on or quota raised.
 
 What it notices, what to check, what it can't see and the events it reads: quota_and_region_expansion.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "quota_and_region_expansion"
 EVENT_NAMES = ["EnableRegion", "RequestServiceQuotaIncrease"]

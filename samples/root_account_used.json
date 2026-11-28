@@ -129,7 +129,7 @@
   {
    "eventVersion": "1.11",
    "userIdentity": {
-    "accountId": "111",
+    "accountId": "111122223333",
     "type": "Root"
    },
    "eventTime": "2026-09-22T03:05:00Z",
@@ -146,7 +146,7 @@
       {
        "Effect": "Allow",
        "Principal": {
-        "AWS": "arn:aws:iam::111:role/example-role"
+        "AWS": "arn:aws:iam::111122223333:role/example-role"
        },
        "Action": "s3:GetObject",
        "Resource": "arn:aws:s3:::example-bucket/*"
@@ -163,7 +163,7 @@
    "readOnly": false,
    "eventType": "AwsApiCall",
    "managementEvent": true,
-   "recipientAccountId": "111",
+   "recipientAccountId": "111122223333",
    "eventCategory": "Management"
   },
   {

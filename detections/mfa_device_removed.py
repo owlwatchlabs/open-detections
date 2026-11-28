@@ -3,7 +3,7 @@
 """MFA device removed.
 
 What it notices, what to check, what it can't see and the events it reads: mfa_device_removed.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "mfa_device_removed"
 EVENT_NAMES = ["DeactivateMFADevice"]
@@ -31,7 +31,7 @@ def target(record):
 
 
 def title(record):
-    return f"MFA device turned off for {target(record)}"
+    return f"MFA device turned off for {target(record) or '(not said)'}"
 
 
 FRAMEWORKS = {"soc2": ["CC7.2"], "pci": ["8.4.1", "8.4.2", "10.4.1"], "cis_aws": ["1.4", "1.5", "1.9"]}
