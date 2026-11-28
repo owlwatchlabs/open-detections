@@ -76,7 +76,8 @@ class RunReadsOnly(unittest.TestCase):
                 imported |= {a.name.split(".")[0] for a in node.names}
             elif isinstance(node, ast.ImportFrom):
                 imported.add((node.module or "").split(".")[0])
-        self.assertEqual(imported, {"argparse", "gzip", "importlib", "json", "os", "pathlib", "re", "sys", "record"})
+        self.assertEqual(imported, {"argparse", "gzip", "importlib", "json", "os", "pathlib", "re", "sys", "record",
+                                    "page"})                    # page.py: --html's page, standard library only
 
     def test_it_opens_files_only_to_read_text_and_writes_none(self):
         for node in ast.walk(self.tree):

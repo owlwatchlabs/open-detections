@@ -5,6 +5,7 @@
     aws cloudtrail lookup-events --output json | python3 run.py -
     python3 run.py --only root_account_used logs/
     python3 run.py samples/              the samples, which are CloudTrail log files too
+    python3 run.py --html report.html logs/   the same lines, and the alerts as one page to open in a browser (page.py)
 
 It reads:
 - a file of {"Records": [...]}, as CloudTrail writes to S3 (.json or .json.gz);
@@ -16,7 +17,8 @@ Each alert names, in this order: the detection, severity, title, time, who, call
 error and event id. Every value is read from the event itself; a key with nothing to say is left out. A call AWS
 refused, or that failed, is said as Owlwatch says it: see adjust_for_outcome() below.
 
-It only reads the files it is given and writes to standard output. Python 3.12 standard library only.
+It only reads the files it is given and writes to standard output, and with --html the one page it's told to.
+Python 3.12 standard library only.
 """
 import argparse
 import gzip
@@ -30,6 +32,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import page  # noqa: E402
 from record import Record  # noqa: E402
 
 SUFFIXES = (".json", ".jsonl", ".json.gz", ".jsonl.gz")
@@ -83,13 +86,17 @@ def read_text(text):
                 yield from events_in(json.loads(line))
 
 
+def files(source):
+    """The files a source names: a folder's CloudTrail files, or the one file."""
+    path = pathlib.Path(source)
+    return sorted(p for p in path.rglob("*") if p.is_file() and p.name.endswith(SUFFIXES)) if path.is_dir() else [path]
+
+
 def read(source):
     if source == "-":
         yield from read_text(sys.stdin.read())
         return
-    path = pathlib.Path(source)
-    paths = sorted(p for p in path.rglob("*") if p.is_file() and p.name.endswith(SUFFIXES)) if path.is_dir() else [path]
-    for p in paths:
+    for p in files(source):
         opener = gzip.open if p.name.endswith(".gz") else open
         with opener(p, "rt", encoding="utf-8") as handle:
             yield from read_text(handle.read())
@@ -347,16 +354,27 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the open detections on CloudTrail events.")
     parser.add_argument("sources", nargs="+", help="files or folders of CloudTrail events, or - for standard input")
     parser.add_argument("--only", action="append", default=[], help="run only this detection (may be given again)")
+    parser.add_argument("--html", metavar="PATH", help="also write the alerts as one page to open in a browser")
     args = parser.parse_args(argv)
     rules = load_rules(only=args.only)
-    failed = 0
+    failed, found, counted = 0, [], [0]
+
+    def counting(events):
+        for event in events:
+            counted[0] += 1
+            yield event
+
     for source in args.sources:
-        for kind, text in alerts(rules, read(source)):
+        for kind, text in alerts(rules, counting(read(source))):
             if kind == "alert":
                 print(text)
+                found.append(json.loads(text))
             else:
                 failed += 1
                 print(text, file=sys.stderr)
+    if args.html:
+        page.write(args.html, found, rules, args.sources, {s: len(files(s)) for s in args.sources if s != "-"},
+                   counted[0], args.only)
     return 1 if failed else 0
 
 
