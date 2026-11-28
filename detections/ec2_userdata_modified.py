@@ -3,7 +3,7 @@
 """Startup script changed on a server.
 
 What it notices, what to check, what it can't see and the events it reads: ec2_userdata_modified.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "ec2_userdata_modified"
 EVENT_NAMES = ["ModifyInstanceAttribute"]
@@ -22,7 +22,7 @@ def target(record):
 
 
 def title(record):
-    return f"EC2 userData modified (boot-script injection): {target(record)}"
+    return f"EC2 userData modified (boot-script injection): {target(record) or '(not said)'}"
 
 
 FRAMEWORKS = {"soc2": ["CC7.2", "CC8.1"], "pci": ["6.5.1", "10.4.1"]}

@@ -409,7 +409,7 @@
        "Action": "s3:GetObject",
        "Effect": "Allow",
        "Principal": {
-        "AWS": "arn:aws:iam::111:root"
+        "AWS": "arn:aws:iam::111122223333:root"
        },
        "Resource": "arn:aws:s3:::b/*"
       }

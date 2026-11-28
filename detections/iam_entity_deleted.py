@@ -3,7 +3,7 @@
 """User or role deleted.
 
 What it notices, what to check, what it can't see and the events it reads: iam_entity_deleted.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "iam_entity_deleted"
 EVENT_NAMES = ["DeleteUser", "DeleteRole"]
@@ -21,7 +21,7 @@ def target(record):
 
 def title(record):
     what = "user" if record.deepget("eventName") == "DeleteUser" else "role"
-    return f"IAM {what} deleted: {target(record)}"
+    return f"IAM {what} deleted: {target(record) or '(not said)'}"
 
 
 FRAMEWORKS = {"soc2": ["CC6.2", "CC7.2"], "pci": ["8.2.4", "10.4.1"]}

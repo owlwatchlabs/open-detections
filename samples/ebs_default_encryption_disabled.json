@@ -31,8 +31,8 @@
    "userIdentity": {
     "type": "IAMUser",
     "principalId": "AIDACKCEVSQ6C2EXAMPLE",
-    "arn": "arn:aws:iam::111122223333:user/example-user",
-    "accountId": "111122223333",
+    "arn": "arn:aws:iam::999999999999:user/example-user",
+    "accountId": "999999999999",
     "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
     "userName": "example-user"
    },
@@ -51,7 +51,7 @@
    "readOnly": false,
    "eventType": "AwsApiCall",
    "managementEvent": true,
-   "recipientAccountId": "111122223333",
+   "recipientAccountId": "999999999999",
    "eventCategory": "Management"
   },
   {

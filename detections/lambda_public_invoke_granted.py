@@ -3,7 +3,7 @@
 """Function opened to outside callers.
 
 What it notices, what to check, what it can't see and the events it reads: lambda_public_invoke_granted.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "lambda_public_invoke_granted"
 EVENT_NAMES = ["AddPermission20150331v2", "AddPermission20150331", "AddPermission"]
@@ -68,7 +68,7 @@ def title(record):
     if str(principal).endswith(".amazonaws.com"):
         source = record.deepget("requestParameters.sourceArn") or record.deepget("requestParameters.sourceAccount")
         scope = f" (limited to {source})" if source else " (no source restriction)"
-    return f"Lambda invoke granted to '{principal}' on {target(record)}{scope}"
+    return f"Lambda invoke granted to '{principal}' on {target(record) or '(not said)'}{scope}"
 
 
 FRAMEWORKS = {"soc2": ["CC7.2"], "pci": ["10.4.1"]}

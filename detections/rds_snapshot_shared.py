@@ -3,7 +3,7 @@
 """Database snapshot shared outside.
 
 What it notices, what to check, what it can't see and the events it reads: rds_snapshot_shared.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "rds_snapshot_shared"
 EVENT_NAMES = ["ModifyDBSnapshotAttribute", "ModifyDBClusterSnapshotAttribute"]

@@ -3,7 +3,7 @@
 """Bucket made public.
 
 What it notices, what to check, what it can't see and the events it reads: s3_bucket_made_public.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "s3_bucket_made_public"
 EVENT_NAMES = ["PutBucketAcl", "PutBucketPolicy",

@@ -3,7 +3,7 @@
 """Weak password policy.
 
 What it notices, what to check, what it can't see and the events it reads: password_policy_weakened.yml.
-Exported from Owlwatch's detection library at v0.81.0, commit f1fa2cc."""
+Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
 
 ID = "password_policy_weakened"
 EVENT_NAMES = ["UpdateAccountPasswordPolicy", "DeleteAccountPasswordPolicy"]
@@ -49,8 +49,8 @@ def target(record):
 
 def title(record):
     if record.deepget("eventName") == "DeleteAccountPasswordPolicy":
-        return f"Password policy deleted in {target(record)}"
-    return f"Weak password policy set in {target(record)}: {'; '.join(weaknesses(record))}"
+        return f"Password policy deleted in {target(record) or '(not said)'}"
+    return f"Weak password policy set in {target(record) or '(not said)'}: {'; '.join(weaknesses(record))}"
 
 
 FRAMEWORKS = {"soc2": ["CC7.1", "CC7.2"], "pci": ["8.3.6", "10.4.1"], "cis_aws": ["1.7", "1.8"]}
