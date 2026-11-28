@@ -4,7 +4,7 @@
 looks at one CloudTrail event and says three things: whether it should raise an alert, how serious it is, and what the
 alert is called.
 
-They are exported from Owlwatch's detection library at v0.82.0 (`EXPORTED_FROM` names the commit). Every
+They are exported from Owlwatch's detection library at v0.83.0 (`EXPORTED_FROM` names the commit). Every
 line of a rule is the library's own line, unchanged. Comments, docstrings and the parts only Owlwatch's engine uses
 are left out, and each file gets a short header of its own. Nothing here is edited by hand.
 
@@ -91,7 +91,7 @@ and it runs them inside an engine with parts of its own:
 - it offers responses that a person approves.
 
 Those parts, and the detections that depend on them, aren't here. The rules here are the ones Owlwatch runs at
-v0.82.0, line for line, not a lighter edition. What Owlwatch adds around them is described at
+v0.83.0, line for line, not a lighter edition. What Owlwatch adds around them is described at
 https://getowlwatch.com/detection.
 
 ## Issues

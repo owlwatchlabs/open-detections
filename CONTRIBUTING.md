@@ -7,4 +7,4 @@ This repository is exported from Owlwatch's detection library and is never edite
 aren't merged. We read each one. A change worth making is made in the library, credited in its release notes, and comes
 back here with the next export.
 
-To report a security issue in the runner, write to security@getowlwatch.com rather than opening an issue.
+Report a security issue privately, as SECURITY.md says, not in an issue.
