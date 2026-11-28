@@ -13,4 +13,4 @@ techniques: [T1609]
 controls:
   soc2: [CC7.2]
   pci: [10.4.1]
-from: {library: v0.83.0, commit: 2c9b8c8}
+from: {library: v0.84.0, commit: 2f0bfba}

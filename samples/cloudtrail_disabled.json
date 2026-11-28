@@ -867,7 +867,7 @@
     "type": "AssumedRole"
    },
    "eventTime": "2026-01-01T00:00:00Z",
-   "eventSource": "iam.amazonaws.com",
+   "eventSource": "cloudtrail.amazonaws.com",
    "eventName": "DeleteTrail",
    "awsRegion": "us-east-2",
    "sourceIPAddress": "198.51.100.7",
@@ -1564,7 +1564,7 @@
     "type": "AssumedRole"
    },
    "eventTime": "2026-01-01T00:00:00Z",
-   "eventSource": "iam.amazonaws.com",
+   "eventSource": "cloudtrail.amazonaws.com",
    "eventName": "StopLogging",
    "awsRegion": "us-east-2",
    "sourceIPAddress": "198.51.100.7",

@@ -3,7 +3,7 @@
 """Encryption key disabled or scheduled for deletion.
 
 What it notices, what to check, what it can't see and the events it reads: kms_key_scheduled_deletion.yml.
-Exported from Owlwatch's detection library at v0.83.0, commit 2c9b8c8."""
+Exported from Owlwatch's detection library at v0.84.0, commit 2f0bfba."""
 
 ID = "kms_key_scheduled_deletion"
 EVENT_NAMES = ["ScheduleKeyDeletion", "DisableKey"]

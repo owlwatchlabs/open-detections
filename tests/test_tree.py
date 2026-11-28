@@ -1,7 +1,9 @@
-"""The tree is the export's: every file matches MANIFEST.sha256, and the scrub gate finds nothing."""
+"""The tree is the export's: every file matches MANIFEST.sha256, the scrub gate finds nothing, and every link in
+the README opens a file here."""
 import hashlib
 import importlib.util
 import pathlib
+import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -31,6 +33,19 @@ class Tree(unittest.TestCase):
     def test_the_scrub_gate_finds_nothing(self):
         problems = [p for p in gate.tree_problems(ROOT) if "__pycache__" not in p[0]]
         self.assertEqual(problems, [])
+
+    def test_every_link_in_the_readme_opens_a_file_here(self):
+        links = re.findall(r"\]\(([^)\s]+)\)", (ROOT / "README.md").read_text(encoding="utf-8"))
+        here = [link for link in links if not re.match(r"[a-z]+:|#", link)]
+        self.assertTrue(any(link.startswith("detections/") for link in here), "the catalogue links no rule")
+        for link in here:
+            with self.subTest(link=link):
+                self.assertTrue((ROOT / link).is_file(), "the README links a file the tree doesn't have")
+        rules = sorted(p.stem for p in (ROOT / "detections").glob("*.py"))
+        for suffix in (".py", ".yml"):
+            listed = sorted(link[len("detections/"):-len(suffix)] for link in here
+                            if link.startswith("detections/") and link.endswith(suffix))
+            self.assertEqual(listed, rules, f"each rule's {suffix} is in the catalogue once")
 
 
 if __name__ == "__main__":

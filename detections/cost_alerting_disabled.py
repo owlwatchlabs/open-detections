@@ -3,7 +3,7 @@
 """Cost alerts removed.
 
 What it notices, what to check, what it can't see and the events it reads: cost_alerting_disabled.yml.
-Exported from Owlwatch's detection library at v0.83.0, commit 2c9b8c8."""
+Exported from Owlwatch's detection library at v0.84.0, commit 2f0bfba."""
 
 ID = "cost_alerting_disabled"
 EVENT_NAMES = ["DeleteBudget", "DeleteNotification", "DeleteSubscriber", "DeleteAnomalyMonitor",
