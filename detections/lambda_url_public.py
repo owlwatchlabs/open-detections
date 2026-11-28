@@ -3,7 +3,7 @@
 """Lambda function reachable from the internet.
 
 What it notices, what to check, what it can't see and the events it reads: lambda_url_public.yml.
-Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
+Exported from Owlwatch's detection library at v0.83.0, commit 2c9b8c8."""
 
 ID = "lambda_url_public"
 EVENT_NAMES = ["CreateFunctionUrlConfig", "CreateFunctionUrlConfig20211031",

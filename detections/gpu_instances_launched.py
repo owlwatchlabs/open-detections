@@ -3,7 +3,7 @@
 """Instances with accelerators launched.
 
 What it notices, what to check, what it can't see and the events it reads: gpu_instances_launched.yml.
-Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
+Exported from Owlwatch's detection library at v0.83.0, commit 2c9b8c8."""
 
 import re
 

@@ -3,7 +3,7 @@
 """Account's contacts changed or account closed.
 
 What it notices, what to check, what it can't see and the events it reads: account_contact_changed.yml.
-Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
+Exported from Owlwatch's detection library at v0.83.0, commit 2c9b8c8."""
 
 ID = "account_contact_changed"
 EVENT_NAMES = ["StartPrimaryEmailUpdate", "AcceptPrimaryEmailUpdate", "PutAlternateContact", "DeleteAlternateContact",

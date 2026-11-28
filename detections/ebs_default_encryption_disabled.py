@@ -3,7 +3,7 @@
 """Disk encryption by default turned off.
 
 What it notices, what to check, what it can't see and the events it reads: ebs_default_encryption_disabled.yml.
-Exported from Owlwatch's detection library at v0.82.0, commit 81417e7."""
+Exported from Owlwatch's detection library at v0.83.0, commit 2c9b8c8."""
 
 ID = "ebs_default_encryption_disabled"
 EVENT_NAMES = ["DisableEbsEncryptionByDefault", "ModifyEbsDefaultKmsKeyId"]
