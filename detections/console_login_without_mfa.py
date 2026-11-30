@@ -3,7 +3,7 @@
 """Console sign-in without MFA.
 
 What it notices, what to check, what it can't see and the events it reads: console_login_without_mfa.yml.
-Exported from Owlwatch's detection library at v0.84.0, commit 2f0bfba."""
+Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
 
 ID = "console_login_without_mfa"
 EVENT_NAMES = ["ConsoleLogin"]

@@ -3,7 +3,7 @@
 """Command sent to a server.
 
 What it notices, what to check, what it can't see and the events it reads: ssm_command_sent.yml.
-Exported from Owlwatch's detection library at v0.84.0, commit 2f0bfba."""
+Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
 
 ID = "ssm_command_sent"
 EVENT_NAMES = ["SendCommand"]

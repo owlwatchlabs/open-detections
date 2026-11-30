@@ -35,9 +35,11 @@ class Tree(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_every_link_in_the_readme_opens_a_file_here(self):
-        links = re.findall(r"\]\(([^)\s]+)\)", (ROOT / "README.md").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        links = re.findall(r"\]\(([^)\s]+)\)", readme) + re.findall(r'(?:src|srcset)="([^"\s]+)"', readme)
         here = [link for link in links if not re.match(r"[a-z]+:|#", link)]
         self.assertTrue(any(link.startswith("detections/") for link in here), "the catalogue links no rule")
+        self.assertLessEqual({"docs/report-light.png", "docs/report-dark.png"}, set(here), "the pictures are linked")
         for link in here:
             with self.subTest(link=link):
                 self.assertTrue((ROOT / link).is_file(), "the README links a file the tree doesn't have")

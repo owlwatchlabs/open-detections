@@ -4,7 +4,15 @@
 looks at one CloudTrail event and says three things: whether it should raise an alert, how serious it is, and what the
 alert is called.
 
-They are exported from Owlwatch's detection library at v0.84.0 (`EXPORTED_FROM` names the commit). Every
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/report-dark.png">
+  <img src="docs/report-light.png" width="1100" alt="The results page for the samples: alerts by severity, with filters. Each card names the rule, who, from where and the outcome.">
+</picture>
+
+The page `python3 run.py --html report.html samples/` writes for this repository's samples. Its account ids,
+addresses, names and keys are AWS's documentation examples.
+
+They are exported from Owlwatch's detection library at v0.85.0 (`EXPORTED_FROM` names the commit). Every
 line of a rule is the library's own line, unchanged. Comments, docstrings and the parts only Owlwatch's engine uses
 are left out, and each file gets a short header of its own. Nothing here is edited by hand.
 
@@ -18,6 +26,7 @@ are left out, and each file gets a short header of its own. Nothing here is edit
   are AWS's documentation examples.
 - `tests/expected/<id>.jsonl`: the lines run.py prints for each sample, which the tests compare.
 - `run.py`: a small runner for your own logs.
+- `docs/`: the two pictures above, of the page `run.py --html` writes, light and dark.
 
 Techniques are MITRE ATT&CK v19 ids, so a few differ from older lists: T1685.002, for example, was T1562.008.
 
@@ -151,7 +160,8 @@ Python 3.12, standard library only: nothing to install.
     python3 run.py --html report.html logs/
 
 With `--html`, run.py also writes the alerts as one page you can open in a browser, filter and print. Nothing in it
-is loaded from the internet. The lines still print as before.
+is loaded from the internet. The lines still print as before. Alerts that differ only in time and event id share a
+card there, which lists each one.
 
 Each alert is one JSON line, as in Try it above. To check the rules against their samples:
 
@@ -162,7 +172,8 @@ Each alert is one JSON line, as in Try it above. To check the rules against thei
 These are rules, not a monitoring service. Run on their own, they:
 
 - read one event at a time, so nothing here needs several events, a baseline of what's usual, or earlier history;
-- don't group repeats: a script that makes 500 such calls gives 500 alerts;
+- don't group repeats: a script that makes 500 such calls gives 500 alerts (the --html page shows them on one card,
+  but they're still 500 alerts);
 - have no allowlists or tuning: an application that does this on purpose alerts every time;
 - don't say what a setting was before the change;
 - don't respond, notify anyone, or keep the events;
@@ -181,8 +192,7 @@ and it runs them inside an engine with parts of its own:
 - it offers responses that a person approves.
 
 Those parts, and the detections that depend on them, aren't here. The rules here are the ones Owlwatch runs at
-v0.84.0, line for line, not a lighter edition. What Owlwatch adds around them is described at
-https://getowlwatch.com/detection.
+v0.85.0, line for line, not a lighter edition.
 
 ## Issues
 

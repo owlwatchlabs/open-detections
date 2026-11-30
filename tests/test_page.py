@@ -1,4 +1,5 @@
-"""run.py --html: the page holds every alert run.py prints, event values only as escaped data, and loads nothing."""
+"""run.py --html: the page holds every alert run.py prints (repeats on one card), event values only as escaped data, and
+loads nothing."""
 import ast
 import base64
 import contextlib
@@ -21,6 +22,11 @@ import run  # noqa: E402
 RULES = run.load_rules(ROOT / "detections")
 HOSTILE = "</script><script>alert(1)</script><img src=x onerror=alert(2)> & <!--  "
 WHEN = datetime.datetime(2026, 11, 28, 14, 2, tzinfo=datetime.timezone.utc)
+
+
+def unfold(cards):
+    """Every alert on the cards, as run.py printed it."""
+    return [{**card["alert"], **each} for card in cards for each in card["each"]]
 
 
 def data_of(html):
@@ -47,7 +53,8 @@ class Page(unittest.TestCase):
         self.assertEqual(sorted(printed), sorted(expected))
         data = data_of(html)
         same = lambda alerts: sorted(json.dumps(a, sort_keys=True) for a in alerts)  # noqa: E731
-        self.assertEqual(same(data["alerts"]), same(json.loads(line) for line in printed))
+        self.assertEqual(same(unfold(data["cards"])), same(json.loads(line) for line in printed))
+        self.assertLess(len(data["cards"]), len(printed))           # the samples repeat some alerts
         self.assertEqual((data["rules"], data["samples"]), (len(RULES), True))
         self.assertEqual(data["source"], f"{page.shown(str(ROOT / 'samples'))} "
                                          f"({len(list((ROOT / 'samples').glob('*.json')))} files)")
@@ -58,18 +65,32 @@ class Page(unittest.TestCase):
         alert = {key: HOSTILE for key in run.KEYS}
         alert["severity"] = "high"
         html = page.render({"version": "v0", "made": "2026-11-28T14:02:00Z", "rules": 1, "only": [], "source": HOSTILE,
-                            "samples": False, "events": 1, "alerts": [alert], "rules_meta": {}})
+                            "samples": False, "events": 1, "cards": page.cards([alert]), "rules_meta": {}})
         self.assertEqual(html.count("<script"), 2)                  # the data and the page's own script, nothing else
         self.assertEqual(html.count("</script>"), 2)
         for raw in ("<img", "<!--", "alert(1)</script>", " & <"):
             self.assertNotIn(raw, html)
         data = data_of(html)
-        self.assertEqual(data["alerts"], [alert])                   # read back whole
+        self.assertEqual(unfold(data["cards"]), [alert])            # read back whole
         self.assertEqual(data["source"], HOSTILE)
         script = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
         self.assertNotIn("innerHTML", script)                       # put on the page only as text
         self.assertNotIn("insertAdjacentHTML", script)
         self.assertNotIn("document.write", script)
+
+    def test_alerts_the_same_but_for_time_and_event_id_share_a_card_latest_first(self):
+        base = {"detection": "d", "severity": "high", "title": "t", "who": "w", "call": "s:A", "resource": "r"}
+        alerts = [{**base, "time": "2026-01-01T00:00:01Z", "eventID": "1"},
+                  {**base, "time": "2026-01-01T00:00:03Z", "eventID": "3"},
+                  {**base, "time": "2026-01-01T00:00:02Z", "eventID": "2"},
+                  {**base, "call": "s:B", "time": "2026-01-01T00:00:00Z", "eventID": "4"},   # another call: its own card
+                  {**base, "error": "AccessDenied", "time": "2026-01-01T00:00:05Z", "eventID": "5"},
+                  {**base, "time": "2026-01-01T00:00:03Z"}]                                # no eventID: still listed
+        cards = page.cards(alerts)
+        self.assertEqual([[e.get("eventID") for e in c["each"]] for c in cards], [["5"], ["3", None, "2", "1"], ["4"]])
+        self.assertEqual(cards[1]["alert"], base)
+        self.assertEqual(sorted(map(json.dumps, unfold(cards))), sorted(map(json.dumps, alerts)))
+        self.assertEqual(page.cards(alerts), page.cards(list(reversed(alerts))))  # the same page whatever the order read
 
     def test_one_severity_hides_the_chips(self):
         script = re.search(r"<script>(.*?)</script>", page.TEMPLATE, re.S).group(1)
@@ -77,7 +98,7 @@ class Page(unittest.TestCase):
 
     def test_it_loads_nothing_and_allows_only_its_own_style_and_script(self):
         html = page.render({"version": "v0", "made": "2026-11-28T14:02:00Z", "rules": 0, "only": [], "source": "-",
-                            "samples": False, "events": 0, "alerts": [], "rules_meta": {}})
+                            "samples": False, "events": 0, "cards": [], "rules_meta": {}})
         csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html).group(1)
         self.assertTrue(csp.startswith("default-src 'none';"))
         self.assertNotIn("unsafe", csp)
