@@ -4,6 +4,9 @@ One file with nothing loaded from anywhere: its own style and script are allowed
 Content-Security-Policy and nothing else is. Event values are written by whoever made the calls, so they go into the
 page only as JSON data (every <, > and & escaped) that the script puts on the page as text, never as HTML.
 
+Alerts the same in everything but their time and eventID share one card, which lists each one; the lines run.py
+prints stay one per alert.
+
 Python 3.12 standard library only. It writes the one file it's given, readable by you alone (0600: the page holds
 your account's events), and nothing else.
 """
@@ -101,10 +104,31 @@ def render(data):
     return TEMPLATE.replace("__CSP__", csp, 1).replace("__DATA__", data_json(data), 1)
 
 
+EACH = ("time", "eventID")                                   # what may differ between alerts on one card
+
+
+def cards(alerts):
+    """Alerts the same in everything but their time and eventID, as one card each: {"alert": the alert without those
+    two, "each": every alert's time and eventID, latest first}. Cards come latest first. Nothing is dropped: each
+    printed line is one entry of one card."""
+    grouped = {}
+    for alert in alerts:
+        same = {key: value for key, value in alert.items() if key not in EACH}
+        grouped.setdefault(json.dumps(same, sort_keys=True), (same, []))[1].append({key: alert[key] for key in EACH if key in alert})
+    found = []
+    for key, (same, each) in grouped.items():
+        each.sort(key=lambda e: (e.get("time") or "", e.get("eventID") or ""), reverse=True)
+        found.append({"alert": same, "each": each, "_key": key})
+    found.sort(key=lambda c: (c["each"][0].get("time") or "", c["_key"]), reverse=True)
+    for card in found:
+        del card["_key"]
+    return found
+
+
 def write(path, alerts, rules, sources, files, events, only=(), now=None):
     made = (now or datetime.datetime.now(datetime.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     data = {"version": version(), "made": made, "rules": len(rules), "only": list(only), "source": source_said(sources, files),
-            "samples": only_samples(sources), "events": events, "alerts": list(alerts), "rules_meta": rules_meta(rules)}
+            "samples": only_samples(sources), "events": events, "cards": cards(alerts), "rules_meta": rules_meta(rules)}
     text = render(data)
     handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     try:
@@ -154,7 +178,7 @@ TEMPLATE = r'''<!doctype html>
     --ink: #1b1e21; --ink-muted: #5d6267; --ink-faint: #6b665b; --refused: #9a5a12;
     --sev-critical: #b4412f; --sev-high: #9a5a12; --sev-medium: #5d6267; --sev-low: #6b665b;
   }
-  .filters, .more, .reset { display: none !important; }
+  .filters, .more, .reset, .all { display: none !important; }
   details > *:not(summary) { display: block; }
   .card { break-inside: avoid; }
 }
@@ -209,8 +233,10 @@ h2 .n { font-family: var(--mono); font-size: 14px; color: var(--ink-muted); font
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .top .lvl { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px/16px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sev); }
 .top .det { color: var(--ink-muted); font-size: 14px; }
-.top time { margin-left: auto; font: 13px/20px var(--mono); color: var(--ink-faint); }
-@media (max-width: 480px) { .top time { margin-left: 0; width: 100%; } }
+.top .when { margin-left: auto; font: 13px/20px var(--mono); color: var(--ink-faint); }
+.top .times { color: var(--ink-muted); }
+.top .at { white-space: nowrap; }                       /* at 320 the line breaks after the "·", never inside the time */
+@media (max-width: 480px) { .top .when { margin-left: 0; width: 100%; } }
 .title { margin-top: 4px; font: 500 16px/24px var(--sans); }
 .facts { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px 16px; }
 @media (max-width: 720px) { .facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .facts .who { grid-column: 1 / -1; } }
@@ -224,6 +250,11 @@ summary:hover { color: var(--ink); }
 .more-facts dt { color: var(--ink-faint); font-size: 14px; }
 .more-facts dd { font-size: 14px; }
 .more-facts dd.mono { font-size: 13px; }
+.each { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; }
+@media (max-width: 480px) { .each { grid-template-columns: minmax(0, 1fr); gap: 0; } .each .id { margin-bottom: 6px; } }
+.each .btn { margin-top: 8px; grid-column: 1 / -1; justify-self: start; }
+.print-only { display: none; }
+@media print { .print-only { display: block; } }
 
 .btn { min-height: 36px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: none; color: var(--ink);
   font: 500 12px/18px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
@@ -283,8 +314,11 @@ footer p + p { margin-top: 6px; }
   }
   function detName(id) { return (D.rules_meta[id] && D.rules_meta[id].name) || id; }
 
-  var A = D.alerts.slice().sort(function (x, y) { return (y.time || "").localeCompare(x.time || ""); });
-  var n = A.length;
+  // C: the cards, latest first; each holds every alert the same in all but time and eventID (page.py cards())
+  var C = D.cards, A = C.map(function (c) { return c.alert; });
+  function size(c) { return c.each.length; }
+  function sum(cs) { return cs.reduce(function (t, c) { return t + size(c); }, 0); }
+  var n = sum(C);
   $("kicker").textContent = "Open detections " + D.version;
   document.title = (n ? count(n, "alert", "alerts") : D.events ? "No alerts" : "No events read") + " · Open detections";
   var only = D.only && D.only.length ? " (only " + D.only.join(", ") + ")" : "";
@@ -295,7 +329,8 @@ footer p + p { margin-top: 6px; }
     e.appendChild(el("p", "", "It reads CloudTrail's .json.gz files as S3 delivers them, a CloudTrail log file with its Records list, or one event per line. Check the path, and that the files hold events."));
   } else {
     $("h1").textContent = n ? count(n, "alert", "alerts") : "No alerts";
-    $("summary").textContent = count(D.rules, "rule", "rules") + only + " read " + count(D.events, "event", "events") + " from " + D.source + ".";
+    $("summary").textContent = count(D.rules, "rule", "rules") + only + " read " + count(D.events, "event", "events") + " from " + D.source + "." +
+      (C.length < n ? " Repeats share a card, so the " + count(n, "alert", "alerts") + " fill " + count(C.length, "card", "cards") + "." : "");
     if (!n) { var e2 = $("empty"); e2.hidden = false;
       e2.appendChild(el("p", "", "None of the events matched a rule."));
       e2.appendChild(el("p", "muted", "If you expected an alert, check that your trail records the events that rule reads: its .yml says what it needs, and some need data events, which no trail records by default.")); }
@@ -305,21 +340,21 @@ footer p + p { margin-top: 6px; }
   var foot = $("foot");
   foot.appendChild(el("p", "", "Made by run.py from open-detections " + D.version + ", " + when(D.made) + "."));
   if (!n) return;
-  foot.firstChild.textContent += " Each card is one rule matching one event, so a script that repeats a call 500 times gives 500 cards.";
-  foot.appendChild(el("p", "", "A rule alone doesn't group repeats, learn what's usual or know your allowlists: the README's “What a rule alone doesn't do” says more."));
+  foot.firstChild.textContent += " Alerts that differ only in time and event id share a card, which lists each one. run.py's lines stay one per alert.";
+  foot.appendChild(el("p", "", "A rule alone doesn't learn what's usual or know your allowlists: the README's “What a rule alone doesn't do” says more."));
 
   // filters
   var on = { critical: true, high: true, medium: true, low: true }, shown = {};
   $("filters").hidden = false;
   LV.forEach(function (l) {
-    var k = A.filter(function (a) { return a.severity === l; }).length; if (!k) return;
+    var k = sum(C.filter(function (c) { return c.alert.severity === l; })); if (!k) return;
     var b = el("button", "chip s-" + l); b.type = "button"; b.setAttribute("aria-pressed", "true");
     b.appendChild(glyph(l)); b.appendChild(el("span", "", NAME[l])); b.appendChild(el("span", "n", String(k)));
     b.addEventListener("click", function () { on[l] = !on[l]; b.setAttribute("aria-pressed", String(on[l])); draw(); });
     $("chips").appendChild(b);
   });
   if ($("chips").children.length < 2) $("chips").hidden = true;     // one level: a lone chip could only hide everything
-  var per = {}; A.forEach(function (a) { per[a.detection] = (per[a.detection] || 0) + 1; });
+  var per = {}; C.forEach(function (c) { per[c.alert.detection] = (per[c.alert.detection] || 0) + size(c); });
   var sel = $("det"); sel.appendChild(new Option("All detections", ""));
   Object.keys(per).sort(function (x, y) { return detName(x).localeCompare(detName(y)); })
     .forEach(function (id) { sel.appendChild(new Option(detName(id) + " (" + per[id] + ")", id)); });
@@ -328,12 +363,15 @@ footer p + p { margin-top: 6px; }
   ["det", "out"].forEach(function (id) { $(id).addEventListener("change", draw); });
   $("q").addEventListener("input", draw);
 
-  function card(a) {
+  function card(c) {
+    var a = c.alert, k = size(c), last = c.each[0];
     var li = el("li", "card s-" + a.severity);
     var top = el("div", "top"), lvl = el("span", "lvl");
     lvl.appendChild(glyph(a.severity)); lvl.appendChild(el("span", "", NAME[a.severity] || a.severity));
     top.appendChild(lvl); top.appendChild(el("span", "det", detName(a.detection)));
-    var t = el("time", "", when(a.time)); t.dateTime = a.time || ""; top.appendChild(t);
+    var w = el("span", "when"), at = el("span", "at", k > 1 ? "latest " : null);
+    if (k > 1) w.appendChild(el("span", "times", count(k, "time", "times") + " · "));
+    var t = el("time", "", when(last.time)); t.dateTime = last.time || ""; at.appendChild(t); w.appendChild(at); top.appendChild(w);
     li.appendChild(top); li.appendChild(el("p", "title", a.title));
     var o = outcome(a), f = el("dl", "facts");
     [["Who", who(a), ""], ["From", a.from || "Not in the event", ""], ["Account", a.account || "Not in the event", ""], ["Outcome", o.text, o.cls]]
@@ -342,17 +380,31 @@ footer p + p { margin-top: 6px; }
     var det = el("details"); det.appendChild(el("summary", "", "Details"));
     var m = el("dl", "more-facts"), chk = D.rules_meta[a.detection] && D.rules_meta[a.detection].check;
     [["What to check", chk, ""], ["Detection", a.detection, "mono"], ["Call", a.call, "mono"], ["Region", a.region, "mono"],
-     ["Resource", a.resource, "mono"], ["Who, in full", a.who, "mono"], ["Error", a.error, "mono"], ["Time", a.time, "mono"], ["Event id", a.eventID, "mono"]]
+     ["Resource", a.resource, "mono"], ["Who, in full", a.who, "mono"], ["Error", a.error, "mono"]]
+      .concat(k > 1 ? [] : [["Time", last.time, "mono"], ["Event id", last.eventID, "mono"]])
       .forEach(function (r) { if (!r[1]) return; m.appendChild(el("dt", "", r[0])); m.appendChild(el("dd", r[2], r[1])); });
+    if (k > 1) { var dd = el("dd", "mono"); m.appendChild(el("dt", "", "Each time")); m.appendChild(dd); each(dd, c.each, EACH); }
     det.appendChild(m); li.appendChild(det);
     return li;
   }
-  function hit(a) {
-    if (!on[a.severity]) return false;
+  // each time and event id, latest first: the first EACH, then a button for the rest; print says how many it left out
+  var EACH = 20;
+  function each(dd, list, lim) {
+    dd.textContent = ""; var g = el("div", "each");
+    list.slice(0, lim).forEach(function (e) { g.appendChild(el("span", "", e.time || "")); g.appendChild(el("span", "id", e.eventID || "")); });
+    if (list.length > lim) {
+      var b = el("button", "btn all", "Show all " + list.length); b.type = "button";
+      b.addEventListener("click", function () { each(dd, list, list.length); }); g.appendChild(b);
+      dd.appendChild(g); dd.appendChild(el("p", "print-only", "and " + (list.length - lim) + " more, in run.py's lines."));
+    } else dd.appendChild(g);
+  }
+  function hit(c) {
+    var a = c.alert; if (!on[a.severity]) return false;
     var d = $("det").value, o = $("out").value, q = $("q").value.trim().toLowerCase();
     if (d && a.detection !== d) return false;
     if (o === "ok" && a.error) return false; if (o === "no" && !a.error) return false;
-    if (q && [a.who, a.from, a.account, a.title, a.resource].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if (q && [a.who, a.from, a.account, a.title, a.resource].concat(c.each.map(function (e) { return e.eventID; }))
+      .join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   }
   function reset() { LV.forEach(function (l) { on[l] = true; }); $("det").value = ""; $("out").value = ""; $("q").value = "";
@@ -360,11 +412,11 @@ footer p + p { margin-top: 6px; }
   function draw() {
     var g = $("groups"); g.textContent = ""; var total = 0;
     LV.forEach(function (l) {
-      var rows = A.filter(function (a) { return a.severity === l && hit(a); }); if (!rows.length) return; total += rows.length;
+      var rows = C.filter(function (c) { return c.alert.severity === l && hit(c); }); if (!rows.length) return; total += sum(rows);
       var s = el("section", "group s-" + l), h = el("h2"); h.appendChild(glyph(l)); h.appendChild(el("span", "", NAME[l]));
-      h.appendChild(el("span", "n", String(rows.length))); s.appendChild(h);
+      h.appendChild(el("span", "n", String(sum(rows)))); s.appendChild(h);
       var ul = el("ul", "cards"), lim = shown[l] || PAGE;
-      rows.slice(0, lim).forEach(function (a) { ul.appendChild(card(a)); }); s.appendChild(ul);
+      rows.slice(0, lim).forEach(function (c) { ul.appendChild(card(c)); }); s.appendChild(ul);
       if (rows.length > lim) { var b = el("button", "btn more", "Show " + Math.min(PAGE, rows.length - lim) + " more");
         b.type = "button"; b.addEventListener("click", function () { shown[l] = lim + PAGE; draw(); }); s.appendChild(b); }
       g.appendChild(s);

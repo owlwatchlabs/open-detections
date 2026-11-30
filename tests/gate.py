@@ -22,6 +22,7 @@ It refuses:
 - one of Owlwatch's internal decision or ticket numbers;
 - the NOTICE placeholder, unless the check is a draft;
 - a word from the private list.
+- a file that isn't text, but for the README's two pictures, which may hold a PNG's pixels and nothing else.
 
 A problem names the file and line, and the value masked. Python 3.12 standard library only.
 """
@@ -32,6 +33,7 @@ import json
 import math
 import pathlib
 import re
+import zlib
 
 DOC_ACCOUNTS = frozenset({
     "111122223333", "444455556666", "777788889999", "999988887777", "123456789012", "210987654321",
@@ -66,6 +68,9 @@ CREDENTIAL_KEYS = ("sessiontoken", "secretaccesskey")
 TEXT_FILES = (".py", ".json", ".jsonl", ".yml", ".yaml", ".md", ".txt", ".sha256", "")
 HASH = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{40}(?:[0-9a-f]{24})?(?![0-9A-Za-z])")   # a commit or a file's sha256
 PIECE = re.compile(r"[A-Za-z0-9+=]{16,}")
+PICTURES = ("docs/report-dark.png", "docs/report-light.png")    # the README's pictures of the results page, made from the samples
+PNG = b"\x89PNG\r\n\x1a\n"
+PNG_CHUNKS = (b"IHDR", b"IDAT", b"IEND")                    # pixels only: no text, metadata or other chunk
 
 
 def credential_key(key):
@@ -216,6 +221,32 @@ def file_problems(path, root, denylist=(), draft=False):
     return found
 
 
+def picture_problems(path, root):
+    """One of the README's pictures: a PNG of pixels only, so nothing in it can be read as text. What the pixels show
+    is the samples' page (website/open/picture.py), whose values the gate checks as the samples."""
+    rel = path.relative_to(root).as_posix()
+    data = path.read_bytes()
+    if not data.startswith(PNG):
+        return [(rel, 0, "a picture that isn't a PNG", "")]
+    at, kinds = len(PNG), []
+    while at + 12 <= len(data):
+        size = int.from_bytes(data[at:at + 4], "big")
+        kind = data[at + 4:at + 8]
+        if at + 12 + size > len(data):
+            break
+        if zlib.crc32(data[at + 4:at + 8 + size]) != int.from_bytes(data[at + 8 + size:at + 12 + size], "big"):
+            return [(rel, 0, "a PNG chunk whose checksum is wrong", "")]
+        if kind not in PNG_CHUNKS:
+            return [(rel, 0, "a PNG chunk that isn't pixels", kind.decode("ascii", "replace"))]
+        kinds.append(kind)
+        at += 12 + size
+        if kind == b"IEND":
+            break
+    if at != len(data) or not kinds or kinds[0] != b"IHDR" or kinds[-1] != b"IEND":
+        return [(rel, 0, "a PNG that doesn't end where it should", "")]
+    return []
+
+
 def workflow_problems(path, root):
     """A workflow may run only on GitHub's own runners (every runs-on is ubuntu-24.04, nothing names self-hosted), with
     no pull_request_target, no secret and no write permission."""
@@ -241,6 +272,9 @@ def tree_problems(root, denylist=(), draft=False):
     root = pathlib.Path(root)
     found = []
     for path in sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts):
+        if path.relative_to(root).as_posix() in PICTURES:
+            found += picture_problems(path, root)
+            continue
         if path.suffix not in TEXT_FILES:
             found.append((path.relative_to(root).as_posix(), 0, "a file that isn't text", ""))
             continue
