@@ -1,0 +1,21 @@
+title: User or role deleted
+id: 49823dcd-aa7a-5183-a4d7-70d1848c1e7f
+status: experimental
+description: A user or role is deleted, which can lock out the people responding.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1531
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - DeleteUser
+      - DeleteRole
+    eventSource:
+      - null
+      - iam.amazonaws.com
+  condition: selection
+level: high

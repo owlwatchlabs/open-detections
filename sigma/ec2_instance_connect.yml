@@ -1,0 +1,19 @@
+title: Temporary SSH key pushed to a server
+id: 68a6ad95-6067-519d-b4c6-e883f62af405
+status: experimental
+description: A 60-second SSH key is sent to a server or to its serial console.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1021.008
+  - attack.t1021.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - SendSSHPublicKey
+      - SendSerialConsoleSSHPublicKey
+  condition: selection
+level: medium

@@ -1,0 +1,22 @@
+title: Alarm, flow log or Config rule deleted
+id: b9aed91e-707c-59c0-b46a-765a56369a0c
+status: experimental
+description: A CloudWatch alarm, a VPC flow log or a Config rule is deleted or disabled.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - DeleteAlarms
+      - DisableAlarmActions
+      - DeleteFlowLogs
+      - DeleteConfigRule
+      - DeleteConfigurationAggregator
+      - DeleteInsightRules
+  condition: selection
+level: high

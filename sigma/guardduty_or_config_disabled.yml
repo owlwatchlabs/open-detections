@@ -1,0 +1,33 @@
+title: GuardDuty or Config turned off
+id: 4ea95d46-2e95-52b5-9f7d-64ba56220af8
+status: experimental
+description: GuardDuty or AWS Config is stopped, deleted or disconnected from its accounts.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+  - attack.t1685.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - DeleteDetector
+      - DisableOrganizationAdminAccount
+      - UpdateDetector
+      - StopConfigurationRecorder
+      - DeleteConfigurationRecorder
+      - DeleteDeliveryChannel
+      - DeleteMembers
+      - StopMonitoringMembers
+    eventSource:
+      - null
+      - guardduty.amazonaws.com
+      - config.amazonaws.com
+  update_detector:
+    eventName: UpdateDetector
+  turned_off:
+    requestParameters.enable: false
+  condition: selection and (not update_detector or turned_off)
+level: critical

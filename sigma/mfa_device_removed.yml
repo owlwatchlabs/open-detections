@@ -1,0 +1,16 @@
+title: MFA device removed
+id: 95b2e61c-1d56-531b-bbab-973cfa404428
+status: experimental
+description: An IAM user's MFA device, or the root user's, is turned off.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1556.006
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: DeactivateMFADevice
+  condition: selection
+level: high

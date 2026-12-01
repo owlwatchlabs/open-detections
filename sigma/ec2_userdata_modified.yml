@@ -1,0 +1,25 @@
+title: Startup script changed on a server
+id: a6d570f7-620a-59ec-b13d-02dadd75e1f1
+status: experimental
+description: "The script a server runs when it starts is replaced. Known limit: an empty userData ({} or []) matches here, but the Python rule ignores it; CloudTrail doesn't write one."
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1059
+  - attack.t1546
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ModifyInstanceAttribute
+  no_userdata:
+    requestParameters.userData:
+      - null
+      - ''
+      - false
+      - 0
+  userdata_attribute:
+    requestParameters.attribute|re: '^userData$'
+  condition: selection and (not no_userdata or userdata_attribute)
+level: high

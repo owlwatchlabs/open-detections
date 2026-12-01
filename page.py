@@ -125,10 +125,11 @@ def cards(alerts):
     return found
 
 
-def write(path, alerts, rules, sources, files, events, only=(), now=None):
+def write(path, alerts, rules, sources, files, events, only=(), now=None, allowed=None):
     made = (now or datetime.datetime.now(datetime.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     data = {"version": version(), "made": made, "rules": len(rules), "only": list(only), "source": source_said(sources, files),
-            "samples": only_samples(sources), "events": events, "cards": cards(alerts), "rules_meta": rules_meta(rules)}
+            "samples": only_samples(sources), "events": events, "cards": cards(alerts), "rules_meta": rules_meta(rules),
+            "allowed": allowed}
     text = render(data)
     handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     try:
@@ -330,7 +331,8 @@ footer p + p { margin-top: 6px; }
   } else {
     $("h1").textContent = n ? count(n, "alert", "alerts") : "No alerts";
     $("summary").textContent = count(D.rules, "rule", "rules") + only + " read " + count(D.events, "event", "events") + " from " + D.source + "." +
-      (C.length < n ? " Repeats share a card, so the " + count(n, "alert", "alerts") + " fill " + count(C.length, "card", "cards") + "." : "");
+      (C.length < n ? " Repeats share a card, so the " + count(n, "alert", "alerts") + " fill " + count(C.length, "card", "cards") + "." : "") +
+      (D.allowed && D.allowed.count ? " " + count(D.allowed.count, "alert", "alerts") + " allowed by " + D.allowed.file + " " + (D.allowed.count === 1 ? "is" : "are") + " left out." : "");
     if (!n) { var e2 = $("empty"); e2.hidden = false;
       e2.appendChild(el("p", "", "None of the events matched a rule."));
       e2.appendChild(el("p", "muted", "If you expected an alert, check that your trail records the events that rule reads: its .yml says what it needs, and some need data events, which no trail records by default.")); }

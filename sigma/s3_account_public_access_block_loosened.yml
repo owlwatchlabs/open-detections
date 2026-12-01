@@ -1,0 +1,51 @@
+title: S3 Block Public Access loosened for the account
+id: cb11efd0-d9d4-5fb3-b29c-5ae5993c80ad
+status: experimental
+description: 'The account-wide S3 Block Public Access, which keeps every bucket private, has a setting turned off or is removed. Known limit: a setting whose name is in another letter case, or whose value is "true" with spaces around it, counts as turned off here; the Python rule reads both right. CloudTrail writes neither.'
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+  - attack.t1530
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  source_s3:
+    eventSource: s3.amazonaws.com
+  source_not_said:
+    eventSource: null
+  removed:
+    eventName: DeleteAccountPublicAccessBlock
+  put:
+    eventName: PutAccountPublicAccessBlock
+  on_block_public_acls:
+    - requestParameters.PublicAccessBlockConfiguration.BlockPublicAcls:
+        - true
+        - 'true'
+    - requestParameters.PublicAccessBlockConfiguration.blockpublicacls:
+        - true
+        - 'true'
+  on_ignore_public_acls:
+    - requestParameters.PublicAccessBlockConfiguration.IgnorePublicAcls:
+        - true
+        - 'true'
+    - requestParameters.PublicAccessBlockConfiguration.ignorepublicacls:
+        - true
+        - 'true'
+  on_block_public_policy:
+    - requestParameters.PublicAccessBlockConfiguration.BlockPublicPolicy:
+        - true
+        - 'true'
+    - requestParameters.PublicAccessBlockConfiguration.blockpublicpolicy:
+        - true
+        - 'true'
+  on_restrict_public_buckets:
+    - requestParameters.PublicAccessBlockConfiguration.RestrictPublicBuckets:
+        - true
+        - 'true'
+    - requestParameters.PublicAccessBlockConfiguration.restrictpublicbuckets:
+        - true
+        - 'true'
+  condition: (source_s3 or source_not_said) and (removed or (put and not all of on_*))
+level: high

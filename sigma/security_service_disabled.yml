@@ -1,0 +1,35 @@
+title: Security service turned off
+id: f7f10fd1-dc79-5836-9496-c9f99f526acc
+status: experimental
+description: Security Hub, Macie, Inspector, IAM Access Analyzer or Detective is turned off, paused or emptied.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  turned_off:
+    - eventSource: securityhub.amazonaws.com
+      eventName:
+        - DisableSecurityHub
+        - DisableSecurityHubV2
+        - BatchDisableStandards
+        - DisableImportFindingsForProduct
+    - eventSource: macie2.amazonaws.com
+      eventName: DisableMacie
+    - eventSource: inspector2.amazonaws.com
+      eventName:
+        - Disable
+        - DisableDelegatedAdminAccount
+    - eventSource: access-analyzer.amazonaws.com
+      eventName: DeleteAnalyzer
+    - eventSource: detective.amazonaws.com
+      eventName: DeleteGraph
+  macie_paused:
+    eventSource: macie2.amazonaws.com
+    eventName: UpdateMacieSession
+    requestParameters.status: PAUSED
+  condition: turned_off or macie_paused
+level: high

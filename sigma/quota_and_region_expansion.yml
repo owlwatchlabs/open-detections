@@ -1,0 +1,26 @@
+title: Region turned on or quota raised
+id: 7426b4dd-b7ab-5b09-971b-854926a5e887
+status: experimental
+description: 'A region is turned on for an account, or a quota is raised: GPU and other accelerator instances weigh most, then other instances, then any other quota.'
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1535
+  - attack.t1496
+  - attack.t1578.005
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  region_turned_on:
+    eventName: EnableRegion
+  region_source:
+    eventSource: account.amazonaws.com
+  quota_raised:
+    eventName: RequestServiceQuotaIncrease
+  quota_source:
+    eventSource: servicequotas.amazonaws.com
+  source_not_said:
+    eventSource: null
+  condition: (region_turned_on and (region_source or source_not_said)) or (quota_raised and (quota_source or source_not_said))
+level: medium

@@ -1,0 +1,18 @@
+title: New access key
+id: bf830895-2f4f-5bbc-a821-29475ed230c0
+status: experimental
+description: A long-lived access key is created for a user.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: CreateAccessKey
+  no_key:
+    responseElements.accessKey: null
+  condition: selection and not no_key
+level: high

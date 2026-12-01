@@ -1,0 +1,18 @@
+title: Disk encryption by default turned off
+id: 33e1641f-310a-5284-b110-b74aaab40838
+status: experimental
+description: New disks in a region stop being encrypted by default, or the default encryption key is changed.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1578
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - DisableEbsEncryptionByDefault
+      - ModifyEbsDefaultKmsKeyId
+  condition: selection
+level: medium

@@ -1,0 +1,53 @@
+title: Database opened or its password replaced
+id: dcbf202f-fd48-58a6-8978-1821109d7bf7
+status: experimental
+description: A database is made reachable from the internet, its master password is replaced, its deletion protection is turned off, or it is deleted with no final snapshot.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1098
+  - attack.t1485
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - ModifyDBInstance
+      - ModifyDBCluster
+      - ModifyCluster
+      - DeleteDBInstance
+      - DeleteDBCluster
+    eventSource:
+      - null
+      - rds.amazonaws.com
+      - redshift.amazonaws.com
+  by_cloudformation:
+    userIdentity.invokedBy: cloudformation.amazonaws.com
+  modify:
+    eventName:
+      - ModifyDBInstance
+      - ModifyDBCluster
+      - ModifyCluster
+  made_public:
+    requestParameters.publiclyAccessible:
+      - true
+      - 'true'
+  password_replaced:
+    requestParameters.masterUserPassword|exists: true
+  protection_off:
+    eventName:
+      - ModifyDBInstance
+      - ModifyDBCluster
+    requestParameters.deletionProtection:
+      - false
+      - 'false'
+  no_final_snapshot:
+    eventName:
+      - DeleteDBInstance
+      - DeleteDBCluster
+    requestParameters.skipFinalSnapshot:
+      - true
+      - 'true'
+  condition: selection and not by_cloudformation and ((modify and (made_public or password_replaced)) or protection_off or no_final_snapshot)
+level: high

@@ -1,0 +1,21 @@
+title: Database snapshot shared outside
+id: 0258b339-7e89-543b-ba8b-e52f0086dd91
+status: experimental
+description: A database snapshot is made public or shared with another account.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1537
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - ModifyDBSnapshotAttribute
+      - ModifyDBClusterSnapshotAttribute
+    requestParameters.attributeName: restore
+  shared_to:
+    requestParameters.valuesToAdd|re: '.'
+  condition: selection and shared_to
+level: high

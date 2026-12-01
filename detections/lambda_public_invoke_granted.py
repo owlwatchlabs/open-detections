@@ -3,7 +3,7 @@
 """Function opened to outside callers.
 
 What it notices, what to check, what it can't see and the events it reads: lambda_public_invoke_granted.yml.
-Exported from Owlwatch's detection library at v0.87.0, commit 8f7d51f."""
+Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
 
 ID = "lambda_public_invoke_granted"
 EVENT_NAMES = ["AddPermission20150331v2", "AddPermission20150331", "AddPermission"]

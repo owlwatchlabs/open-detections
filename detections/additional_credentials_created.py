@@ -3,7 +3,7 @@
 """New long-lived credentials.
 
 What it notices, what to check, what it can't see and the events it reads: additional_credentials_created.yml.
-Exported from Owlwatch's detection library at v0.87.0, commit 8f7d51f."""
+Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
 
 ID = "additional_credentials_created"
 EVENT_NAMES = [

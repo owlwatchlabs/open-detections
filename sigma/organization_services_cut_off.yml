@@ -1,0 +1,20 @@
+title: Organization service cut off
+id: af347e02-99bc-556b-8085-61fa55d46aaa
+status: experimental
+description: An AWS service is cut off from acting across the organization, or the account that ran it for the organization is removed as its delegated administrator.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+  - attack.t1666
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - DeregisterDelegatedAdministrator
+      - DisableAWSServiceAccess
+    eventSource: organizations.amazonaws.com
+  condition: selection
+level: critical
