@@ -70,11 +70,138 @@
    "sourceIPAddress": "198.51.100.7",
    "userAgent": "example-client/1.0",
    "errorCode": "AccessDenied",
+   "errorMessage": "... on resource: \"arn:aws-us-gov:cloudtrail:us-gov-west-1:111111111111:trail/gov-trail\" because ...",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000001",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
+   "errorMessage": "... on resource: arn:aws:cloudtrail:us-east-2:111111111111:trail/t-1.",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000002",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
+   "errorMessage": "Access denied",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000003",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
+   "requestParameters": null,
+   "responseElements": null,
+   "requestID": "00000000-0000-4000-8000-b00300000004",
+   "eventID": "c1",
+   "readOnly": false,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "111111111111",
+   "eventCategory": "Management"
+  },
+  {
+   "eventVersion": "1.11",
+   "userIdentity": {
+    "accountId": "111111111111",
+    "arn": "arn:aws:sts::111111111111:assumed-role/AWSReservedSSO_Dev_0000000000000001/example-session-2",
+    "sessionContext": {
+     "sessionIssuer": {
+      "arn": "arn:aws:iam::111111111111:role/aws-reserved/sso.amazonaws.com/us-east-2/AWSReservedSSO_Dev_0000000000000001",
+      "type": "Role",
+      "userName": "AWSReservedSSO_Dev_0000000000000001"
+     }
+    },
+    "type": "AssumedRole"
+   },
+   "eventTime": "2026-01-01T00:00:00Z",
+   "eventSource": "cloudtrail.amazonaws.com",
+   "eventName": "StopLogging",
+   "awsRegion": "us-east-2",
+   "sourceIPAddress": "198.51.100.7",
+   "userAgent": "example-client/1.0",
+   "errorCode": "AccessDenied",
    "requestParameters": {
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000001",
+   "requestID": "00000000-0000-4000-8000-b00300000005",
    "eventID": "c1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -107,7 +234,7 @@
     "bucketName": "org-trail-logs"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000002",
+   "requestID": "00000000-0000-4000-8000-b00300000006",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -159,7 +286,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000003",
+   "requestID": "00000000-0000-4000-8000-b00300000007",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -207,7 +334,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000004",
+   "requestID": "00000000-0000-4000-8000-b00300000008",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -268,7 +395,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000005",
+   "requestID": "00000000-0000-4000-8000-b00300000009",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -321,7 +448,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000006",
+   "requestID": "00000000-0000-4000-8000-b00300000010",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -381,7 +508,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000007",
+   "requestID": "00000000-0000-4000-8000-b00300000011",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -436,7 +563,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000008",
+   "requestID": "00000000-0000-4000-8000-b00300000012",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -480,7 +607,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000009",
+   "requestID": "00000000-0000-4000-8000-b00300000013",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -523,7 +650,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000010",
+   "requestID": "00000000-0000-4000-8000-b00300000014",
    "eventID": "b1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -556,7 +683,7 @@
     "bucketName": "org-trail-logs"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000011",
+   "requestID": "00000000-0000-4000-8000-b00300000015",
    "eventID": "b2",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -602,7 +729,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000012",
+   "requestID": "00000000-0000-4000-8000-b00300000016",
    "eventID": "b2",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -649,7 +776,7 @@
     }
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000013",
+   "requestID": "00000000-0000-4000-8000-b00300000017",
    "eventID": "b3",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -681,7 +808,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000014",
+   "requestID": "00000000-0000-4000-8000-b00300000018",
    "eventID": "c1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -713,7 +840,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000015",
+   "requestID": "00000000-0000-4000-8000-b00300000019",
    "eventID": "c1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -745,7 +872,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000016",
+   "requestID": "00000000-0000-4000-8000-b00300000020",
    "eventID": "c1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -778,7 +905,7 @@
     "s3BucketName": "attacker-logs"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000017",
+   "requestID": "00000000-0000-4000-8000-b00300000021",
    "eventID": "c1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -811,7 +938,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000018",
+   "requestID": "00000000-0000-4000-8000-b00300000022",
    "eventID": "c2",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -844,7 +971,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000019",
+   "requestID": "00000000-0000-4000-8000-b00300000023",
    "eventID": "c3",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -876,7 +1003,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000020",
+   "requestID": "00000000-0000-4000-8000-b00300000024",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -927,7 +1054,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000021",
+   "requestID": "00000000-0000-4000-8000-b00300000025",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -978,7 +1105,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000022",
+   "requestID": "00000000-0000-4000-8000-b00300000026",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1029,7 +1156,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000023",
+   "requestID": "00000000-0000-4000-8000-b00300000027",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1091,7 +1218,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000024",
+   "requestID": "00000000-0000-4000-8000-b00300000028",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1142,7 +1269,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000025",
+   "requestID": "00000000-0000-4000-8000-b00300000029",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1194,7 +1321,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000026",
+   "requestID": "00000000-0000-4000-8000-b00300000030",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1251,7 +1378,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000027",
+   "requestID": "00000000-0000-4000-8000-b00300000031",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1307,7 +1434,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000028",
+   "requestID": "00000000-0000-4000-8000-b00300000032",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1353,7 +1480,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000029",
+   "requestID": "00000000-0000-4000-8000-b00300000033",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1391,7 +1518,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000030",
+   "requestID": "00000000-0000-4000-8000-b00300000034",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1433,7 +1560,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000031",
+   "requestID": "00000000-0000-4000-8000-b00300000035",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1471,7 +1598,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000032",
+   "requestID": "00000000-0000-4000-8000-b00300000036",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1509,7 +1636,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000033",
+   "requestID": "00000000-0000-4000-8000-b00300000037",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1541,7 +1668,7 @@
     "trailName": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000034",
+   "requestID": "00000000-0000-4000-8000-b00300000038",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1573,7 +1700,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000035",
+   "requestID": "00000000-0000-4000-8000-b00300000039",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1607,7 +1734,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000036",
+   "requestID": "00000000-0000-4000-8000-b00300000040",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1640,7 +1767,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000037",
+   "requestID": "00000000-0000-4000-8000-b00300000041",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1673,7 +1800,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000038",
+   "requestID": "00000000-0000-4000-8000-b00300000042",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1708,7 +1835,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000039",
+   "requestID": "00000000-0000-4000-8000-b00300000043",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1741,7 +1868,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000040",
+   "requestID": "00000000-0000-4000-8000-b00300000044",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1775,7 +1902,7 @@
     "snsTopicName": "ops"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000041",
+   "requestID": "00000000-0000-4000-8000-b00300000045",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1808,7 +1935,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000042",
+   "requestID": "00000000-0000-4000-8000-b00300000046",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1841,7 +1968,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000043",
+   "requestID": "00000000-0000-4000-8000-b00300000047",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1874,7 +2001,7 @@
     "name": "org-trail"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000044",
+   "requestID": "00000000-0000-4000-8000-b00300000048",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1907,7 +2034,7 @@
     "s3BucketName": "attacker-logs"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000045",
+   "requestID": "00000000-0000-4000-8000-b00300000049",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1940,7 +2067,7 @@
     "s3BucketName": "client-logs"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000046",
+   "requestID": "00000000-0000-4000-8000-b00300000050",
    "eventID": "e1",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -1974,7 +2101,7 @@
     "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000047",
+   "requestID": "00000000-0000-4000-8000-b00300000051",
    "eventID": "s-1000-StopLogging",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -2008,7 +2135,7 @@
     "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000048",
+   "requestID": "00000000-0000-4000-8000-b00300000052",
    "eventID": "s-300-StopLogging",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -2041,7 +2168,7 @@
     "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000049",
+   "requestID": "00000000-0000-4000-8000-b00300000053",
    "eventID": "s-420-DeleteTrail",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -2074,7 +2201,7 @@
     "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000050",
+   "requestID": "00000000-0000-4000-8000-b00300000054",
    "eventID": "s-600-StopLogging",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -2107,7 +2234,7 @@
     "name": "arn:aws:cloudtrail:us-east-1:123456789012:trail/org"
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000051",
+   "requestID": "00000000-0000-4000-8000-b00300000055",
    "eventID": "s-900-StopLogging",
    "readOnly": false,
    "eventType": "AwsApiCall",
@@ -2125,7 +2252,7 @@
     "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
     "userName": "example-user"
    },
-   "eventTime": "2026-09-22T03:52:00Z",
+   "eventTime": "2026-09-22T03:56:00Z",
    "eventSource": "cloudtrail.amazonaws.com",
    "eventName": "DeleteTrail",
    "awsRegion": "us-east-1",
@@ -2133,8 +2260,8 @@
    "userAgent": "example-client/1.0",
    "requestParameters": null,
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000052",
-   "eventID": "00000000-0000-4000-8000-a00300000052",
+   "requestID": "00000000-0000-4000-8000-b00300000056",
+   "eventID": "00000000-0000-4000-8000-a00300000056",
    "readOnly": false,
    "eventType": "AwsApiCall",
    "managementEvent": true,
@@ -2151,7 +2278,7 @@
     "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
     "userName": "example-user"
    },
-   "eventTime": "2026-09-22T03:53:00Z",
+   "eventTime": "2026-09-22T03:57:00Z",
    "eventSource": "cloudtrail.amazonaws.com",
    "eventName": "StopLogging",
    "awsRegion": "us-east-1",
@@ -2159,8 +2286,8 @@
    "userAgent": "example-client/1.0",
    "requestParameters": null,
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000053",
-   "eventID": "00000000-0000-4000-8000-a00300000053",
+   "requestID": "00000000-0000-4000-8000-b00300000057",
+   "eventID": "00000000-0000-4000-8000-a00300000057",
    "readOnly": false,
    "eventType": "AwsApiCall",
    "managementEvent": true,
@@ -2177,7 +2304,7 @@
     "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
     "userName": "example-user"
    },
-   "eventTime": "2026-09-22T03:54:00Z",
+   "eventTime": "2026-09-22T03:58:00Z",
    "eventSource": "cloudtrail.amazonaws.com",
    "eventName": "UpdateTrail",
    "awsRegion": "us-east-1",
@@ -2187,8 +2314,8 @@
     "isMultiRegionTrail": true
    },
    "responseElements": null,
-   "requestID": "00000000-0000-4000-8000-b00300000054",
-   "eventID": "00000000-0000-4000-8000-a00300000054",
+   "requestID": "00000000-0000-4000-8000-b00300000058",
+   "eventID": "00000000-0000-4000-8000-a00300000058",
    "readOnly": false,
    "eventType": "AwsApiCall",
    "managementEvent": true,
