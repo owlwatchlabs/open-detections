@@ -1,0 +1,23 @@
+title: Domain transfer unlocked
+id: 54d55921-2328-5636-aca3-de1641d6e71f
+status: experimental
+description: A domain registered with Route 53 has its transfer lock turned off, its transfer code read, or is offered to another AWS account.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1584.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: route53domains.amazonaws.com
+    eventName:
+      - DisableDomainTransferLock
+      - disableDomainTransferLock
+      - TransferDomainToAnotherAwsAccount
+      - transferDomainToAnotherAwsAccount
+      - RetrieveDomainAuthCode
+      - retrieveDomainAuthCode
+  condition: selection
+level: high

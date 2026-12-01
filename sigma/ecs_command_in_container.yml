@@ -1,0 +1,17 @@
+title: Command run inside a container
+id: 07a94092-446d-53cb-b901-d10333eaf438
+status: experimental
+description: Someone opens a shell or runs a command inside a running ECS container (ECS Exec).
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1609
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ExecuteCommand
+    eventSource: ecs.amazonaws.com
+  condition: selection
+level: medium

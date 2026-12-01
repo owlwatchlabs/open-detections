@@ -1,0 +1,31 @@
+title: Account's contacts changed or account closed
+id: 9e19ee99-e10e-57a5-a005-8d2675b4872e
+status: experimental
+description: The root user's email is changed, the security, billing or operations contact is set or removed, the account's contact details are changed, or an account is closed.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1098
+  - attack.t1531
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  contact_changed:
+    eventName:
+      - StartPrimaryEmailUpdate
+      - AcceptPrimaryEmailUpdate
+      - PutAlternateContact
+      - DeleteAlternateContact
+      - PutContactInformation
+    eventSource:
+      - null
+      - account.amazonaws.com
+  account_closed:
+    eventName: CloseAccount
+    eventSource:
+      - null
+      - organizations.amazonaws.com
+      - account.amazonaws.com
+  condition: contact_changed or account_closed
+level: high

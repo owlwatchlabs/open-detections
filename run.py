@@ -6,6 +6,7 @@
     python3 run.py --only root_account_used logs/
     python3 run.py samples/              the samples, which are CloudTrail log files too
     python3 run.py --html report.html logs/   the same lines, and the alerts as one page to open in a browser (page.py)
+    python3 run.py --allow allow.json logs/   without the alerts you've listed as expected, each with its why
 
 It reads:
 - a file of {"Records": [...]}, as CloudTrail writes to S3 (.json or .json.gz);
@@ -17,10 +18,15 @@ Each alert names, in this order: the detection, severity, title, time, who, call
 error and event id. Every value is read from the event itself; a key with nothing to say is left out. A call AWS
 refused, or that failed, is said as Owlwatch says it: see adjust_for_outcome() below.
 
+An allow file (--allow) skips alerts you've decided are expected: each entry names a rule or *, values to match and
+its why. It is checked whole before any event is read, an allowed alert is counted on standard error, and the rules
+whose files say ALLOWLIST = False can't be allowed.
+
 It only reads the files it is given and writes to standard output, and with --html the one page it's told to.
 Python 3.12 standard library only.
 """
 import argparse
+import fnmatch
 import gzip
 import importlib.util
 import json
@@ -369,13 +375,83 @@ def alerts(rules, events):
                 yield "alert", json.dumps(alert)
 
 
+# ---------------------------------------------------------------- --allow: what you've decided is expected
+
+ALLOW_KEYS = ("who", "call", "account", "region", "from", "resource")
+
+
+def never_allowed(rules):
+    """The rules no allow entry may hide: their files say ALLOWLIST = False."""
+    return {rule.ID for rule in rules if getattr(rule, "ALLOWLIST", True) is False}
+
+
+def read_allow(path, rules):
+    """The entries of an allow file, checked whole before any event is read: a typo stops the run rather than allowing
+    nothing, or everything."""
+    name = pathlib.Path(path).name
+    try:
+        data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"{name}: can't read it as JSON ({type(error).__name__})")
+    if not isinstance(data, dict) or set(data) != {"allow"} or not isinstance(data["allow"], list):
+        raise SystemExit(f'{name}: it should be {{"allow": [ ... ]}}')
+    known, never = {rule.ID for rule in rules}, never_allowed(rules)
+    for number, entry in enumerate(data["allow"], 1):
+        where = f"{name}, entry {number}"
+        if not isinstance(entry, dict):
+            raise SystemExit(f"{where}: an entry is an object")
+        unknown = sorted(set(entry) - {"detection", "why", *ALLOW_KEYS})
+        if unknown:
+            raise SystemExit(f"{where}: unknown key {unknown[0]!r}")
+        if not all(isinstance(value, str) and value.strip() for value in entry.values()):
+            raise SystemExit(f"{where}: every value is a non-empty string")
+        if "why" not in entry:
+            raise SystemExit(f"{where}: no why")
+        detection = entry.get("detection")
+        if detection is None or detection != "*" and detection not in known:
+            raise SystemExit(f"{where}: detection is a rule's id or *" + (f", and there's no rule {detection!r}"
+                                                                           if detection else ""))
+        if detection in never:
+            raise SystemExit(f"{where}: {detection} can't be allowed (its file says ALLOWLIST = False)")
+        if not any(set(entry[key]) - set("*?") for key in ALLOW_KEYS if key in entry):
+            raise SystemExit(f"{where}: it names nothing to match (one of {', '.join(ALLOW_KEYS)}, and not only * or ?)")
+    return data["allow"]
+
+
+def allowed_by(alert, entries, never):
+    """The number of the first entry that matches this alert, or None. An entry matches when its rule is the alert's
+    (or *) and every value it names matches the alert's, exactly or as a pattern; a value the alert doesn't have
+    matches nothing."""
+    if alert["detection"] in never:
+        return None
+    for number, entry in enumerate(entries):
+        if entry["detection"] not in ("*", alert["detection"]):
+            continue
+        if all(key in alert and fnmatch.fnmatchcase(str(alert[key]), entry[key]) for key in ALLOW_KEYS if key in entry):
+            return number
+    return None
+
+
+def allowed_line(name, entries, counts):
+    """Standard error's last line: the total, the file, and each entry that allowed something."""
+    each = "; ".join(f"{entry['detection']} ({', '.join(f'{k} {entry[k]}' for k in ALLOW_KEYS if k in entry)}) {n}"
+                     for entry, n in zip(entries, counts) if n)
+    total = sum(counts)
+    return f"{total} alert{'' if total == 1 else 's'} allowed by {name}" + (f": {each}" if each else "")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the open detections on CloudTrail events.")
     parser.add_argument("sources", nargs="+", help="files or folders of CloudTrail events, or - for standard input")
     parser.add_argument("--only", action="append", default=[], help="run only this detection (may be given again)")
     parser.add_argument("--html", metavar="PATH", help="also write the alerts as one page to open in a browser")
+    parser.add_argument("--allow", metavar="FILE",
+                        help="skip the alerts this JSON file says you expect, each with its why")
     args = parser.parse_args(argv)
     rules = load_rules(only=args.only)
+    every = load_rules() if args.allow and args.only else rules     # an entry may name a rule --only leaves out
+    entries = read_allow(args.allow, every) if args.allow else []
+    never, allowed = never_allowed(every), [0] * len(entries)
     failed, found, counted = 0, [], [0]
 
     def counting(events):
@@ -386,15 +462,23 @@ def main(argv=None):
     for source in args.sources:
         for kind, text in alerts(rules, counting(read(source))):
             if kind == "alert":
+                if entries:
+                    number = allowed_by(json.loads(text), entries, never)
+                    if number is not None:
+                        allowed[number] += 1
+                        continue
                 print(text)
                 if args.html:                                # kept only for the page
                     found.append(json.loads(text))
             else:
                 failed += 1
                 print(text, file=sys.stderr)
+    if args.allow:
+        print(allowed_line(pathlib.Path(args.allow).name, entries, allowed), file=sys.stderr)
     if args.html:
         page.write(args.html, found, rules, args.sources, {s: len(files(s)) for s in args.sources if s != "-"},
-                   counted[0], args.only)
+                   counted[0], args.only, allowed={"file": pathlib.Path(args.allow).name, "count": sum(allowed)}
+                   if args.allow else None)
     return 1 if failed else 0
 
 

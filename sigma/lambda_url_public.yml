@@ -1,0 +1,21 @@
+title: Lambda function reachable from the internet
+id: 137170d8-9031-5e4e-b275-68251c0a7f29
+status: experimental
+description: A Lambda function gets a public URL that anyone can call without signing in.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1190
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - CreateFunctionUrlConfig
+      - CreateFunctionUrlConfig20211031
+      - UpdateFunctionUrlConfig
+      - UpdateFunctionUrlConfig20211031
+    requestParameters.authType: NONE
+  condition: selection
+level: medium

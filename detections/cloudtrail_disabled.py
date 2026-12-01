@@ -3,7 +3,7 @@
 """CloudTrail stopped or changed.
 
 What it notices, what to check, what it can't see and the events it reads: cloudtrail_disabled.yml.
-Exported from Owlwatch's detection library at v0.87.0, commit 8f7d51f."""
+Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
 
 try:
     from framework import earlier_calls
@@ -14,6 +14,7 @@ except ImportError:
 ID = "cloudtrail_disabled"
 EVENT_NAMES = ["StopLogging", "DeleteTrail", "UpdateTrail", "PutEventSelectors", "PutBucketPolicy", "DeleteBucketPolicy"]
 DEFAULT_SEVERITY = "critical"
+ALLOWLIST = False
 
 _DISABLING = {"StopLogging", "DeleteTrail"}
 _UPDATE_TRAIL = (

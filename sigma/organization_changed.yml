@@ -1,0 +1,28 @@
+title: Organization changed
+id: a667f953-74d7-5cfa-b55c-72ec34402aac
+status: experimental
+description: An account leaves, is removed, invited or created, or an organization policy is deleted, detached, edited or switched off.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1666
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - LeaveOrganization
+      - CreateAccount
+      - InviteAccountToOrganization
+      - RemoveAccountFromOrganization
+      - DeletePolicy
+      - DetachPolicy
+      - DisablePolicyType
+      - UpdatePolicy
+  source_organizations:
+    eventSource: organizations.amazonaws.com
+  source_not_said:
+    eventSource: null
+  condition: selection and (source_organizations or source_not_said)
+level: critical

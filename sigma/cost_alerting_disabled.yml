@@ -1,0 +1,26 @@
+title: Cost alerts removed
+id: fad98ca7-51e7-511a-9bee-a6432dfaa446
+status: experimental
+description: A budget, a budget's alert or its recipient is deleted, or a cost anomaly monitor or its alert is deleted.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+  - attack.t1496
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  budgets:
+    eventSource: budgets.amazonaws.com
+    eventName:
+      - DeleteBudget
+      - DeleteNotification
+      - DeleteSubscriber
+  cost_explorer:
+    eventSource: ce.amazonaws.com
+    eventName:
+      - DeleteAnomalyMonitor
+      - DeleteAnomalySubscription
+  condition: budgets or cost_explorer
+level: medium

@@ -1,0 +1,18 @@
+title: Encryption key disabled or scheduled for deletion
+id: 423ec386-ddd1-5626-9c4d-a4e9b4083518
+status: experimental
+description: A KMS key is disabled or set to be deleted, which can make data unreadable.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1485
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - ScheduleKeyDeletion
+      - DisableKey
+  condition: selection
+level: high

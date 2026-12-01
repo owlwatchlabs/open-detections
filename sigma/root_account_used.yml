@@ -1,0 +1,24 @@
+title: Root user used
+id: 6fc52e71-abcb-5999-9b04-408071efc8dd
+status: experimental
+description: The root user of an account signs in or makes a change.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1078.004
+  - attack.t1078.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  root:
+    userIdentity.type: Root
+    userIdentity.invokedBy: null
+  service_event:
+    eventType: AwsServiceEvent
+  organizations_role:
+    eventName: CreateServiceLinkedRole
+    requestParameters.aWSServiceName: organizations.amazonaws.com
+    sourceIPAddress: AWS Internal
+  condition: root and not service_event and not organizations_role
+level: high

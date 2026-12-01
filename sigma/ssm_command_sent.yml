@@ -1,0 +1,16 @@
+title: Command sent to a server
+id: 0684098b-2440-5276-9cc7-b9e462572f4f
+status: experimental
+description: A command is run on a server through Systems Manager, with no SSH.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1651
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: SendCommand
+  condition: selection
+level: high

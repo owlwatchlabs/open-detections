@@ -3,7 +3,7 @@
 """Network traffic copied.
 
 What it notices, what to check, what it can't see and the events it reads: traffic_mirroring_started.yml.
-Exported from Owlwatch's detection library at v0.87.0, commit 8f7d51f."""
+Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
 
 ID = "traffic_mirroring_started"
 EVENT_NAMES = ["CreateTrafficMirrorSession", "ModifyTrafficMirrorSession", "CreateTrafficMirrorTarget"]

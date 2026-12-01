@@ -3,7 +3,7 @@
 """Security service turned off.
 
 What it notices, what to check, what it can't see and the events it reads: security_service_disabled.yml.
-Exported from Owlwatch's detection library at v0.87.0, commit 8f7d51f."""
+Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
 
 ID = "security_service_disabled"
 EVENT_NAMES = ["DisableSecurityHub", "DisableSecurityHubV2", "BatchDisableStandards", "DisableImportFindingsForProduct", "DisableMacie",

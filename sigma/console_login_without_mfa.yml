@@ -1,0 +1,26 @@
+title: Console sign-in without MFA
+id: 51fc3f76-32ca-5714-8b5d-d1efff8cb33c
+status: experimental
+description: An IAM user or the root user signs in to the AWS console and no second factor was used.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    responseElements.ConsoleLogin: 'Success'
+    additionalEventData.MFAUsed: 'No'
+  no_saml_provider:
+    additionalEventData.SamlProviderArn:
+      - null
+      - ''
+      - false
+      - 0
+  assumed_role:
+    userIdentity.type: 'AssumedRole'
+  condition: selection and no_saml_provider and not assumed_role
+level: high

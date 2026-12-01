@@ -1,0 +1,20 @@
+title: Address added to GuardDuty's trusted list
+id: 60b17c83-3440-5d16-8e24-b8499efcc72c
+status: experimental
+description: "A trusted IP list or a threat list is created or changed, which can make GuardDuty ignore an attacker's addresses."
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1685
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - CreateIPSet
+      - UpdateIPSet
+      - CreateThreatIntelSet
+      - UpdateThreatIntelSet
+  condition: selection
+level: critical

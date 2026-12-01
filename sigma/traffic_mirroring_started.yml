@@ -1,0 +1,24 @@
+title: Network traffic copied
+id: 1fc813fd-ed4f-56dc-9ad8-1f8bb0e7fa6e
+status: experimental
+description: "Traffic mirroring is set up: a server's network traffic copied to a target, or a target made to receive it."
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1040
+  - attack.t1020.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - CreateTrafficMirrorSession
+      - ModifyTrafficMirrorSession
+      - CreateTrafficMirrorTarget
+  source_ec2:
+    eventSource: ec2.amazonaws.com
+  source_not_said:
+    eventSource: null
+  condition: selection and (source_ec2 or source_not_said)
+level: high

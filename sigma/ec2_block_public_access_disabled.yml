@@ -1,0 +1,38 @@
+title: Block on public images or snapshots turned off
+id: 8a9bab39-b9ed-5eb0-9e60-b9a9e20478a8
+status: experimental
+description: The account-wide block that stops machine images or disk snapshots from being made public is turned off.
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1537
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  turned_off:
+    eventName:
+      - DisableImageBlockPublicAccess
+      - DisableSnapshotBlockPublicAccess
+  enable_snapshot_block:
+    eventName: EnableSnapshotBlockPublicAccess
+  request_state_new_sharing:
+    requestParameters.EnableSnapshotBlockPublicAccessRequest.State: block-new-sharing
+  request_state_unset:
+    requestParameters.EnableSnapshotBlockPublicAccessRequest.State:
+      - null
+      - ''
+      - false
+      - 0
+  upper_state_new_sharing:
+    requestParameters.State: block-new-sharing
+  upper_state_unset:
+    requestParameters.State:
+      - null
+      - ''
+      - false
+      - 0
+  lower_state_new_sharing:
+    requestParameters.state: block-new-sharing
+  condition: turned_off or (enable_snapshot_block and (request_state_new_sharing or (request_state_unset and (upper_state_new_sharing or (upper_state_unset and lower_state_new_sharing)))))
+level: high

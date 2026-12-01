@@ -1,0 +1,20 @@
+title: Lightsail servers created
+id: c8e1db7f-8993-5cbf-b060-75c85200b68a
+status: experimental
+description: 'Lightsail instances or a Lightsail container service are created: servers outside EC2, in their own console, on the same bill.'
+author: Owlwatch
+date: 2026-12-01
+tags:
+  - attack.t1578.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName:
+      - CreateInstances
+      - CreateInstancesFromSnapshot
+      - CreateContainerService
+    eventSource: lightsail.amazonaws.com
+  condition: selection
+level: medium

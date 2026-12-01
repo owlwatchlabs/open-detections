@@ -12,7 +12,7 @@ It refuses:
 - an email address outside example.com, example.org and example.net, but for the security contact;
 - an access key id or IAM unique id without EXAMPLE;
 - a resource id (i-, vol-, snap-, sg-, vpc-, subnet-, eni-, ami-) that isn't an example form;
-- a uuid that isn't an example form;
+- a uuid that isn't an example form, but for a Sigma file's own id (sigma_id());
 - an organization, OU, root, Identity Center instance or directory id that isn't an example form;
 - a value under a credential key (sessionToken, secretAccessKey, any key ending in Token) other than the placeholder;
 - a userAgent other than the placeholder;
@@ -37,6 +37,7 @@ import json
 import math
 import pathlib
 import re
+import uuid
 import zlib
 
 DOC_ACCOUNTS = frozenset({
@@ -61,6 +62,12 @@ RESOURCE = re.compile(r"(?<![A-Za-z0-9-])(i|vol|snap|sg|vpc|subnet|eni|ami)-([0-
 RESOURCE_EXAMPLE = re.compile(r"^(?:0+[0-9]{1,4}|1234567890abcdef0|12345678)$")
 UUID = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?![0-9a-fA-F])")
 UUID_EXAMPLE = re.compile(r"^00000000-0000-4000-8000-[0-9a-f]{12}$")
+# a Sigma rule's id (sigma/<rule id>.yml): uuid5 of this namespace and the rule id, so it can carry nothing else
+SIGMA_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/owlwatchlabs/open-detections/sigma")
+
+
+def sigma_id(rule):
+    return str(uuid.uuid5(SIGMA_NAMESPACE, rule))
 ORG = re.compile(r"(?<![A-Za-z0-9-])(o-[a-z0-9]{10,32}|ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}|r-[a-z0-9]{4,32}"
                  r"|ssoins-[0-9a-f]{16}|d-[0-9a-z]{10})(?![A-Za-z0-9-])")
 ORG_EXAMPLE = re.compile(r"^(?:o-example[a-z0-9]*|o-abcdef1234|o-abc123def4|ou-exam-example[0-9]+|r-exam[0-9]*"
@@ -226,9 +233,12 @@ def file_problems(path, root, denylist=(), draft=False):
         except ValueError:
             return [(rel, 0, "JSON that doesn't read", "")]
         found += [(rel, 0, kind, value) for kind, value in value_problems(data, denylist, draft)]
+    sigma = path.parent.name == "sigma" and path.suffix == ".yml"
     for number, line in enumerate(text.splitlines(), 1):
         if path.name == "LICENSE":
             continue                                         # Apache's own text, byte for byte
+        if sigma and line == f"id: {sigma_id(path.stem)}":
+            continue                                         # the one uuid a Sigma file may hold: its own derived id
         pci = bool(re.search(r'^\s*pci:|"pci":', line))         # a PCI DSS line: its requirement numbers read like addresses
         found += [(rel, number, kind, value) for kind, value in text_problems(line, denylist, draft, pci=pci)]
     return found

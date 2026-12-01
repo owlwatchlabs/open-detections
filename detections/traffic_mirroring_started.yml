@@ -12,4 +12,4 @@ techniques: [T1040, T1020.001]
 controls:
   soc2: [CC7.2]
   pci: [10.4.1]
-from: {library: v0.87.0, commit: 8f7d51f}
+from: {library: v0.88.0, commit: d1f9480}
