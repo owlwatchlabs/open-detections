@@ -57,6 +57,37 @@ class Samples(unittest.TestCase):
             encoding="utf-8").splitlines() if line.startswith('{"detection": "access_key_created"')]
         self.assertEqual(out.getvalue().splitlines(), expected)
 
+    def test_one_event_per_line_reads_the_same_as_the_log_file_a_line_at_a_time_or_pretty_printed(self):
+        import gzip
+        import json
+        import tempfile
+        records = json.loads((ROOT / "samples" / "access_key_created.json").read_text(encoding="utf-8"))["Records"]
+        lines = "\n" + "".join(json.dumps(r) + "\n\n" for r in records)        # blank lines are skipped
+        with tempfile.TemporaryDirectory() as folder:
+            folder = pathlib.Path(folder)
+            (folder / "a.jsonl").write_text(lines, encoding="utf-8")
+            with gzip.open(folder / "b.jsonl.gz", "wt", encoding="utf-8") as packed:
+                packed.write(lines)
+            (folder / "c.jsonl").write_text(json.dumps({"Records": records}, indent=1), encoding="utf-8")
+            for name in ("a.jsonl", "b.jsonl.gz", "c.jsonl"):
+                with self.subTest(name=name):
+                    self.assertEqual(list(run.read(str(folder / name))), records)
+        pulled = []
+
+        class Lines:                                         # counts the lines read: one event needs only its own
+            def __init__(self, text):
+                self.lines = iter(text.splitlines(keepends=True))
+
+            def __iter__(self):
+                return self
+
+            def __next__(self):
+                line = next(self.lines)
+                pulled.append(line)
+                return line
+        events = run.read_lines(Lines(lines))
+        self.assertEqual(next(events), records[0])
+        self.assertEqual(len(pulled), 2)                     # the blank first line and the first event
 
     def test_the_readme_shows_what_try_it_prints(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

@@ -3,7 +3,7 @@
 """Command run inside a container.
 
 What it notices, what to check, what it can't see and the events it reads: ecs_command_in_container.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "ecs_command_in_container"
 SOURCE = "ecs.amazonaws.com"

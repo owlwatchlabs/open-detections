@@ -3,7 +3,7 @@
 """Account set up to send email or texts.
 
 What it notices, what to check, what it can't see and the events it reads: email_sms_abuse.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "email_sms_abuse"
 DEFAULT_SEVERITY = "medium"
