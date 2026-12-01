@@ -3,7 +3,7 @@
 """Domain transfer unlocked.
 
 What it notices, what to check, what it can't see and the events it reads: domain_transfer_unlocked.yml.
-Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
+Exported from Owlwatch's detection library at v0.87.0, commit 8f7d51f."""
 
 ID = "domain_transfer_unlocked"
 EVENT_NAMES = ["DisableDomainTransferLock", "disableDomainTransferLock", "TransferDomainToAnotherAwsAccount",
