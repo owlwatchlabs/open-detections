@@ -3,7 +3,7 @@
 """Organization service cut off.
 
 What it notices, what to check, what it can't see and the events it reads: organization_services_cut_off.yml.
-Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
+Exported from Owlwatch's detection library at v0.89.0, commit 054b0f0."""
 
 ID = "organization_services_cut_off"
 _SOURCE = "organizations.amazonaws.com"

@@ -3,7 +3,7 @@
 """Lightsail servers created.
 
 What it notices, what to check, what it can't see and the events it reads: lightsail_compute_created.yml.
-Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
+Exported from Owlwatch's detection library at v0.89.0, commit 054b0f0."""
 
 ID = "lightsail_compute_created"
 SOURCE = "lightsail.amazonaws.com"

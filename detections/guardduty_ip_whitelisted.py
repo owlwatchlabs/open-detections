@@ -3,7 +3,7 @@
 """Address added to GuardDuty's trusted list.
 
 What it notices, what to check, what it can't see and the events it reads: guardduty_ip_whitelisted.yml.
-Exported from Owlwatch's detection library at v0.88.0, commit d1f9480."""
+Exported from Owlwatch's detection library at v0.89.0, commit 054b0f0."""
 
 ID = "guardduty_ip_whitelisted"
 EVENT_NAMES = ["CreateIPSet", "UpdateIPSet", "CreateThreatIntelSet", "UpdateThreatIntelSet"]
