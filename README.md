@@ -12,7 +12,7 @@ alert is called.
 The page `python3 run.py --html report.html samples/` writes for this repository's samples. Its account ids,
 addresses, names and keys are AWS's documentation examples.
 
-They are exported from Owlwatch's detection library at v0.85.0 (`EXPORTED_FROM` names the commit). Every
+They are exported from Owlwatch's detection library at v0.86.0 (`EXPORTED_FROM` names the commit). Every
 line of a rule is the library's own line, unchanged. Comments, docstrings and the parts only Owlwatch's engine uses
 are left out, and each file gets a short header of its own. Nothing here is edited by hand.
 
@@ -152,20 +152,109 @@ level lower. A call that failed for another reason starts "FAILED attempt: " and
 
 ## Run them on your logs
 
-Python 3.12, standard library only: nothing to install.
+Python 3.12, standard library only: nothing to install. run.py reads CloudTrail's log files (`.json` or `.json.gz`,
+a folder read whole), the output of `aws cloudtrail lookup-events`, or one event per line (`.jsonl`). It prints one
+JSON line per alert, as in Try it above.
 
-    python3 run.py logs/                 # CloudTrail's .json.gz files, as S3 delivers them (for example after aws s3 sync)
-    python3 run.py events.jsonl          # one event per line
-    aws cloudtrail lookup-events --output json | python3 run.py -
-    python3 run.py --html report.html logs/
+With `--html report.html`, it also writes the alerts as one page you can open in a browser, filter and print.
+Nothing in it is loaded from the internet. Alerts that differ only in time and event id share a card there, which
+lists each one.
 
-With `--html`, run.py also writes the alerts as one page you can open in a browser, filter and print. Nothing in it
-is loaded from the internet. The lines still print as before. Alerts that differ only in time and event id share a
-card there, which lists each one.
+### The samples, with no AWS account
 
-Each alert is one JSON line, as in Try it above. To check the rules against their samples:
+    python3 run.py samples/
+    python3 run.py --html report.html samples/
+
+To check the rules against their samples:
 
     python3 -m unittest
+
+### One account's event history
+
+CloudTrail's event history keeps the last 90 days of an account's management events, in each region, with no trail
+needed. You choose how many to read:
+
+    aws cloudtrail lookup-events --region us-east-1 \
+        --start-time 2026-11-01T00:00:00Z --end-time 2026-11-08T00:00:00Z \
+        --lookup-attributes AttributeKey=ReadOnly,AttributeValue=false \
+        --max-items 5000 --output json | python3 run.py -
+
+Set your own dates: event history keeps the last 90 days.
+
+- `--max-items` caps the total. Events come newest first, so these are the newest 5,000 in the window. They come 50
+  to a call, and AWS allows two calls a second per account and region, so 5,000 take 50 to 90 seconds.
+- `ReadOnly=false` keeps only changes. Most events are reads: in one region of our test account, 4,958 of the newest
+  5,000 were. Almost every rule here looks at changes.
+- Two can miss events with the filter, so run them once without it: `root_account_used` sees the root user's
+  changes but not its reads, and AWS doesn't document whether `RetrieveDomainAuthCode` (`domain_transfer_unlocked`)
+  is recorded as a read.
+- lookup-events takes one key per call. The others narrow the same way: `EventSource` (such as
+  `iam.amazonaws.com`), `EventName`, `Username` and a few more.
+- Event history is per region, and the calls to IAM and other global services are in us-east-1's. To read every
+  region the account has turned on, one file each. At most a minute or two for each region:
+
+      mkdir events
+      for region in $(aws ec2 describe-regions --query 'Regions[].RegionName' --output text); do
+          aws cloudtrail lookup-events --region "$region" --start-time 2026-11-01T00:00:00Z \
+              --lookup-attributes AttributeKey=ReadOnly,AttributeValue=false \
+              --max-items 5000 --output json > "events/$region.json"
+      done
+      python3 run.py events/
+
+- Event history has no data events. `sse_c_objects_written` reads S3's, so it alerts only on files from a trail that
+  records them.
+
+### An organization trail's files in S3
+
+An organization trail delivers each account's events to its bucket by account, region and day:
+
+    s3://<bucket>/<prefix, if one is set>/AWSLogs/<organization id>/<account id>/CloudTrail/<region>/<YYYY>/<MM>/<DD>/
+
+Beside `CloudTrail/` is `CloudTrail-Digest/`, the trail's integrity files, not events: keep `CloudTrail/` in every
+prefix you copy.
+
+A busy organization writes a lot of them, so measure before you copy:
+
+    aws s3 ls --recursive --summarize --human-readable \
+        s3://amzn-s3-demo-bucket/AWSLogs/o-exampleorgid/111122223333/CloudTrail/us-east-1/2026/11/ | tail -2
+
+It prints the number of files and their total size. In one quiet account of our test organization, a month of one
+region was 12,500 files and 250 MiB. A busy account writes many times that, so measure yours.
+
+Then copy the narrowest prefix that holds what you want, here one account, region and day:
+
+    aws s3 sync s3://amzn-s3-demo-bucket/AWSLogs/o-exampleorgid/111122223333/CloudTrail/us-east-1/2026/11/24/ \
+        logs/111122223333/us-east-1/2026-11-24/
+    python3 run.py logs/
+
+In that account, one day of one region was about 400 files and 14,000 events. They copied to a laptop outside AWS
+in about 12 seconds, and run.py read them in under a second.
+
+`--exclude "*" --include "…"` picks among the files under a prefix, such as a few days of one region, but
+`aws s3 sync` still lists every file under it first, so keep the prefix narrow.
+
+Copying the files out of AWS is charged as data transfer. Reading them in the bucket's region has no transfer charge
+(S3 still charges a little per request): run it in AWS CloudShell there (its home folder keeps 1 GB, so copy a little
+at a time, and check `python3 --version`: run.py is tested on 3.12) or on an instance in that region.
+
+### Any other source, one event per line
+
+Anything that gives you CloudTrail events can be turned into one per line. For example, to keep one account's
+events from the files you copied:
+
+    find logs -name '*.json.gz' -exec gunzip -c {} + \
+        | jq -c '.Records[] | select(.recipientAccountId == "111122223333")' > events.jsonl
+    python3 run.py events.jsonl
+
+### Some rules only, and how long it takes
+
+    python3 run.py --only root_account_used --only cloudtrail_disabled logs/
+
+On a laptop (Apple M5, one core), a million events take about 12 seconds with every rule, and about 4 with two:
+reading them is most of the time. run.py reads a `.jsonl` file a line at a time and a log file whole, and keeps
+nothing it has read, so it needs about 30 MB however much it reads. Standard input is read whole: save a large
+download to a file first. `--html` keeps the alerts for the page, so a very large run makes a large page: 598,000
+alerts took 1.5 GB of memory and wrote a 45 MiB page.
 
 ## What a rule alone doesn't do
 
@@ -192,7 +281,7 @@ and it runs them inside an engine with parts of its own:
 - it offers responses that a person approves.
 
 Those parts, and the detections that depend on them, aren't here. The rules here are the ones Owlwatch runs at
-v0.85.0, line for line, not a lighter edition.
+v0.86.0, line for line, not a lighter edition.
 
 ## Issues
 

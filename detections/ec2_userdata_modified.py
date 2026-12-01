@@ -3,7 +3,7 @@
 """Startup script changed on a server.
 
 What it notices, what to check, what it can't see and the events it reads: ec2_userdata_modified.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "ec2_userdata_modified"
 EVENT_NAMES = ["ModifyInstanceAttribute"]

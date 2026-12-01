@@ -92,6 +92,25 @@ def files(source):
     return sorted(p for p in path.rglob("*") if p.is_file() and p.name.endswith(SUFFIXES)) if path.is_dir() else [path]
 
 
+def read_lines(handle):
+    """A .jsonl file, one event per line, read a line at a time so a large one needs little memory. A file whose first
+    line isn't a whole JSON value is read whole instead (a pretty-printed file named .jsonl)."""
+    first = ""
+    for first in handle:
+        if first.strip():
+            break
+    try:
+        value = json.loads(first) if first.strip() else None
+    except ValueError:
+        yield from read_text(first + handle.read())
+        return
+    if value is not None:
+        yield from events_in(value)
+    for line in handle:
+        if line.strip():
+            yield from events_in(json.loads(line))
+
+
 def read(source):
     if source == "-":
         yield from read_text(sys.stdin.read())
@@ -99,7 +118,7 @@ def read(source):
     for p in files(source):
         opener = gzip.open if p.name.endswith(".gz") else open
         with opener(p, "rt", encoding="utf-8") as handle:
-            yield from read_text(handle.read())
+            yield from read_lines(handle) if p.name.endswith((".jsonl", ".jsonl.gz")) else read_text(handle.read())
 
 
 # ---------------------------------------------------------------- as Owlwatch's engine says it
@@ -368,7 +387,8 @@ def main(argv=None):
         for kind, text in alerts(rules, counting(read(source))):
             if kind == "alert":
                 print(text)
-                found.append(json.loads(text))
+                if args.html:                                # kept only for the page
+                    found.append(json.loads(text))
             else:
                 failed += 1
                 print(text, file=sys.stderr)

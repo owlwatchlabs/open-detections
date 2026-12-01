@@ -3,7 +3,7 @@
 """Weak password policy.
 
 What it notices, what to check, what it can't see and the events it reads: password_policy_weakened.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "password_policy_weakened"
 EVENT_NAMES = ["UpdateAccountPasswordPolicy", "DeleteAccountPasswordPolicy"]

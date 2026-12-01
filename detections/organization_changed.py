@@ -3,7 +3,7 @@
 """Organization changed.
 
 What it notices, what to check, what it can't see and the events it reads: organization_changed.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "organization_changed"
 EVENT_NAMES = [

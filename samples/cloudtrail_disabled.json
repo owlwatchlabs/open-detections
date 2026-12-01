@@ -38,7 +38,7 @@
    "responseElements": null,
    "requestID": "00000000-0000-4000-8000-b00300000000",
    "eventID": "00000000-0000-4000-8000-210987654321",
-   "readOnly": true,
+   "readOnly": false,
    "eventType": "AwsApiCall",
    "managementEvent": true,
    "recipientAccountId": "444455556666",

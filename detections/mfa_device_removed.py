@@ -3,7 +3,7 @@
 """MFA device removed.
 
 What it notices, what to check, what it can't see and the events it reads: mfa_device_removed.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "mfa_device_removed"
 EVENT_NAMES = ["DeactivateMFADevice"]

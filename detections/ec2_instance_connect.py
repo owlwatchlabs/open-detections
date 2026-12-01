@@ -3,7 +3,7 @@
 """Temporary SSH key pushed to a server.
 
 What it notices, what to check, what it can't see and the events it reads: ec2_instance_connect.yml.
-Exported from Owlwatch's detection library at v0.85.0, commit 84e7945."""
+Exported from Owlwatch's detection library at v0.86.0, commit 8b6ab4e."""
 
 ID = "ec2_instance_connect"
 EVENT_NAMES = ["SendSSHPublicKey", "SendSerialConsoleSSHPublicKey"]
