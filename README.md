@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner-light.svg" width="1280" alt="Owlwatch Open detections: 41 AWS CloudTrail rules">
+</picture>
+
 # Open detections
 
 41 of the AWS detections Owlwatch runs, as plain Python you can read, test and run yourself. Each rule
@@ -6,13 +11,13 @@ alert is called.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/report-dark.png">
-  <img src="docs/report-light.png" width="1100" alt="The results page for the samples: alerts by severity, with filters. Each card names the rule, who, from where and the outcome.">
+  <img src="docs/report-light.png" width="1100" alt="The results page for the test events: alerts by severity, with filters. Each card names the rule, who, from where and the outcome.">
 </picture>
 
-The page `python3 run.py --html report.html samples/` writes for this repository's samples. Its account ids,
+The page `python3 run.py --html report.html samples/` writes from this repository's test events. Its account ids,
 addresses, names and keys are AWS's documentation examples.
 
-They are exported from Owlwatch's detection library at v0.86.0 (`EXPORTED_FROM` names the commit). Every
+They are exported from Owlwatch's detection library at v0.87.0 (`EXPORTED_FROM` names the commit). Every
 line of a rule is the library's own line, unchanged. Comments, docstrings and the parts only Owlwatch's engine uses
 are left out, and each file gets a short header of its own. Nothing here is edited by hand.
 
@@ -21,104 +26,112 @@ are left out, and each file gets a short header of its own. Nothing here is edit
 - `detections/<id>.py`: the rule.
 - `detections/<id>.yml`: what the rule notices, what to check when it fires, what it can't see, the events it reads,
   and its ATT&CK technique and controls.
-- `samples/<id>.json`: a CloudTrail log file for each rule, with events it alerts on and events it stays quiet on.
+- `samples/<id>.json`: each rule's test events, a CloudTrail log file with events it alerts on and events it stays
+  quiet on.
   They're the library's own test cases, completed to the shape AWS documents. Account ids, addresses, names and keys
   are AWS's documentation examples.
-- `tests/expected/<id>.jsonl`: the lines run.py prints for each sample, which the tests compare.
+- `tests/expected/<id>.jsonl`: the lines run.py prints for each file in `samples/`, which the tests compare.
 - `run.py`: a small runner for your own logs.
-- `docs/`: the two pictures above, of the page `run.py --html` writes, light and dark.
+- `docs/`: the banner and the report picture, light and dark.
+- `attack-layer.json`: the rules' ATT&CK techniques, as a layer for the ATT&CK Navigator.
 
-Techniques are MITRE ATT&CK v19 ids, so a few differ from older lists: T1685.002, for example, was T1562.008.
+Techniques are MITRE ATT&CK v19 ids, so a few differ from older lists: T1685.002, for example, was T1562.008. To see them on the
+ATT&CK matrix, open the [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), choose Open Existing
+Layer, then Upload from local, and pick `attack-layer.json`. When it offers to upgrade the layer to a newer ATT&CK,
+choose No to see it with the ids the rules name. The darker a technique, the more rules name it. Point at a technique
+to see which rules name it.
 
 ## The detections
 
-All 41, by what the attacker is after, most severe first. Each name opens the rule; "what to check" opens
-its .yml, and "sample" the CloudTrail file it's tested on. A range means the rule's severity() picks one per event.
+All 41, by what the attacker is after, most severe first. Under Files, "rule" opens the Python (the name
+does too) and "details" its .yml: what to check when it fires, what it can't see, the events it reads, its technique
+and controls. "test events" opens the CloudTrail file the rule is tested on, with events it alerts on and events it
+stays quiet on. A range means the rule's severity() picks one per event.
 
 ### Get in (5)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Role open to any GitHub repository](detections/github_oidc_trust_without_subject.py) | Critical | A role is made or re-trusted so that GitHub Actions can assume it without the subject held to one owner, so any GitHub user's workflow can. | [what to check](detections/github_oidc_trust_without_subject.yml) · [sample](samples/github_oidc_trust_without_subject.json) |
-| [MFA device removed](detections/mfa_device_removed.py) | High to critical | An IAM user's MFA device, or the root user's, is turned off. | [what to check](detections/mfa_device_removed.yml) · [sample](samples/mfa_device_removed.json) |
-| [Console sign-in without MFA](detections/console_login_without_mfa.py) | High | An IAM user or the root user signs in to the AWS console and no second factor was used. | [what to check](detections/console_login_without_mfa.yml) · [sample](samples/console_login_without_mfa.json) |
-| [Weak password policy](detections/password_policy_weakened.py) | Medium to high | The password policy for IAM users is deleted, or set shorter or simpler than the usual floor. | [what to check](detections/password_policy_weakened.yml) · [sample](samples/password_policy_weakened.json) |
-| [Lambda function reachable from the internet](detections/lambda_url_public.py) | Medium | A Lambda function gets a public URL that anyone can call without signing in. | [what to check](detections/lambda_url_public.yml) · [sample](samples/lambda_url_public.json) |
+| [Role open to any GitHub repository](detections/github_oidc_trust_without_subject.py) | Critical | A role is made or re-trusted so that GitHub Actions can assume it without the subject held to one owner, so any GitHub user's workflow can. | [rule](detections/github_oidc_trust_without_subject.py) · [details](detections/github_oidc_trust_without_subject.yml) · [test events](samples/github_oidc_trust_without_subject.json) |
+| [MFA device removed](detections/mfa_device_removed.py) | High to critical | An IAM user's MFA device, or the root user's, is turned off. | [rule](detections/mfa_device_removed.py) · [details](detections/mfa_device_removed.yml) · [test events](samples/mfa_device_removed.json) |
+| [Console sign-in without MFA](detections/console_login_without_mfa.py) | High | An IAM user or the root user signs in to the AWS console and no second factor was used. | [rule](detections/console_login_without_mfa.py) · [details](detections/console_login_without_mfa.yml) · [test events](samples/console_login_without_mfa.json) |
+| [Weak password policy](detections/password_policy_weakened.py) | Medium to high | The password policy for IAM users is deleted, or set shorter or simpler than the usual floor. | [rule](detections/password_policy_weakened.py) · [details](detections/password_policy_weakened.yml) · [test events](samples/password_policy_weakened.json) |
+| [Lambda function reachable from the internet](detections/lambda_url_public.py) | Medium | A Lambda function gets a public URL that anyone can call without signing in. | [rule](detections/lambda_url_public.py) · [details](detections/lambda_url_public.yml) · [test events](samples/lambda_url_public.json) |
 
 ### Stay in (4)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Account's contacts changed or account closed](detections/account_contact_changed.py) | Medium to critical | The root user's email is changed, the security, billing or operations contact is set or removed, the account's contact details are changed, or an account is closed. | [what to check](detections/account_contact_changed.yml) · [sample](samples/account_contact_changed.json) |
-| [New access key](detections/access_key_created.py) | High | A long-lived access key is created for a user. | [what to check](detections/access_key_created.yml) · [sample](samples/access_key_created.json) |
-| [New long-lived credentials](detections/additional_credentials_created.py) | High | An access key or a server key pair is created or imported. | [what to check](detections/additional_credentials_created.yml) · [sample](samples/additional_credentials_created.json) |
-| [Function opened to outside callers](detections/lambda_public_invoke_granted.py) | Medium to high | Permission to run a Lambda function is given to anyone, to another account or to an AWS service. | [what to check](detections/lambda_public_invoke_granted.yml) · [sample](samples/lambda_public_invoke_granted.json) |
+| [Account's contacts changed or account closed](detections/account_contact_changed.py) | Medium to critical | The root user's email is changed, the security, billing or operations contact is set or removed, the account's contact details are changed, or an account is closed. | [rule](detections/account_contact_changed.py) · [details](detections/account_contact_changed.yml) · [test events](samples/account_contact_changed.json) |
+| [New access key](detections/access_key_created.py) | High | A long-lived access key is created for a user. | [rule](detections/access_key_created.py) · [details](detections/access_key_created.yml) · [test events](samples/access_key_created.json) |
+| [New long-lived credentials](detections/additional_credentials_created.py) | High | An access key or a server key pair is created or imported. | [rule](detections/additional_credentials_created.py) · [details](detections/additional_credentials_created.yml) · [test events](samples/additional_credentials_created.json) |
+| [Function opened to outside callers](detections/lambda_public_invoke_granted.py) | Medium to high | Permission to run a Lambda function is given to anyone, to another account or to an AWS service. | [rule](detections/lambda_public_invoke_granted.py) · [details](detections/lambda_public_invoke_granted.yml) · [test events](samples/lambda_public_invoke_granted.json) |
 
 ### Gain power (1)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Root user used](detections/root_account_used.py) | High | The root user of an account signs in or makes a change. | [what to check](detections/root_account_used.yml) · [sample](samples/root_account_used.json) |
+| [Root user used](detections/root_account_used.py) | High | The root user of an account signs in or makes a change. | [rule](detections/root_account_used.py) · [details](detections/root_account_used.yml) · [test events](samples/root_account_used.json) |
 
 ### Run commands (3)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Command sent to a server](detections/ssm_command_sent.py) | High | A command is run on a server through Systems Manager, with no SSH. | [what to check](detections/ssm_command_sent.yml) · [sample](samples/ssm_command_sent.json) |
-| [Startup script changed on a server](detections/ec2_userdata_modified.py) | High | The script a server runs when it starts is replaced. | [what to check](detections/ec2_userdata_modified.yml) · [sample](samples/ec2_userdata_modified.json) |
-| [Command run inside a container](detections/ecs_command_in_container.py) | Medium | Someone opens a shell or runs a command inside a running ECS container (ECS Exec). | [what to check](detections/ecs_command_in_container.yml) · [sample](samples/ecs_command_in_container.json) |
+| [Command sent to a server](detections/ssm_command_sent.py) | High | A command is run on a server through Systems Manager, with no SSH. | [rule](detections/ssm_command_sent.py) · [details](detections/ssm_command_sent.yml) · [test events](samples/ssm_command_sent.json) |
+| [Startup script changed on a server](detections/ec2_userdata_modified.py) | High | The script a server runs when it starts is replaced. | [rule](detections/ec2_userdata_modified.py) · [details](detections/ec2_userdata_modified.yml) · [test events](samples/ec2_userdata_modified.json) |
+| [Command run inside a container](detections/ecs_command_in_container.py) | Medium | Someone opens a shell or runs a command inside a running ECS container (ECS Exec). | [rule](detections/ecs_command_in_container.py) · [details](detections/ecs_command_in_container.yml) · [test events](samples/ecs_command_in_container.json) |
 
 ### Move inside (1)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Temporary SSH key pushed to a server](detections/ec2_instance_connect.py) | Medium to high | A 60-second SSH key is sent to a server or to its serial console. | [what to check](detections/ec2_instance_connect.yml) · [sample](samples/ec2_instance_connect.json) |
+| [Temporary SSH key pushed to a server](detections/ec2_instance_connect.py) | Medium to high | A 60-second SSH key is sent to a server or to its serial console. | [rule](detections/ec2_instance_connect.py) · [details](detections/ec2_instance_connect.yml) · [test events](samples/ec2_instance_connect.json) |
 
 ### Hide (10)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Address added to GuardDuty's trusted list](detections/guardduty_ip_whitelisted.py) | Critical | A trusted IP list or a threat list is created or changed, which can make GuardDuty ignore an attacker's addresses. | [what to check](detections/guardduty_ip_whitelisted.yml) · [sample](samples/guardduty_ip_whitelisted.json) |
-| [GuardDuty or Config turned off](detections/guardduty_or_config_disabled.py) | Critical | GuardDuty or AWS Config is stopped, deleted or disconnected from its accounts. | [what to check](detections/guardduty_or_config_disabled.yml) · [sample](samples/guardduty_or_config_disabled.json) |
-| [Organization service cut off](detections/organization_services_cut_off.py) | Critical | An AWS service is cut off from acting across the organization, or the account that ran it for the organization is removed as its delegated administrator. | [what to check](detections/organization_services_cut_off.yml) · [sample](samples/organization_services_cut_off.json) |
-| [Organization changed](detections/organization_changed.py) | High to critical | An account leaves, is removed, invited or created, or an organization policy is deleted, detached, edited or switched off. | [what to check](detections/organization_changed.yml) · [sample](samples/organization_changed.json) |
-| [Security service turned off](detections/security_service_disabled.py) | High to critical | Security Hub, Macie, Inspector, IAM Access Analyzer or Detective is turned off, paused or emptied. | [what to check](detections/security_service_disabled.yml) · [sample](samples/security_service_disabled.json) |
-| [CloudTrail stopped or changed](detections/cloudtrail_disabled.py) | Medium to critical | A trail is stopped, deleted, narrowed or sent somewhere else, or its bucket stops letting it write. | [what to check](detections/cloudtrail_disabled.yml) · [sample](samples/cloudtrail_disabled.json) |
-| [Alarm, flow log or Config rule deleted](detections/detective_control_disabled.py) | High | A CloudWatch alarm, a VPC flow log or a Config rule is deleted or disabled. | [what to check](detections/detective_control_disabled.yml) · [sample](samples/detective_control_disabled.json) |
-| [Security findings hidden](detections/findings_suppressed.py) | High | A GuardDuty filter is set to archive findings, a Security Hub rule is set to suppress them, or findings are archived or suppressed by hand. | [what to check](detections/findings_suppressed.yml) · [sample](samples/findings_suppressed.json) |
-| [Cost alerts removed](detections/cost_alerting_disabled.py) | Medium | A budget, a budget's alert or its recipient is deleted, or a cost anomaly monitor or its alert is deleted. | [what to check](detections/cost_alerting_disabled.yml) · [sample](samples/cost_alerting_disabled.json) |
-| [Lightsail servers created](detections/lightsail_compute_created.py) | Medium | Lightsail instances or a Lightsail container service are created: servers outside EC2, in their own console, on the same bill. | [what to check](detections/lightsail_compute_created.yml) · [sample](samples/lightsail_compute_created.json) |
+| [Address added to GuardDuty's trusted list](detections/guardduty_ip_whitelisted.py) | Critical | A trusted IP list or a threat list is created or changed, which can make GuardDuty ignore an attacker's addresses. | [rule](detections/guardduty_ip_whitelisted.py) · [details](detections/guardduty_ip_whitelisted.yml) · [test events](samples/guardduty_ip_whitelisted.json) |
+| [GuardDuty or Config turned off](detections/guardduty_or_config_disabled.py) | Critical | GuardDuty or AWS Config is stopped, deleted or disconnected from its accounts. | [rule](detections/guardduty_or_config_disabled.py) · [details](detections/guardduty_or_config_disabled.yml) · [test events](samples/guardduty_or_config_disabled.json) |
+| [Organization service cut off](detections/organization_services_cut_off.py) | Critical | An AWS service is cut off from acting across the organization, or the account that ran it for the organization is removed as its delegated administrator. | [rule](detections/organization_services_cut_off.py) · [details](detections/organization_services_cut_off.yml) · [test events](samples/organization_services_cut_off.json) |
+| [Organization changed](detections/organization_changed.py) | High to critical | An account leaves, is removed, invited or created, or an organization policy is deleted, detached, edited or switched off. | [rule](detections/organization_changed.py) · [details](detections/organization_changed.yml) · [test events](samples/organization_changed.json) |
+| [Security service turned off](detections/security_service_disabled.py) | High to critical | Security Hub, Macie, Inspector, IAM Access Analyzer or Detective is turned off, paused or emptied. | [rule](detections/security_service_disabled.py) · [details](detections/security_service_disabled.yml) · [test events](samples/security_service_disabled.json) |
+| [CloudTrail stopped or changed](detections/cloudtrail_disabled.py) | Medium to critical | A trail is stopped, deleted, narrowed or sent somewhere else, or its bucket stops letting it write. | [rule](detections/cloudtrail_disabled.py) · [details](detections/cloudtrail_disabled.yml) · [test events](samples/cloudtrail_disabled.json) |
+| [Alarm, flow log or Config rule deleted](detections/detective_control_disabled.py) | High | A CloudWatch alarm, a VPC flow log or a Config rule is deleted or disabled. | [rule](detections/detective_control_disabled.py) · [details](detections/detective_control_disabled.yml) · [test events](samples/detective_control_disabled.json) |
+| [Security findings hidden](detections/findings_suppressed.py) | High | A GuardDuty filter is set to archive findings, a Security Hub rule is set to suppress them, or findings are archived or suppressed by hand. | [rule](detections/findings_suppressed.py) · [details](detections/findings_suppressed.yml) · [test events](samples/findings_suppressed.json) |
+| [Cost alerts removed](detections/cost_alerting_disabled.py) | Medium | A budget, a budget's alert or its recipient is deleted, or a cost anomaly monitor or its alert is deleted. | [rule](detections/cost_alerting_disabled.py) · [details](detections/cost_alerting_disabled.yml) · [test events](samples/cost_alerting_disabled.json) |
+| [Lightsail servers created](detections/lightsail_compute_created.py) | Medium | Lightsail instances or a Lightsail container service are created: servers outside EC2, in their own console, on the same bill. | [rule](detections/lightsail_compute_created.py) · [details](detections/lightsail_compute_created.yml) · [test events](samples/lightsail_compute_created.json) |
 
 ### Expose or take data (10)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Database snapshot shared outside](detections/rds_snapshot_shared.py) | High to critical | A database snapshot is made public or shared with another account. | [what to check](detections/rds_snapshot_shared.yml) · [sample](samples/rds_snapshot_shared.json) |
-| [Disk snapshot shared outside](detections/ebs_snapshot_shared.py) | High to critical | A disk snapshot is made public or shared with another account. | [what to check](detections/ebs_snapshot_shared.yml) · [sample](samples/ebs_snapshot_shared.json) |
-| [S3 Block Public Access loosened for the account](detections/s3_account_public_access_block_loosened.py) | High to critical | The account-wide S3 Block Public Access, which keeps every bucket private, has a setting turned off or is removed. | [what to check](detections/s3_account_public_access_block_loosened.yml) · [sample](samples/s3_account_public_access_block_loosened.json) |
-| [Resource opened to anyone](detections/resource_policy_made_public.py) | Medium to critical | A topic, queue, secret, container repository or KMS key gets a policy that lets anyone in, with no condition. | [what to check](detections/resource_policy_made_public.yml) · [sample](samples/resource_policy_made_public.json) |
-| [Bucket made public](detections/s3_bucket_made_public.py) | High | A change can expose a bucket: a public policy or access list, or the public access block removed. | [what to check](detections/s3_bucket_made_public.yml) · [sample](samples/s3_bucket_made_public.json) |
-| [Data set to copy to another account](detections/data_replicated_out.py) | High | An S3 bucket is given a replication rule, a Redshift snapshot is shared with another account, or a DynamoDB table is exported to another account's bucket. | [what to check](detections/data_replicated_out.yml) · [sample](samples/data_replicated_out.json) |
-| [Block on public images or snapshots turned off](detections/ec2_block_public_access_disabled.py) | Medium to high | The account-wide block that stops machine images or disk snapshots from being made public is turned off. | [what to check](detections/ec2_block_public_access_disabled.yml) · [sample](samples/ec2_block_public_access_disabled.json) |
-| [Database opened or its password replaced](detections/database_exposed.py) | Medium to high | A database is made reachable from the internet, its master password is replaced, its deletion protection is turned off, or it is deleted with no final snapshot. | [what to check](detections/database_exposed.yml) · [sample](samples/database_exposed.json) |
-| [Network traffic copied](detections/traffic_mirroring_started.py) | Medium to high | Traffic mirroring is set up: a server's network traffic copied to a target, or a target made to receive it. | [what to check](detections/traffic_mirroring_started.yml) · [sample](samples/traffic_mirroring_started.json) |
-| [Disk encryption by default turned off](detections/ebs_default_encryption_disabled.py) | Medium | New disks in a region stop being encrypted by default, or the default encryption key is changed. | [what to check](detections/ebs_default_encryption_disabled.yml) · [sample](samples/ebs_default_encryption_disabled.json) |
+| [Database snapshot shared outside](detections/rds_snapshot_shared.py) | High to critical | A database snapshot is made public or shared with another account. | [rule](detections/rds_snapshot_shared.py) · [details](detections/rds_snapshot_shared.yml) · [test events](samples/rds_snapshot_shared.json) |
+| [Disk snapshot shared outside](detections/ebs_snapshot_shared.py) | High to critical | A disk snapshot is made public or shared with another account. | [rule](detections/ebs_snapshot_shared.py) · [details](detections/ebs_snapshot_shared.yml) · [test events](samples/ebs_snapshot_shared.json) |
+| [S3 Block Public Access loosened for the account](detections/s3_account_public_access_block_loosened.py) | High to critical | The account-wide S3 Block Public Access, which keeps every bucket private, has a setting turned off or is removed. | [rule](detections/s3_account_public_access_block_loosened.py) · [details](detections/s3_account_public_access_block_loosened.yml) · [test events](samples/s3_account_public_access_block_loosened.json) |
+| [Resource opened to anyone](detections/resource_policy_made_public.py) | Medium to critical | A topic, queue, secret, container repository or KMS key gets a policy that lets anyone in, with no condition. | [rule](detections/resource_policy_made_public.py) · [details](detections/resource_policy_made_public.yml) · [test events](samples/resource_policy_made_public.json) |
+| [Bucket made public](detections/s3_bucket_made_public.py) | High | A change can expose a bucket: a public policy or access list, or the public access block removed. | [rule](detections/s3_bucket_made_public.py) · [details](detections/s3_bucket_made_public.yml) · [test events](samples/s3_bucket_made_public.json) |
+| [Data set to copy to another account](detections/data_replicated_out.py) | High | An S3 bucket is given a replication rule, a Redshift snapshot is shared with another account, or a DynamoDB table is exported to another account's bucket. | [rule](detections/data_replicated_out.py) · [details](detections/data_replicated_out.yml) · [test events](samples/data_replicated_out.json) |
+| [Block on public images or snapshots turned off](detections/ec2_block_public_access_disabled.py) | Medium to high | The account-wide block that stops machine images or disk snapshots from being made public is turned off. | [rule](detections/ec2_block_public_access_disabled.py) · [details](detections/ec2_block_public_access_disabled.yml) · [test events](samples/ec2_block_public_access_disabled.json) |
+| [Database opened or its password replaced](detections/database_exposed.py) | Medium to high | A database is made reachable from the internet, its master password is replaced, its deletion protection is turned off, or it is deleted with no final snapshot. | [rule](detections/database_exposed.py) · [details](detections/database_exposed.yml) · [test events](samples/database_exposed.json) |
+| [Network traffic copied](detections/traffic_mirroring_started.py) | Medium to high | Traffic mirroring is set up: a server's network traffic copied to a target, or a target made to receive it. | [rule](detections/traffic_mirroring_started.py) · [details](detections/traffic_mirroring_started.yml) · [test events](samples/traffic_mirroring_started.json) |
+| [Disk encryption by default turned off](detections/ebs_default_encryption_disabled.py) | Medium | New disks in a region stop being encrypted by default, or the default encryption key is changed. | [rule](detections/ebs_default_encryption_disabled.py) · [details](detections/ebs_default_encryption_disabled.yml) · [test events](samples/ebs_default_encryption_disabled.json) |
 
 ### Destroy or lock out (7)
 
 | Detection | Severity | What it notices | Files |
 | --- | --- | --- | --- |
-| [Objects encrypted with the writer's own key](detections/sse_c_objects_written.py) | Critical | An object is written, copied or uploaded encrypted with a key the writer provides (SSE-C), as in the Codefinger ransom, where only the attacker holds the key. | [what to check](detections/sse_c_objects_written.yml) · [sample](samples/sse_c_objects_written.json) |
-| [Domain transfer unlocked](detections/domain_transfer_unlocked.py) | High to critical | A domain registered with Route 53 has its transfer lock turned off, its transfer code read, or is offered to another AWS account. | [what to check](detections/domain_transfer_unlocked.yml) · [sample](samples/domain_transfer_unlocked.json) |
-| [Encryption key disabled or scheduled for deletion](detections/kms_key_scheduled_deletion.py) | High to critical | A KMS key is disabled or set to be deleted, which can make data unreadable. | [what to check](detections/kms_key_scheduled_deletion.yml) · [sample](samples/kms_key_scheduled_deletion.json) |
-| [User or role deleted](detections/iam_entity_deleted.py) | High | A user or role is deleted, which can lock out the people responding. | [what to check](detections/iam_entity_deleted.yml) · [sample](samples/iam_entity_deleted.json) |
-| [Account set up to send email or texts](detections/email_sms_abuse.py) | Medium to high | SES is asked for production access, given a sending address or domain, or has sending turned back on; or SNS's text message settings are changed, or a phone number is added to its text sandbox. | [what to check](detections/email_sms_abuse.yml) · [sample](samples/email_sms_abuse.json) |
-| [Instances with accelerators launched](detections/gpu_instances_launched.py) | Medium to high | Instances with GPUs, machine-learning chips or FPGAs are launched, or set up to be launched in a template, an Auto Scaling group or a fleet. | [what to check](detections/gpu_instances_launched.yml) · [sample](samples/gpu_instances_launched.json) |
-| [Region turned on or quota raised](detections/quota_and_region_expansion.py) | Low to high | A region is turned on for an account, or a quota is raised: GPU and other accelerator instances weigh most, then other instances, then any other quota. | [what to check](detections/quota_and_region_expansion.yml) · [sample](samples/quota_and_region_expansion.json) |
+| [Objects encrypted with the writer's own key](detections/sse_c_objects_written.py) | Critical | An object is written, copied or uploaded encrypted with a key the writer provides (SSE-C), as in the Codefinger ransom, where only the attacker holds the key. | [rule](detections/sse_c_objects_written.py) · [details](detections/sse_c_objects_written.yml) · [test events](samples/sse_c_objects_written.json) |
+| [Domain transfer unlocked](detections/domain_transfer_unlocked.py) | High to critical | A domain registered with Route 53 has its transfer lock turned off, its transfer code read, or is offered to another AWS account. | [rule](detections/domain_transfer_unlocked.py) · [details](detections/domain_transfer_unlocked.yml) · [test events](samples/domain_transfer_unlocked.json) |
+| [Encryption key disabled or scheduled for deletion](detections/kms_key_scheduled_deletion.py) | High to critical | A KMS key is disabled or set to be deleted, which can make data unreadable. | [rule](detections/kms_key_scheduled_deletion.py) · [details](detections/kms_key_scheduled_deletion.yml) · [test events](samples/kms_key_scheduled_deletion.json) |
+| [User or role deleted](detections/iam_entity_deleted.py) | High | A user or role is deleted, which can lock out the people responding. | [rule](detections/iam_entity_deleted.py) · [details](detections/iam_entity_deleted.yml) · [test events](samples/iam_entity_deleted.json) |
+| [Account set up to send email or texts](detections/email_sms_abuse.py) | Medium to high | SES is asked for production access, given a sending address or domain, or has sending turned back on; or SNS's text message settings are changed, or a phone number is added to its text sandbox. | [rule](detections/email_sms_abuse.py) · [details](detections/email_sms_abuse.yml) · [test events](samples/email_sms_abuse.json) |
+| [Instances with accelerators launched](detections/gpu_instances_launched.py) | Medium to high | Instances with GPUs, machine-learning chips or FPGAs are launched, or set up to be launched in a template, an Auto Scaling group or a fleet. | [rule](detections/gpu_instances_launched.py) · [details](detections/gpu_instances_launched.yml) · [test events](samples/gpu_instances_launched.json) |
+| [Region turned on or quota raised](detections/quota_and_region_expansion.py) | Low to high | A region is turned on for an account, or a quota is raised: GPU and other accelerator instances weigh most, then other instances, then any other quota. | [rule](detections/quota_and_region_expansion.py) · [details](detections/quota_and_region_expansion.yml) · [test events](samples/quota_and_region_expansion.json) |
 
 ## Try it
 
-No AWS account needed: each sample is a CloudTrail log file, in the shape AWS delivers it.
+No AWS account needed: each file in `samples/` is a CloudTrail log file, in the shape AWS delivers it.
 
     python3 run.py --only access_key_created samples/access_key_created.json
 
@@ -154,18 +167,19 @@ level lower. A call that failed for another reason starts "FAILED attempt: " and
 
 Python 3.12, standard library only: nothing to install. run.py reads CloudTrail's log files (`.json` or `.json.gz`,
 a folder read whole), the output of `aws cloudtrail lookup-events`, or one event per line (`.jsonl`). It prints one
-JSON line per alert, as in Try it above.
+JSON line per alert, as in Try it above, so `python3 run.py logs/ > alerts.jsonl` saves them as JSON Lines, for `jq`
+or to import into a SIEM.
 
 With `--html report.html`, it also writes the alerts as one page you can open in a browser, filter and print.
 Nothing in it is loaded from the internet. Alerts that differ only in time and event id share a card there, which
 lists each one.
 
-### The samples, with no AWS account
+### The test events, with no AWS account
 
     python3 run.py samples/
     python3 run.py --html report.html samples/
 
-To check the rules against their samples:
+To check the rules against their test events:
 
     python3 -m unittest
 
@@ -281,7 +295,7 @@ and it runs them inside an engine with parts of its own:
 - it offers responses that a person approves.
 
 Those parts, and the detections that depend on them, aren't here. The rules here are the ones Owlwatch runs at
-v0.86.0, line for line, not a lighter edition.
+v0.87.0, line for line, not a lighter edition.
 
 ## Issues
 

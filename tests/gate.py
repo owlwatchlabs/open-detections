@@ -22,12 +22,16 @@ It refuses:
 - one of Owlwatch's internal decision or ticket numbers;
 - the NOTICE placeholder, unless the check is a draft;
 - a word from the private list.
-- a file that isn't text, but for the README's two pictures, which may hold a PNG's pixels and nothing else.
+- a file that isn't text, but for the README's two pictures, which may hold a PNG's pixels and nothing else;
+- in the README's banner (an SVG), anything but shapes: an element other than svg, defs, g, path, rect, circle and use,
+  an attribute that isn't one of the few each of them draws with (so no event, style, xml:base or namespaced one), an
+  href or url() that doesn't point inside the file, or a DOCTYPE.
 
 A problem names the file and line, and the value masked. Python 3.12 standard library only.
 """
 import base64
 import binascii
+import xml.etree.ElementTree as ElementTree
 import ipaddress
 import json
 import math
@@ -70,6 +74,15 @@ HASH = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{40}(?:[0-9a-f]{24})?(?![0-9A-Za-z])
 PIECE = re.compile(r"[A-Za-z0-9+=]{16,}")
 PICTURES = ("docs/report-dark.png", "docs/report-light.png")    # the README's pictures of the results page, made from the samples
 PNG = b"\x89PNG\r\n\x1a\n"
+BANNERS = ("docs/banner-dark.svg", "docs/banner-light.svg")      # the README's banner, drawn as shapes (export.py)
+SVG = "{http://www.w3.org/2000/svg}"
+_PAINT = ("fill", "stroke", "stroke-width", "transform", "id")
+SVG_ATTRIBUTES = {                                                # each shape element, and the attributes it may carry
+    "svg": frozenset({"width", "height", "viewBox", "role"}), "defs": frozenset(),
+    "g": frozenset(_PAINT), "path": frozenset({"d", *_PAINT}), "rect": frozenset({"x", "y", "width", "height", "rx", "ry", *_PAINT}),
+    "circle": frozenset({"cx", "cy", "r", *_PAINT}), "use": frozenset({"href", "x", "y", *_PAINT}),
+}
+INSIDE = re.compile(r"url\(\s*['\"]?([^)'\"]*)", re.I)
 PNG_CHUNKS = (b"IHDR", b"IDAT", b"IEND")                    # pixels only: no text, metadata or other chunk
 
 
@@ -247,6 +260,31 @@ def picture_problems(path, root):
     return []
 
 
+def banner_problems(path, root):
+    """The README's banner: an SVG of shapes only. Nothing in it can run, load or point outside the file."""
+    rel = path.relative_to(root).as_posix()
+    text = path.read_text(encoding="utf-8")
+    if re.search(r"<!(?!--)|<\?(?!xml\s)", text):
+        return [(rel, 0, "an SVG with a DOCTYPE or a processing instruction", "")]
+    try:
+        top = ElementTree.fromstring(text)
+    except ElementTree.ParseError as error:
+        return [(rel, 0, "an SVG that doesn't parse", str(error)[:40])]
+    found = []
+    for element in top.iter():
+        name = element.tag.removeprefix(SVG)
+        if name not in SVG_ATTRIBUTES:
+            found.append((rel, 0, "an SVG element that isn't a shape", name[:40]))
+            continue
+        for key, value in element.attrib.items():
+            if key not in SVG_ATTRIBUTES[name]:                   # a namespaced key ({...}base) is never in the list
+                found.append((rel, 0, "an SVG attribute that doesn't draw", key.rsplit("}", 1)[-1][:40]))
+            elif key == "href" and not value.startswith("#") or any(not target.startswith("#")
+                                                                   for target in INSIDE.findall(value)):
+                found.append((rel, 0, "an SVG reference outside the file", value[:40]))
+    return found
+
+
 def workflow_problems(path, root):
     """A workflow may run only on GitHub's own runners (every runs-on is ubuntu-24.04, nothing names self-hosted), with
     no pull_request_target, no secret and no write permission."""
@@ -274,6 +312,9 @@ def tree_problems(root, denylist=(), draft=False):
     for path in sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts):
         if path.relative_to(root).as_posix() in PICTURES:
             found += picture_problems(path, root)
+            continue
+        if path.relative_to(root).as_posix() in BANNERS:
+            found += file_problems(path, root, denylist, draft) + banner_problems(path, root)
             continue
         if path.suffix not in TEXT_FILES:
             found.append((path.relative_to(root).as_posix(), 0, "a file that isn't text", ""))

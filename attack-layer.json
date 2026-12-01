@@ -1,0 +1,186 @@
+{
+  "name": "Open detections v0.87.0",
+  "versions": {
+    "attack": "19",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "The ATT&CK v19 techniques that the 41 open rules name in their .yml files. A technique's score is how many rules name it, and its comment names them.",
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "expandedSubtechniques": "annotated"
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1020.001",
+      "score": 1,
+      "comment": "Network traffic copied (traffic_mirroring_started)"
+    },
+    {
+      "techniqueID": "T1021.004",
+      "score": 1,
+      "comment": "Temporary SSH key pushed to a server (ec2_instance_connect)"
+    },
+    {
+      "techniqueID": "T1021.008",
+      "score": 1,
+      "comment": "Temporary SSH key pushed to a server (ec2_instance_connect)"
+    },
+    {
+      "techniqueID": "T1040",
+      "score": 1,
+      "comment": "Network traffic copied (traffic_mirroring_started)"
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 1,
+      "comment": "Startup script changed on a server (ec2_userdata_modified)"
+    },
+    {
+      "techniqueID": "T1078.001",
+      "score": 1,
+      "comment": "Root user used (root_account_used)"
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 2,
+      "comment": "Console sign-in without MFA (console_login_without_mfa); Root user used (root_account_used)"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 3,
+      "comment": "Account's contacts changed or account closed (account_contact_changed); Database opened or its password replaced (database_exposed); Role open to any GitHub repository (github_oidc_trust_without_subject)"
+    },
+    {
+      "techniqueID": "T1098.001",
+      "score": 2,
+      "comment": "New access key (access_key_created); New long-lived credentials (additional_credentials_created)"
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 1,
+      "comment": "Role open to any GitHub repository (github_oidc_trust_without_subject)"
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 1,
+      "comment": "Lambda function reachable from the internet (lambda_url_public)"
+    },
+    {
+      "techniqueID": "T1485",
+      "score": 2,
+      "comment": "Database opened or its password replaced (database_exposed); Encryption key disabled or scheduled for deletion (kms_key_scheduled_deletion)"
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 1,
+      "comment": "Objects encrypted with the writer's own key (sse_c_objects_written)"
+    },
+    {
+      "techniqueID": "T1496",
+      "score": 4,
+      "comment": "Cost alerts removed (cost_alerting_disabled); Account set up to send email or texts (email_sms_abuse); Instances with accelerators launched (gpu_instances_launched); Region turned on or quota raised (quota_and_region_expansion)"
+    },
+    {
+      "techniqueID": "T1496.001",
+      "score": 1,
+      "comment": "Instances with accelerators launched (gpu_instances_launched)"
+    },
+    {
+      "techniqueID": "T1496.004",
+      "score": 1,
+      "comment": "Account set up to send email or texts (email_sms_abuse)"
+    },
+    {
+      "techniqueID": "T1530",
+      "score": 3,
+      "comment": "Resource opened to anyone (resource_policy_made_public); S3 Block Public Access loosened for the account (s3_account_public_access_block_loosened); Bucket made public (s3_bucket_made_public)"
+    },
+    {
+      "techniqueID": "T1531",
+      "score": 2,
+      "comment": "Account's contacts changed or account closed (account_contact_changed); User or role deleted (iam_entity_deleted)"
+    },
+    {
+      "techniqueID": "T1535",
+      "score": 1,
+      "comment": "Region turned on or quota raised (quota_and_region_expansion)"
+    },
+    {
+      "techniqueID": "T1537",
+      "score": 4,
+      "comment": "Data set to copy to another account (data_replicated_out); Disk snapshot shared outside (ebs_snapshot_shared); Block on public images or snapshots turned off (ec2_block_public_access_disabled); Database snapshot shared outside (rds_snapshot_shared)"
+    },
+    {
+      "techniqueID": "T1546",
+      "score": 2,
+      "comment": "Startup script changed on a server (ec2_userdata_modified); Function opened to outside callers (lambda_public_invoke_granted)"
+    },
+    {
+      "techniqueID": "T1556",
+      "score": 1,
+      "comment": "Weak password policy (password_policy_weakened)"
+    },
+    {
+      "techniqueID": "T1556.006",
+      "score": 1,
+      "comment": "MFA device removed (mfa_device_removed)"
+    },
+    {
+      "techniqueID": "T1578",
+      "score": 1,
+      "comment": "Disk encryption by default turned off (ebs_default_encryption_disabled)"
+    },
+    {
+      "techniqueID": "T1578.002",
+      "score": 1,
+      "comment": "Lightsail servers created (lightsail_compute_created)"
+    },
+    {
+      "techniqueID": "T1578.005",
+      "score": 1,
+      "comment": "Region turned on or quota raised (quota_and_region_expansion)"
+    },
+    {
+      "techniqueID": "T1584.001",
+      "score": 1,
+      "comment": "Domain transfer unlocked (domain_transfer_unlocked)"
+    },
+    {
+      "techniqueID": "T1609",
+      "score": 1,
+      "comment": "Command run inside a container (ecs_command_in_container)"
+    },
+    {
+      "techniqueID": "T1651",
+      "score": 1,
+      "comment": "Command sent to a server (ssm_command_sent)"
+    },
+    {
+      "techniqueID": "T1666",
+      "score": 2,
+      "comment": "Organization changed (organization_changed); Organization service cut off (organization_services_cut_off)"
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 8,
+      "comment": "Cost alerts removed (cost_alerting_disabled); Alarm, flow log or Config rule deleted (detective_control_disabled); Security findings hidden (findings_suppressed); Address added to GuardDuty's trusted list (guardduty_ip_whitelisted); GuardDuty or Config turned off (guardduty_or_config_disabled); Organization service cut off (organization_services_cut_off); S3 Block Public Access loosened for the account (s3_account_public_access_block_loosened); Security service turned off (security_service_disabled)"
+    },
+    {
+      "techniqueID": "T1685.002",
+      "score": 2,
+      "comment": "CloudTrail stopped or changed (cloudtrail_disabled); GuardDuty or Config turned off (guardduty_or_config_disabled)"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#e8d4b0",
+      "#9a5a12"
+    ],
+    "minValue": 0,
+    "maxValue": 8
+  }
+}
