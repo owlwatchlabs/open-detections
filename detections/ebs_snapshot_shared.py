@@ -3,7 +3,7 @@
 """Disk snapshot shared outside.
 
 What it notices, what to check, what it can't see and the events it reads: ebs_snapshot_shared.yml.
-Exported from Owlwatch's detection library at v0.89.0, commit 054b0f0."""
+Exported from Owlwatch's detection library at v0.90.0, commit adb4fc6."""
 
 ID = "ebs_snapshot_shared"
 EVENT_NAMES = ["ModifySnapshotAttribute"]

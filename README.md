@@ -17,7 +17,7 @@ alert is called.
 The page `python3 run.py --html report.html samples/` writes from this repository's test events. Its account ids,
 addresses, names and keys are AWS's documentation examples.
 
-They are exported from Owlwatch's detection library at v0.89.0 (`EXPORTED_FROM` names the commit). Every
+They are exported from Owlwatch's detection library at v0.90.0 (`EXPORTED_FROM` names the commit). Every
 line of a rule is the library's own line, unchanged. Comments, docstrings and the parts only Owlwatch's engine uses
 are left out, and each file gets a short header of its own. Nothing here is edited by hand.
 
@@ -30,6 +30,7 @@ are left out, and each file gets a short header of its own. Nothing here is edit
   quiet on.
   They're the library's own test cases, completed to the shape AWS documents. Account ids, addresses, names and keys
   are AWS's documentation examples.
+  What they cover: What the test events cover, below.
 - `tests/expected/<id>.jsonl`: the lines run.py prints for each file in `samples/`, which the tests compare.
 - `run.py`: a small runner for your own logs.
 - `sigma/<id>.yml`: 32 of the rules as Sigma rules, for other SIEMs (As Sigma, for your SIEM).
@@ -164,6 +165,119 @@ A key with nothing to say is left out.
 
 A call AWS refused still alerts, as Owlwatch does: its title starts "BLOCKED attempt: " and its severity is one
 level lower. A call that failed for another reason starts "FAILED attempt: " and is low.
+
+## What the test events cover
+
+Each file in `samples/` holds every test case for its rule, not one example. So a file often has more events than
+alerts. The 408 events in the 41 files are of the kinds below. Kinds 1, 2, 3 and 9 are what happens to an
+event. Kinds 4 to 8 describe the event, and go with any of those.
+
+| # | Kind | What it tests | Open this one |
+|---|---|---|---|
+| 1 | Alerts | The event did what the rule is for, and the rule alerts. | `cloudtrail_disabled.json` `Records[0]`: logging stopped on an organization trail, critical |
+| 2 | Refused attempt | AWS refused the call, or it was a dry run. The rule still alerts, as "BLOCKED attempt", one level lower, or "FAILED attempt", low (Try it). | `cloudtrail_disabled.json` `Records[5]`: the same call refused by a policy, high. `gpu_instances_launched.json` `Records[0]`: a dry run, low |
+| 3 | Stays quiet | A look-alike: the same call, made in a way that isn't the danger. | `cloudtrail_disabled.json` `Records[21]`: logging turned on in every region. `Records[22]`, turning it off, is critical |
+| 4 | No parameters | `requestParameters` is missing or empty, as AWS writes many refused calls. The rule still decides, and names what it can. | `cloudtrail_disabled.json` `Records[53]`: logging stopped, no parameters: critical, "on a trail" |
+| 5 | The same alert again | The same alert, from the same caller, minutes later. run.py prints every one. Owlwatch folds them into one alert. | `cloudtrail_disabled.json` `Records[17]` to `Records[19]`: three lines, at 00:00, 00:01 and 00:05 |
+| 6 | Severity levels | One rule rates its events by how much they take away. | `cloudtrail_disabled.json`: `Records[0]` critical (logging stopped), `Records[40]` high (log file validation off), `Records[38]` medium (no longer sent to CloudWatch Logs) |
+| 7 | Who made the call | The root user, a console sign-in, or an AWS service acting for you. Calls an AWS service makes for you stay quiet. | `root_account_used.json`: `Records[0]` an AWS service, quiet; `Records[1]` the root user, high |
+| 8 | Two rules, one event | One event is in two rules' scope, so each alerts, or only the other one does. | `access_key_created.json` `Records[0]`: access_key_created and additional_credentials_created both alert |
+| 9 | Needs earlier calls | Alerts in Owlwatch, which keeps the calls before it. Quiet in run.py, which reads one event at a time. | `cloudtrail_disabled.json` `Records[7]`: a bucket policy that no longer lets CloudTrail write |
+
+Kind 9 is the only place run.py and Owlwatch answer differently. It's 2 events, both in
+`cloudtrail_disabled.json`:
+- `Records[6]`: a trail bucket's policy that let CloudTrail write is deleted;
+- `Records[7]`: it's replaced with one that no longer lets CloudTrail write.
+To know it "no longer" lets CloudTrail write, a rule has to know the policy before, and run.py keeps no history. They
+alert inside Owlwatch. No other rule here needs history.
+
+### In numbers
+
+| Kind | Events | Alert in run.py | Files |
+|---|---|---|---|
+| 1 Alerts | 232 | 232 | 41 |
+| 2 Refused attempt | 9 | 9 | 3 |
+| 3 Stays quiet | 165 | 0 | 41 |
+| 4 No parameters | 65 | 26 | 24 |
+| 5 The same alert again | 48 | 48 | 17 |
+| 6 Severity levels | | | 22 rules rate at more than one level |
+| 7 Who: an AWS service / the root user / a console sign-in | 5 / 6 / 2 | 0 / 5 / 1 | 7 |
+| 8 Two rules, one event | 8 | 3 from their own rule, 8 from the other | 5 |
+| 9 Needs earlier calls | 2 | 0 (they alert in Owlwatch) | 1 |
+
+The rest of the callers are IAM users (307) and roles (88). Kind 5 counts the same title from the same
+caller within 15 minutes. Owlwatch folds by each rule's own key, which can be narrower. Kind 7's console count only
+sees sign-ins and sessions marked as console sessions, so it's a floor.
+
+### Rule by rule
+
+<details>
+<summary>All 41 files, by kind</summary>
+
+| rule | events | alerts | 1 alerts | 2 attempt | 3 quiet | 9 history | 4 no params | 5 again | 8 two rules | service | root | console | levels |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [access_key_created](samples/access_key_created.json) | 2 | 3 | 1 |  | 1 |  | 2 |  | 2 |  |  |  | high |
+| [account_contact_changed](samples/account_contact_changed.json) | 6 | 4 | 4 |  | 2 |  | 3 |  |  |  |  |  | critical, high, medium |
+| [additional_credentials_created](samples/additional_credentials_created.json) | 10 | 8 | 6 |  | 4 |  | 6 |  | 2 |  |  |  | high |
+| [cloudtrail_disabled](samples/cloudtrail_disabled.json) | 55 | 36 | 29 | 7 | 17 | 2 | 6 | 10 |  |  |  |  | critical, high, medium |
+| [console_login_without_mfa](samples/console_login_without_mfa.json) | 2 | 1 | 1 |  | 1 |  | 2 |  |  |  |  | 2 | high |
+| [cost_alerting_disabled](samples/cost_alerting_disabled.json) | 4 | 2 | 2 |  | 2 |  | 2 |  |  |  |  |  | medium |
+| [data_replicated_out](samples/data_replicated_out.json) | 10 | 5 | 5 |  | 5 |  |  | 1 |  | 1 |  |  | high, medium |
+| [database_exposed](samples/database_exposed.json) | 11 | 5 | 5 |  | 6 |  |  |  |  | 1 |  |  | high, medium |
+| [detective_control_disabled](samples/detective_control_disabled.json) | 7 | 6 | 6 |  | 1 |  | 1 |  |  |  |  |  | high |
+| [domain_transfer_unlocked](samples/domain_transfer_unlocked.json) | 5 | 4 | 4 |  | 1 |  | 1 | 1 |  |  |  |  | critical, high |
+| [ebs_default_encryption_disabled](samples/ebs_default_encryption_disabled.json) | 3 | 2 | 2 |  | 1 |  | 2 |  |  |  |  |  | medium |
+| [ebs_snapshot_shared](samples/ebs_snapshot_shared.json) | 3 | 2 | 2 |  | 1 |  |  | 1 |  |  |  |  | critical, high |
+| [ec2_block_public_access_disabled](samples/ec2_block_public_access_disabled.json) | 9 | 6 | 6 |  | 3 |  | 3 | 2 |  |  |  |  | high, medium |
+| [ec2_instance_connect](samples/ec2_instance_connect.json) | 3 | 2 | 2 |  | 1 |  | 1 |  |  |  |  |  | high, medium |
+| [ec2_userdata_modified](samples/ec2_userdata_modified.json) | 3 | 1 | 1 |  | 2 |  | 1 |  |  |  |  |  | high |
+| [ecs_command_in_container](samples/ecs_command_in_container.json) | 3 | 1 | 1 |  | 2 |  | 2 |  |  |  |  |  | medium |
+| [email_sms_abuse](samples/email_sms_abuse.json) | 17 | 10 | 10 |  | 7 |  | 2 | 1 |  | 1 |  |  | high, medium |
+| [findings_suppressed](samples/findings_suppressed.json) | 10 | 5 | 5 |  | 5 |  |  |  |  | 1 |  |  | high, medium |
+| [github_oidc_trust_without_subject](samples/github_oidc_trust_without_subject.json) | 54 | 29 | 29 |  | 25 |  |  | 11 |  |  |  |  | critical |
+| [gpu_instances_launched](samples/gpu_instances_launched.json) | 25 | 16 | 15 | 1 | 9 |  |  |  |  |  |  |  | high, medium, low |
+| [guardduty_ip_whitelisted](samples/guardduty_ip_whitelisted.json) | 5 | 4 | 4 |  | 1 |  |  |  |  |  |  |  | critical |
+| [guardduty_or_config_disabled](samples/guardduty_or_config_disabled.json) | 16 | 10 | 10 |  | 6 |  | 2 | 2 |  |  |  |  | critical |
+| [iam_entity_deleted](samples/iam_entity_deleted.json) | 8 | 3 | 3 |  | 5 |  | 5 |  |  |  |  |  | high |
+| [kms_key_scheduled_deletion](samples/kms_key_scheduled_deletion.json) | 3 | 2 | 2 |  | 1 |  |  |  |  |  |  |  | critical, high |
+| [lambda_public_invoke_granted](samples/lambda_public_invoke_granted.json) | 17 | 7 | 7 |  | 10 |  |  |  |  |  |  |  | high, medium |
+| [lambda_url_public](samples/lambda_url_public.json) | 3 | 2 | 2 |  | 1 |  |  | 1 |  |  |  |  | medium |
+| [lightsail_compute_created](samples/lightsail_compute_created.json) | 4 | 2 | 2 |  | 2 |  | 2 |  |  |  |  |  | medium |
+| [mfa_device_removed](samples/mfa_device_removed.json) | 4 | 3 | 2 |  | 2 |  |  |  | 1 |  | 1 |  | critical, high |
+| [organization_changed](samples/organization_changed.json) | 7 | 4 | 4 |  | 3 |  | 3 | 1 |  |  |  |  | critical |
+| [organization_services_cut_off](samples/organization_services_cut_off.json) | 7 | 3 | 2 |  | 5 |  | 5 |  | 1 |  |  |  | critical |
+| [password_policy_weakened](samples/password_policy_weakened.json) | 6 | 4 | 4 |  | 2 |  | 2 | 1 |  |  |  |  | high, medium |
+| [quota_and_region_expansion](samples/quota_and_region_expansion.json) | 8 | 6 | 6 |  | 2 |  |  |  |  |  |  |  | high, medium, low |
+| [rds_snapshot_shared](samples/rds_snapshot_shared.json) | 3 | 2 | 2 |  | 1 |  |  |  |  |  |  |  | critical, high |
+| [resource_policy_made_public](samples/resource_policy_made_public.json) | 13 | 8 | 8 |  | 5 |  |  | 2 |  |  |  |  | critical, high, medium |
+| [root_account_used](samples/root_account_used.json) | 7 | 4 | 4 |  | 3 |  |  | 1 |  | 1 | 5 |  | high |
+| [s3_account_public_access_block_loosened](samples/s3_account_public_access_block_loosened.json) | 13 | 10 | 8 |  | 5 |  | 1 | 3 | 2 |  |  |  | critical, high |
+| [s3_bucket_made_public](samples/s3_bucket_made_public.json) | 13 | 8 | 8 |  | 5 |  |  | 5 |  |  |  |  | high |
+| [security_service_disabled](samples/security_service_disabled.json) | 12 | 9 | 9 |  | 3 |  | 9 | 1 |  |  |  |  | critical, high |
+| [sse_c_objects_written](samples/sse_c_objects_written.json) | 11 | 6 | 5 | 1 | 5 |  |  | 4 |  |  |  |  | critical, high |
+| [ssm_command_sent](samples/ssm_command_sent.json) | 2 | 1 | 1 |  | 1 |  | 1 |  |  |  |  |  | high |
+| [traffic_mirroring_started](samples/traffic_mirroring_started.json) | 4 | 3 | 3 |  | 1 |  | 1 |  |  |  |  |  | high, medium |
+
+</details>
+
+Columns: rule; events; alerts (the lines in `tests/expected/<id>.jsonl`); then 1 alerts, 2 attempt, 3 quiet, 9
+history; then 4 no params, 5 again, 8 two rules; then who (service, root, console); then the severity levels the
+rule uses. An empty cell is 0.
+
+### See them for yourself
+
+Print one event:
+
+    python3 -c "import json,sys; print(json.dumps(json.load(open(sys.argv[1]))['Records'][int(sys.argv[2])], indent=2))" samples/cloudtrail_disabled.json 5
+
+Run one rule's file, and compare with what the tests expect:
+
+    python3 run.py --only cloudtrail_disabled samples/cloudtrail_disabled.json
+    cat tests/expected/cloudtrail_disabled.jsonl
+
+Check every rule against its test events:
+
+    python3 -m unittest
 
 ## Run them on your logs
 
@@ -354,7 +468,7 @@ and it runs them inside an engine with parts of its own:
 - it offers responses that a person approves.
 
 Those parts, and the detections that depend on them, aren't here. The rules here are the ones Owlwatch runs at
-v0.89.0, line for line, not a lighter edition.
+v0.90.0, line for line, not a lighter edition.
 
 ## Issues
 
