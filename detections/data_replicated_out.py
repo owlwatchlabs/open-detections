@@ -3,7 +3,7 @@
 """Data set to copy to another account.
 
 What it notices, what to check, what it can't see and the events it reads: data_replicated_out.yml.
-Exported from Owlwatch's detection library at v0.89.0, commit 054b0f0."""
+Exported from Owlwatch's detection library at v0.90.0, commit adb4fc6."""
 
 ID = "data_replicated_out"
 EVENT_NAMES = ["PutBucketReplication", "AuthorizeSnapshotAccess", "ExportTableToPointInTime"]

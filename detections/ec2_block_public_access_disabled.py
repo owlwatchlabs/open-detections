@@ -3,7 +3,7 @@
 """Block on public images or snapshots turned off.
 
 What it notices, what to check, what it can't see and the events it reads: ec2_block_public_access_disabled.yml.
-Exported from Owlwatch's detection library at v0.89.0, commit 054b0f0."""
+Exported from Owlwatch's detection library at v0.90.0, commit adb4fc6."""
 
 ID = "ec2_block_public_access_disabled"
 EVENT_NAMES = ["DisableImageBlockPublicAccess", "DisableSnapshotBlockPublicAccess", "EnableSnapshotBlockPublicAccess"]
