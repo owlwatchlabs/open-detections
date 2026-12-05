@@ -3,7 +3,7 @@
 """Alarm, flow log or Config rule deleted.
 
 What it notices, what to check, what it can't see and the events it reads: detective_control_disabled.yml.
-Exported from Owlwatch's detection library at v0.90.0, commit adb4fc6."""
+Exported from Owlwatch's detection library at v0.91.0, commit cc1629c."""
 
 ID = "detective_control_disabled"
 EVENT_NAMES = [

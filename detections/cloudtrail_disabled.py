@@ -3,7 +3,7 @@
 """CloudTrail stopped or changed.
 
 What it notices, what to check, what it can't see and the events it reads: cloudtrail_disabled.yml.
-Exported from Owlwatch's detection library at v0.90.0, commit adb4fc6."""
+Exported from Owlwatch's detection library at v0.91.0, commit cc1629c."""
 
 try:
     from framework import earlier_calls
@@ -34,6 +34,16 @@ _WAS = {"isMultiRegionTrail": "all regions", "includeGlobalServiceEvents": "with
 _CREATED_WITH = {"isMultiRegionTrail": False, "includeGlobalServiceEvents": True, "isOrganizationTrail": False,
                  "enableLogFileValidation": False}
 _before_of = {}
+
+
+def _call_key(record):
+    eid = record.deepget("eventID")
+    if not eid:
+        return None
+    import json
+    return (str(eid), str(record.deepget("eventTime")), str(record.deepget("eventName")), str(record.deepget("awsRegion")),
+            str(record.deepget("recipientAccountId")), str(record.deepget("errorCode")),
+            json.dumps(record.deepget("requestParameters"), sort_keys=True, default=str))
 _OFF = (False, "false")
 _NOISY_SOURCES = {"kms.amazonaws.com", "rdsdata.amazonaws.com"}
 _DATA_EVENTS_TRAIL = "-data-events"
@@ -117,7 +127,7 @@ def _canonical(value):
 
 
 def _before(record):
-    eid = record.deepget("eventID")
+    eid = _call_key(record)
     if eid and eid in _before_of:
         return _before_of[eid]
     name, rp, said = record.deepget("eventName"), record.deepget("requestParameters") or {}, {}
@@ -233,7 +243,7 @@ _refused_of = {}
 
 
 def refuses_trail(record):
-    eid = record.deepget("eventID")
+    eid = _call_key(record)
     if eid and eid in _refused_of:
         return _refused_of[eid]
     why = _refuses(record)

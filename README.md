@@ -17,7 +17,7 @@ alert is called.
 The page `python3 run.py --html report.html samples/` writes from this repository's test events. Its account ids,
 addresses, names and keys are AWS's documentation examples.
 
-They are exported from Owlwatch's detection library at v0.90.0 (`EXPORTED_FROM` names the commit). Every
+They are exported from Owlwatch's detection library at v0.91.0 (`EXPORTED_FROM` names the commit). Every
 line of a rule is the library's own line, unchanged. Comments, docstrings and the parts only Owlwatch's engine uses
 are left out, and each file gets a short header of its own. Nothing here is edited by hand.
 
@@ -299,6 +299,9 @@ To check the rules against their test events:
 
     python3 -m unittest
 
+These tests check only the files the repository ships. The files these steps make, such as `report.html`, `alerts.jsonl`
+or a `logs/` folder, don't count, and `.gitignore` keeps them out of git.
+
 ### One account's event history
 
 CloudTrail's event history keeps the last 90 days of an account's management events, in each region, with no trail
@@ -468,7 +471,7 @@ and it runs them inside an engine with parts of its own:
 - it offers responses that a person approves.
 
 Those parts, and the detections that depend on them, aren't here. The rules here are the ones Owlwatch runs at
-v0.90.0, line for line, not a lighter edition.
+v0.91.0, line for line, not a lighter edition.
 
 ## Issues
 

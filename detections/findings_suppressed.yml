@@ -12,4 +12,4 @@ techniques: [T1685]
 controls:
   soc2: [CC7.2]
   pci: [10.4.1, 10.7.1, 10.7.2]
-from: {library: v0.90.0, commit: adb4fc6}
+from: {library: v0.91.0, commit: cc1629c}
