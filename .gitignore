@@ -1,0 +1,8 @@
+# What the README's steps make here: yours, not the repository's. Anchored at the top, so no file it ships matches.
+/report.html
+/alerts.jsonl
+/events.jsonl
+/allow.json
+/logs/
+/events/
+__pycache__/

@@ -3,7 +3,7 @@
 """Database opened or its password replaced.
 
 What it notices, what to check, what it can't see and the events it reads: database_exposed.yml.
-Exported from Owlwatch's detection library at v0.90.0, commit adb4fc6."""
+Exported from Owlwatch's detection library at v0.91.0, commit cc1629c."""
 
 ID = "database_exposed"
 EVENT_NAMES = ["ModifyDBInstance", "ModifyDBCluster", "ModifyCluster", "DeleteDBInstance", "DeleteDBCluster"]

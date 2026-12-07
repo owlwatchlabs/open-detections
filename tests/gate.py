@@ -315,11 +315,14 @@ def workflow_problems(path, root):
     return found
 
 
-def tree_problems(root, denylist=(), draft=False):
-    """Every problem in a tree, sorted. [] means the tree passes."""
+def tree_problems(root, denylist=(), draft=False, paths=None):
+    """Every problem in a tree, sorted. [] means the tree passes. paths: the files to read, relative to root (the open
+    repository's tests pass what it ships and what git tracks there, never what a reader made there); None reads every
+    file under root, as the export does on the folder it builds."""
     root = pathlib.Path(root)
     found = []
-    for path in sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts):
+    every = (root.rglob("*") if paths is None else (root / p for p in paths))
+    for path in sorted(p for p in every if p.is_file() and ".git" not in p.relative_to(root).parts):
         if path.relative_to(root).as_posix() in PICTURES:
             found += picture_problems(path, root)
             continue
